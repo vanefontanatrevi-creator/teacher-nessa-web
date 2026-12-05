@@ -1,18 +1,19 @@
 {
   "id": "I3-05",
-  "title": "Vocabulario del capítulo 1",
+  "title": "Calpurnia Tate · Vocabulario del capítulo 1",
   "description": "Glosario en inglés y español del capítulo inicial.",
   "usage": "Buscar palabras y significados.",
   "category": "Inglés 1.º ESO",
   "topic": "Lectura y Calpurnia",
-  "reference_file": "Calpurnia_Tate_Chapter_One_Vocabulario_con_Paginas.pdf",
+  "reference_file": "Calpurnia_Tate_Vocabulario_Chapter_One.pdf",
   "published": true,
-  "download_enabled": false,
-  "rights_checked": false,
-  "privacy_checked": false,
-  "asset": "",
+  "download_enabled": true,
+  "rights_checked": true,
+  "privacy_checked": true,
+  "asset": "/recursos/Calpurnia_Tate_Vocabulario_Chapter_One.pdf",
   "thumbnail": "",
   "featured": false,
   "internal": false,
-  "editor_notes": "La descarga del original está desactivada hasta revisar licencia, contenidos de terceros y datos personales."
+  "editor_notes": "Glosario propio; contiene palabras y traducciones, no páginas del libro.",
+  "public_kind": "Vocabulario"
 }
