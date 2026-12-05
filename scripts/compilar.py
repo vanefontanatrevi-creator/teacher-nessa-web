@@ -80,6 +80,7 @@ for file in sorted((ROOT/'content'/'materiales').glob('*.json')):
  entry={
   'id':code,'title':record.get('title','Recurso sin título'),
   'description':record.get('description',''),
+  **({f:record[f] for f in ('title_en','description_en','usage_en') if isinstance(record.get(f),str) and record[f].strip()} if level!='ATENCION' else {}),
   'usage':record.get('usage',''),
   'category':category,
   'topic':record.get('topic',''),
@@ -157,6 +158,7 @@ for file in sorted((ROOT/'content'/'posters').glob('*.json')):
  materiales.append({
   'id':code,'title':record.get('title',original.stem.replace('_',' ')),
   'description':desc,'usage':record.get('usage','Ver y trabajar con el póster original en clase.'),
+  **({f:record[f] for f in ('title_en','description_en','usage_en') if isinstance(record.get(f),str) and record[f].strip()} if level!='ATENCION' else {}),
   'category':category,'topic':record.get('topic','Material visual'),
   'kind':kind,'level':level,'course_label':label,'music_group':'',
   'file':original.name,'section':'POSTER','download':path,
@@ -212,7 +214,7 @@ for html in OUT.glob('*.html'):
   if not data.is_file(): return m.group(0)
   revision = hashlib.sha256(data.read_bytes()).hexdigest()[:12]
   return f'src="{asset}?v={revision}"'
- revised = re.sub(r'src="(datos/[A-Za-z0-9_-]+[.]js)"', revisioned, text)
+ revised = re.sub(r'src="((?:datos/[A-Za-z0-9_-]+|assets/tn-(?:english-catalogue|language))[.]js)"', revisioned, text)
  if revised != text: html.write_text(revised, encoding='utf8')
 print(f'Sitio generado. Fichas: {len(materiales)} · Descargas: {len(public_files)}')
 for err in bad:print('Aviso:',err,file=sys.stderr)

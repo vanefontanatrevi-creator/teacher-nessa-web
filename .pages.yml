@@ -41,6 +41,15 @@ content:
       - name: description
         label: Descripcion
         type: text
+      - name: title_en
+        label: Título en inglés (opcional; no se usa en Atención Educativa)
+        type: string
+      - name: description_en
+        label: Descripción en inglés (opcional; no se usa en Atención Educativa)
+        type: text
+      - name: usage_en
+        label: Ejemplo de uso en inglés (opcional)
+        type: text
       - name: usage
         label: Ejemplo de uso en clase
         type: text
@@ -130,6 +139,15 @@ content:
         required: true
       - name: description
         label: Descripcion
+        type: text
+      - name: title_en
+        label: Título en inglés (opcional; no se usa en Atención Educativa)
+        type: string
+      - name: description_en
+        label: Descripción en inglés (opcional; no se usa en Atención Educativa)
+        type: text
+      - name: usage_en
+        label: Ejemplo de uso en inglés (opcional)
         type: text
       - name: usage
         label: Instrucciones y ejemplo de uso

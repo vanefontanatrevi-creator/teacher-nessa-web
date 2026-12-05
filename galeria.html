@@ -185,9 +185,18 @@ dialog::backdrop{background:#141019dd}
 .season-format{flex:none;color:#775067;font-size:.74rem;font-weight:800}
 @media(max-width:680px){.season-index{padding:30px 0}.season-grid{grid-template-columns:1fr}}
 </style>
+<style id="tn-language-controls">
+.tn-language-shell{background:#fffaf0;border-bottom:1px solid #e8dfd7}
+.tn-language{max-width:1180px;padding:7px 16px;margin:auto;display:flex;justify-content:flex-end;align-items:center;gap:7px}
+.tn-language a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 13px;border:1.5px solid #191920;border-radius:20px;text-decoration:none;background:#fff;color:#191920;font-size:.81rem;font-weight:800;line-height:1}
+.tn-language a[aria-current="true"]{background:#ffe25c;box-shadow:2px 2px 0 #191920}
+.tn-language a:focus-visible{outline:2px solid #a1326c;outline-offset:3px}
+</style>
 </head>
 <body>
 <header class="sitehead"><div class="container headrow"><a class="brand" href="index.html"><span class="brand-mark">TN</span><span class="teacher">Teacher</span><span class="nessa">Nessa</span> ✳</a><a class="back" href="index.html">← Inicio</a></div></header>
+<div class="tn-language-shell"><nav class="tn-language" aria-label="Idioma de la web" data-tn-language>
+<a data-lang="es" href="?lang=es" lang="es">Español</a><a data-lang="en" href="?lang=en" lang="en">English</a></nav></div>
 <main>
 <section class="hero-cover">
  <div class="container cover-grid">
@@ -265,13 +274,18 @@ dialog::backdrop{background:#141019dd}
 </main>
 <footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.</footer>
 <dialog id="zoomDialog" aria-label="Vista ampliada de póster original"><div class="dialog-head"><span class="dialog-title" id="dialogTitle">Póster original</span><button class="dialog-close" id="closeDialog" aria-label="Cerrar">×</button></div><div class="dialog-body"><img id="dialogImg" alt=""></div><div class="dialog-foot"><a id="originalLink" target="_blank" rel="noopener noreferrer">Abrir original ↗</a></div></dialog>
+<script src="assets/tn-english-catalogue.js"></script>
+<script src="assets/tn-language.js"></script>
 <script src="datos/materiales.js"></script>
 <script src="datos/sitio.js"></script>
 <script>
 (()=>{
 'use strict';
-const entries=Array.isArray(window.TN_MATERIALS)?window.TN_MATERIALS:[];
-const site=window.TN_SITE||{};
+const L=window.TN_LANGUAGE||{english:false,language:'es',tr:x=>x,entries:x=>x,settings:x=>x};
+const tr=L.tr;
+const entries=L.entries(Array.isArray(window.TN_MATERIALS)?window.TN_MATERIALS:[]);
+const site=L.settings(window.TN_SITE||{});
+if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 // Estos títulos, párrafos y secciones se gestionan desde Pages CMS.
 for(const el of document.querySelectorAll('[data-gallery-edit]')){const key=el.dataset.galleryEdit;if(typeof site[key]==='string')el.textContent=site[key]}
 const areaSettings=[['#posteres','gallery_show_visuals','gallery_order_visual'],['#otros-materiales','gallery_show_activities','gallery_order_activities'],['#atencion','gallery_show_attention','gallery_order_attention'],['#canciones','gallery_show_music','gallery_order_music']];
@@ -282,7 +296,7 @@ for(const [selector,showKey,orderKey] of areaSettings){const sec=document.queryS
 const posterItems=entries.filter(item=>item&&item.preview&&item.download&&/\.(?:png|jpe?g|webp)$/i.test(item.preview)&&['1ESO','2ESO','AMBOS'].includes(item.level));
 const unique=new Map();for(const item of posterItems){if(!unique.has(item.preview))unique.set(item.preview,item)}
 const posters=[...unique.values()];
-const courseNames={'1ESO':'Inglés · 1.º ESO','2ESO':'Inglés · 2.º ESO','ATENCION':'Atención Educativa · 1.º ESO · En español','AMBOS':'Materiales comunes · 1.º y 2.º ESO'};
+const courseNames={'1ESO':tr('Inglés · 1.º ESO'),'2ESO':tr('Inglés · 2.º ESO'),'ATENCION':'Atención Educativa · 1.º ESO · En español','AMBOS':tr('Materiales comunes · 1.º y 2.º ESO')};
 const descriptions={
 'Cartel_Animales_Viajes.webp':'Vocabulario ilustrado sobre animales y viajes, útil para aprender palabras y preparar actividades orales.',
 'Guia_Repaso_Ingles.webp':'Guía visual de repaso de inglés para recordar contenidos antes de las actividades y pruebas.',
@@ -303,6 +317,7 @@ const descriptions={
 'Teacher_Nessa_E3-04_Relative_Pronouns.webp':'Explicación visual de los pronombres relativos y cómo utilizarlos en oraciones.'
 };
 function makeDescription(item){
+ if(L.english)return item.description||'An original visual resource for the English classroom.';
  const name=(item.preview||'').split('/').pop();
  const ch=name.match(/^Calpurnia_Tate_Grammar_Vocabulary_Ch_(\d+)\.webp$/);
  if(ch)return 'Lectura de Calpurnia Tate: apoyo visual de gramática y vocabulario del capítulo '+Number(ch[1])+'.';
@@ -312,6 +327,7 @@ function makeDescription(item){
  return descriptions[name]||'Póster educativo original con apoyo visual para trabajar inglés en clase.';
 }
 function makeTitle(item){
+ if(L.english)return item.title||'Original poster';
  const name=(item.preview||'').split('/').pop();
  const m=name.match(/^Calpurnia_Tate_Grammar_Vocabulary_Ch_(\d+)\.webp$/);
  if(m)return 'Calpurnia Tate · Capítulo '+Number(m[1]);
@@ -344,7 +360,7 @@ posters.sort((a,b)=>{
  const bc=/Calpurnia_Tate_Grammar_Vocabulary_Ch_(\d+)/.exec(b.preview||'');
  if(ac&&bc)return Number(ac[1])-Number(bc[1]);
  if(ac)return -1;if(bc)return 1;
- return makeTitle(a).localeCompare(makeTitle(b),'es');
+ return makeTitle(a).localeCompare(makeTitle(b),L.language);
 });
 const gallery=document.getElementById('posterGallery'), search=document.getElementById('posterSearch'), count=document.getElementById('sectionTitle');
 const empty=document.getElementById('emptyPosters'),filters=[...document.querySelectorAll('.filter')];
@@ -355,31 +371,31 @@ function card(item){
  const file=safeFile(item.preview),original=safeFile(item.download);if(!file||!original)return null;
  const fig=node('figure','poster'),a=node('a','poster-link');
  a.href=original;a.dataset.poster='true';a.dataset.title=makeTitle(item);
- a.setAttribute('aria-label','Ampliar póster original: '+makeTitle(item));
- const img=node('img');img.src=file;img.alt='Póster original Teacher Nessa: '+makeTitle(item);img.loading='lazy';img.decoding='async';
+ a.setAttribute('aria-label',tr('Ampliar póster original: ')+makeTitle(item));
+ const img=node('img');img.src=file;img.alt=tr('Póster original Teacher Nessa: ')+makeTitle(item);img.loading='lazy';img.decoding='async';
  a.appendChild(img);fig.appendChild(a);
  const caption=node('figcaption');
  caption.appendChild(node('div','poster-name',makeTitle(item)));
  caption.appendChild(node('p','poster-description',makeDescription(item)));
  const meta=node('div','poster-meta');meta.appendChild(node('span','poster-tag',courseNames[item.level]||'Teacher Nessa'));
- const link=node('a',null,'Abrir original ↗');link.href=original;link.target='_blank';link.rel='noopener noreferrer';
+ const link=node('a',null,tr('Abrir original ↗'));link.href=original;link.target='_blank';link.rel='noopener noreferrer';
  meta.appendChild(link);caption.appendChild(meta);fig.appendChild(caption);
  return fig;
 }
 function render(){
- const q=search.value.trim().toLocaleLowerCase('es');
- const shown=posters.filter(item=>(active==='all'||item.level===active)&&(makeTitle(item)+' '+makeDescription(item)+' '+(item.kind||'')+' '+(item.topic||'')).toLocaleLowerCase('es').includes(q));
+ const q=search.value.trim().toLocaleLowerCase(L.language);
+ const shown=posters.filter(item=>(active==='all'||item.level===active)&&(makeTitle(item)+' '+makeDescription(item)+' '+(item.kind||'')+' '+(item.topic||'')+' '+(item._originalTitle||'')+' '+(item._originalDescription||'')).toLocaleLowerCase(L.language).includes(q));
  const frag=document.createDocumentFragment();
  for(const item of shown){const el=card(item);if(el)frag.appendChild(el)}
  gallery.replaceChildren(frag);empty.hidden=shown.length!==0;
- count.textContent=(active==='all'?'Recursos visuales':courseNames[active])+' · '+shown.length+(q?' resultados':' recursos visuales');
+ count.textContent=(active==='all'?tr('Recursos visuales'):courseNames[active])+' · '+shown.length+tr(q?' resultados':' recursos visuales');
 }
 filters.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.level;filters.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render()}));
 search.addEventListener('input',render);render();
 const forbiddenDoc=/programaci[oó]n|secuenciaci[oó]n|ex[aá]men(?:es)?|\bexam\b|\bexams\b|diagn[oó]stic/i;
 const seasonalLevels=[
- ['1ESO','Inglés · 1.º ESO'],['2ESO','Inglés · 2.º ESO'],
- ['AMBOS','Inglés · Ambos cursos'],['ATENCION','Atención Educativa · 1.º ESO']
+ ['1ESO',tr('Inglés · 1.º ESO')],['2ESO',tr('Inglés · 2.º ESO')],
+ ['AMBOS',tr('Inglés · Ambos cursos')],['ATENCION','Atención Educativa · 1.º ESO']
 ];
 for(const [id,pattern] of [
  ['halloween',/halloween|samhain|monstruos con corazón|monstruos también tienen corazón/i],['navidad',/navidad|navideñ|christmas|joy ride/i]
@@ -388,25 +404,26 @@ for(const [id,pattern] of [
  const used=new Set();
  const matches=entries.filter(item=>{
   const file=safeFile(item.download)||safeFile(item.audio)||safeFile(item.video);
-  if(!file||used.has(file)||forbiddenDoc.test([item.title,item.file].join(' '))||!pattern.test([item.title,item.topic].join(' ')))return false;
+  if(!file||used.has(file)||forbiddenDoc.test([item._originalTitle||item.title,item.file].join(' '))||!pattern.test([item._originalTitle||item.title,item.topic].join(' ')))return false;
   used.add(file);return true;
  });
  for(const [level,label] of seasonalLevels){
   const group=matches.filter(item=>item.level===level);
   if(!group.length)continue;
-  host.appendChild(node('h4',null,label));
-  const list=node('ul','season-items');
+  const heading=node('h4',null,label),list=node('ul','season-items');
+  if(level==='ATENCION'){heading.lang='es';list.lang='es';}
+  host.appendChild(heading);
   for(const item of group){
    const file=safeFile(item.download)||safeFile(item.audio)||safeFile(item.video);
    const li=node('li'), a=node('a');
    a.href=file;a.target='_blank';a.rel='noopener noreferrer';
    const format=item.preview?'Póster':file.toLowerCase().endsWith('.pdf')?'PDF':item.audio&&!item.download?'Audio':item.video&&!item.download?'Vídeo':'Abrir';
-   a.append(node('span',null,item.title),node('span','season-format',format+' ↗'));
+   a.append(node('span',null,item.title),node('span','season-format',(level==='ATENCION'?format:tr(format))+' ↗'));
    li.appendChild(a);list.appendChild(li);
   }
   host.appendChild(list);
  }
- if(!matches.length)host.appendChild(node('p',null,'Todavía no hay materiales publicados en esta colección.'));
+ if(!matches.length)host.appendChild(node('p',null,tr('Todavía no hay materiales publicados en esta colección.')));
 }
 const otherMaterials=entries.filter(item=>item.download && !item.preview && item.kind!=='Canciones' && ['1ESO','2ESO','AMBOS'].includes(item.level) && safeFile(item.download) && !forbiddenDoc.test([item.title,item.file].join(' ')));
 const other=document.getElementById('otherMaterials');
@@ -419,7 +436,7 @@ for(const level of levelOrder){
   const a=node('a','docrow');a.href=safeFile(item.download);a.target='_blank';a.rel='noopener noreferrer';
   a.appendChild(node('span','doc-icon',(item.download||'').toLowerCase().endsWith('.pdf')?'PDF':'DOC'));
   const mid=node('span','doc-body');mid.appendChild(node('strong',null,item.title||'Material original'));
-  mid.appendChild(node('small',null,String(item.description||'Abrir archivo original.').trim()));
+  mid.appendChild(node('small',null,String(item.description||tr('Abrir archivo original.')).trim()));
   a.append(mid,node('span','openicon','↗'));other.appendChild(a);
  }
 }
@@ -449,29 +466,31 @@ for(const level of levelOrder){
  songs.appendChild(node('h3','song-group',courseNames[level]||'Material musical'));
  for(const item of group){
   const card=node('article','song');
+  const local=item.level==='ATENCION'?x=>x:tr;
+  if(item.level==='ATENCION')card.lang='es';
   const isPlayable=Boolean(safeFile(item.audio)||safeFile(item.video));
-  card.appendChild(node('span','songkind',isPlayable?'♫ AUDIO / VÍDEO ORIGINAL':'✦ LETRA O ACTIVIDAD MUSICAL'));
-  card.appendChild(node('h3',null,item.title||'Canción de Teacher Nessa'));
-  card.appendChild(node('p',null,item.description||'Canción y recurso musical para aprender inglés.'));
+  card.appendChild(node('span','songkind',isPlayable?local('♫ AUDIO / VÍDEO ORIGINAL'):local('✦ LETRA O ACTIVIDAD MUSICAL')));
+  card.appendChild(node('h3',null,item.title||local('Canción de Teacher Nessa')));
+  card.appendChild(node('p',null,item.description||local('Canción y recurso musical para aprender inglés.')));
   const src=safeFile(item.audio)||safeFile(item.video);
   if(src){
    const el=document.createElement(item.video?'video':'audio');el.controls=true;el.preload='none';el.src=src;el.setAttribute('controlsList','nodownload');
-   el.setAttribute('aria-label','Reproducir '+(item.title||'canción'));card.appendChild(el);
+   el.setAttribute('aria-label',local('Reproducir ')+(item.title||local('canción')));card.appendChild(el);
    el.addEventListener('play',()=>document.querySelectorAll('#songCollections audio,#songCollections video').forEach(other=>{if(other!==el)other.pause()}));
   }
   if(safeFile(item.download)){
-   const a=node('a',null,isPlayable?'Abrir archivo original ↗':'Ver letra / material ↗');
+   const a=node('a',null,isPlayable?local('Abrir archivo original ↗'):local('Ver letra / material ↗'));
    a.href=safeFile(item.download);a.target='_blank';a.rel='noopener noreferrer';card.appendChild(a);
   }
   songs.appendChild(card);
  }
 }
-if(!music.length)songs.appendChild(node('p','music-safety-note','Las letras y los audios revisados aparecerán aquí al publicarlos desde tu editor.'));
+if(!music.length)songs.appendChild(node('p','music-safety-note',tr('Las letras y los audios revisados aparecerán aquí al publicarlos desde tu editor.')));
 const dialog=document.getElementById('zoomDialog'),zoom=document.getElementById('dialogImg');
 const caption=document.getElementById('dialogTitle'),original=document.getElementById('originalLink');
 gallery.addEventListener('click',e=>{
  const a=e.target.closest('[data-poster]');if(!a||typeof dialog.showModal!=='function')return;
- e.preventDefault();zoom.src=a.href;zoom.alt='Póster original: '+a.dataset.title;caption.textContent=a.dataset.title;original.href=a.href;dialog.showModal();
+ e.preventDefault();zoom.src=a.href;zoom.alt=tr('Póster original: ')+a.dataset.title;caption.textContent=a.dataset.title;original.href=a.href;dialog.showModal();
 });
 document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});

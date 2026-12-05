@@ -137,6 +137,13 @@ footer{background:#fffaf7;padding:54px 0 26px}.footer-grid{display:grid;grid-tem
 .hero h1 .highlight{white-space:normal}
 .hero-copy{min-width:0}
 </style>
+<style id="tn-language-controls">
+.tn-language-shell{background:#fffaf0;border-bottom:1px solid #e8dfd7}
+.tn-language{max-width:1180px;padding:7px 16px;margin:auto;display:flex;justify-content:flex-end;align-items:center;gap:7px}
+.tn-language a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 13px;border:1.5px solid #191920;border-radius:20px;text-decoration:none;background:#fff;color:#191920;font-size:.81rem;font-weight:800;line-height:1}
+.tn-language a[aria-current="true"]{background:#ffe25c;box-shadow:2px 2px 0 #191920}
+.tn-language a:focus-visible{outline:2px solid #a1326c;outline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip" href="#principal">Saltar al contenido</a>
@@ -146,6 +153,8 @@ footer{background:#fffaf7;padding:54px 0 26px}.footer-grid{display:grid;grid-tem
 <button class="menu-btn" id="menuBtn" aria-label="Abrir navegación" aria-expanded="false" aria-controls="menuLinks">☰</button>
 <nav class="nav-links" id="menuLinks" aria-label="Navegación principal"><a href="#inicio" data-edit="nav_home">Inicio</a><a href="#recursos" data-nav-course="1ESO" data-edit="nav_first">Inglés 1.º ESO</a><a href="#recursos" data-nav-course="2ESO" data-edit="nav_second">Inglés 2.º ESO</a><a href="#recursos" data-nav-course="ATENCION" data-edit="nav_values">Atención Educativa</a><a href="galeria.html" class="gallery-nav">Aprende y crea ✦</a><a class="nav-cta" href="#musica" data-edit="nav_music">Canciones ♫</a></nav>
 </div></header>
+<div class="tn-language-shell"><nav class="tn-language" aria-label="Idioma de la web" data-tn-language>
+<a data-lang="es" href="?lang=es" lang="es">Español</a><a data-lang="en" href="?lang=en" lang="en">English</a></nav></div>
 <main id="principal">
 <section class="hero" id="inicio"><div class="container hero-grid">
 <div class="hero-copy"><span class="eyebrow"><span class="dot"></span> <span data-edit="hero_eyebrow">MADE FOR THE CLASSROOM · 2026—27</span></span>
@@ -202,12 +211,16 @@ VIBES ✦</div></div>
 <footer><div class="container"><div class="footer-grid"><div><div class="footer-brand"><span class="teacher-word" data-edit="brand_teacher">Teacher</span> <em data-edit="brand_nessa">Nessa</em> ✳</div><p data-edit="footer_description">Inglés 1.º y 2.º ESO · Gramática, vocabulario, canciones y rúbricas · Atención Educativa 1.º ESO en español.</p></div><div><h3 data-edit="footer_explore">Explora</h3><ul><li><a href="#recursos" data-nav-course="1ESO" data-edit="nav_first">Inglés 1.º ESO</a></li><li><a href="#recursos" data-nav-course="2ESO" data-edit="nav_second">Inglés 2.º ESO</a></li><li><a href="#recursos" data-nav-course="ATENCION" data-edit="nav_values">Atención Educativa 1.º ESO</a></li><li><a href="#musica" data-edit="footer_music">Canciones</a></li></ul></div><div><h3 data-edit="footer_follow">Sígueme</h3><ul><li><a href="https://www.instagram.com/nessabray/" rel="noopener noreferrer" target="_blank" data-edit="footer_instagram">Instagram · @nessabray ↗</a></li><li><a href="https://x.com/LondonScones" rel="noopener noreferrer" target="_blank" data-edit="footer_x">X · @LondonScones ↗</a></li></ul></div></div><div class="footer-line"><span data-edit="footer_copyright">© Teacher Nessa · Proyecto educativo · 2026</span><span><span data-edit="footer_motto">Made with creativity, music & heart ♡ ·</span> <a href="editar.html" title="Revisar canciones originales y abrir el editor privado" data-edit="footer_editor">Mi panel de edición y canciones</a></span></div></div></footer>
 <div class="dialog-backdrop" id="detailBackdrop" aria-hidden="true"><div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1"><button class="close" id="closeDetail" aria-label="Cerrar ficha">×</button><span class="tiny-tag" id="detailCode">TN</span><h3 id="detailTitle"></h3><p id="detailCategory" class="mono"></p><p id="detailDescription"></p><div class="detail-label" data-edit="detail_usage_label">Ejemplo de uso en clase</div><p id="detailUsage" class="detail-value"></p><div class="detail-label" data-edit="detail_file_label">Archivo de referencia</div><p class="detail-file" id="detailFile"></p><p class="detail-access" id="detailAccess" aria-live="polite"></p><a id="detailDownload" class="btn btn-pink" href="#" download style="margin-top:14px;display:none;justify-content:center" data-edit="detail_download">Descargar material ↗</a><div id="detailExtraFiles" class="extra-downloads"></div><div id="detailMedia" class="detail-media"></div><p class="dialog-note" data-edit="detail_note">Descarga gratuita para uso educativo. Los materiales de terceros y los documentos internos requieren autorización y revisión adicional.</p></div></div>
 <div class="toast" id="toast" aria-live="polite"></div>
+<script src="assets/tn-english-catalogue.js"></script>
+<script src="assets/tn-language.js"></script>
 <script src="datos/materiales.js"></script>
 <script src="datos/sitio.js"></script>
 <script src="datos/quiz.js"></script>
 <script>
-const MATERIALS=window.TN_MATERIALS||[];
-const TN_SETTINGS=window.TN_SITE||{};
+const L=window.TN_LANGUAGE||{english:false,language:'es',tr:x=>x,entries:x=>x,settings:x=>x};
+const tr=L.tr;
+const MATERIALS=L.entries(window.TN_MATERIALS||[]);
+const TN_SETTINGS=L.settings(window.TN_SITE||{});
 const tnText=(key,fallback)=>typeof TN_SETTINGS[key]==='string'?TN_SETTINGS[key]:fallback;
 const $$=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
 const $=(sel,root=document)=>root.querySelector(sel);
@@ -234,19 +247,19 @@ function initMusicPlayers(){
  categories.forEach(group=>{
   const shelf=document.createElement('section');shelf.className='music-shelf';
   const heading=document.createElement('h3');heading.className='music-shelf-title';
-  heading.textContent=labels[group]||'Sin grupo asignado · revisar en el editor';
+  heading.textContent=labels[group]||tr('Sin grupo asignado · revisar en el editor');
   const grid=document.createElement('div');grid.className='music-cards';
   shelf.append(heading,grid);host.appendChild(shelf);
   music.filter(item=>(labels[item.music_group]?item.music_group:'PENDING')===group).forEach(item=>{
    const card=document.createElement('article');card.className='music-card';
-   const tag=document.createElement('span');tag.className='track';tag.textContent=labels[group]||'PENDIENTE DE CLASIFICAR';
+   const tag=document.createElement('span');tag.className='track';tag.textContent=labels[group]||tr('PENDIENTE DE CLASIFICAR');
    const title=document.createElement('h3');title.textContent=item.title;
-   const description=document.createElement('p');description.textContent=item.description||'Canción educativa de Teacher Nessa.';
+   const description=document.createElement('p');description.textContent=item.description||tr('Canción educativa de Teacher Nessa.');
    const note=document.createElement('span');note.className='music-file-note';
-   note.textContent='Ficha '+item.id+' · '+(item.file||'MP3');
+   note.textContent=tr('Ficha ')+item.id+' · '+(item.file||'MP3');
    const row=document.createElement('div');row.className='music-audio-row';
    const caption=document.createElement('span');caption.className='music-audio-label';
-   caption.textContent='Escuchar '+(labels[group]||'audio sin clasificar');
+   caption.textContent=tr('Escuchar ')+(labels[group]||tr('audio sin clasificar'));
    const audio=document.createElement(item.video?'video':'audio');audio.controls=true;audio.preload='none';audio.style.maxWidth='100%';
    audio.setAttribute('controlsList','nodownload');audio.setAttribute('aria-label',caption.textContent+' · '+item.title);
    audio.src=item.video||item.audio;
@@ -266,23 +279,24 @@ function dataMatch(item){
  const q=normalize(searchTerm);
  const byCourse=cat==='all'||item.level===cat;
  const byKind=kind==='all'||item.kind===kind;
- const fields=[item.title,item.description,item.topic,item.category,item.kind,item.course_label,item.id].join(' ');
+ const fields=[item.title,item.description,item._originalTitle,item._originalDescription,item.topic,item.category,item.kind,item.course_label,item.id].join(' ');
  return byCourse&&byKind&&(!onlyDownload||!!item.download)&&(!q||normalize(fields).includes(q));
 }
 function resourceCard(item){
- return '<button class="resource-card '+(item.preview?'poster-original':'document-resource')+'" data-id="'+escapeHTML(item.id)+'" aria-label="'+(item.preview?'Ver póster original: ':'Ver material original: ')+escapeHTML(item.title)+'">'
- +'<div class="res-top"><span class="res-code">'+escapeHTML(item.id)+'</span><span class="res-category">'+escapeHTML(item.kind)+' · '+escapeHTML(item.course_label)+'</span></div>'
- +(item.preview?'<img class="res-preview" loading="lazy" decoding="async" src="'+escapeHTML(item.preview)+'" alt="Vista previa de '+escapeHTML(item.title)+'">':'')
+ const local=item.level==='ATENCION'?x=>x:tr;
+ return '<button class="resource-card '+(item.preview?'poster-original':'document-resource')+'" data-id="'+escapeHTML(item.id)+'"'+(item.level==='ATENCION'?' lang="es"':'')+' aria-label="'+local(item.preview?'Ver póster original: ':'Ver material original: ')+escapeHTML(item.title)+'">'
+ +'<div class="res-top"><span class="res-code">'+escapeHTML(item.id)+'</span><span class="res-category">'+escapeHTML(local(item.kind))+' · '+escapeHTML(item.course_label)+'</span></div>'
+ +(item.preview?'<img class="res-preview" loading="lazy" decoding="async" src="'+escapeHTML(item.preview)+'" alt="'+local('Vista previa de ')+escapeHTML(item.title)+'">':'')
  +'<h3>'+escapeHTML(item.title)+'</h3><p>'+escapeHTML(item.description)+'</p>'
- +'<div class="res-foot"><span><span class="res-available">'+(item.preview?'PÓSTER ORIGINAL':(item.download?escapeHTML(tnText('resource_card_included','ARCHIVO INCLUIDO')):escapeHTML(tnText('resource_card_play','REPRODUCIR'))))+'</span></span><span>'+(item.preview?'ABRIR PÓSTER ↗':escapeHTML(tnText('resource_card_view','VER FICHA ↗')))+'</span></div></button>';
+ +'<div class="res-foot"><span><span class="res-available">'+(item.preview?local('PÓSTER ORIGINAL'):(item.download?escapeHTML(item.level==='ATENCION'?'ARCHIVO INCLUIDO':tnText('resource_card_included','ARCHIVO INCLUIDO')):escapeHTML(item.level==='ATENCION'?'REPRODUCIR':tnText('resource_card_play','REPRODUCIR'))))+'</span></span><span>'+(item.preview?local('ABRIR PÓSTER ↗'):escapeHTML(item.level==='ATENCION'?'VER FICHA ↗':tnText('resource_card_view','VER FICHA ↗')))+'</span></div></button>';
 }
 function render(){
  const list=MATERIALS.filter(dataMatch);
  $('#count').textContent=String(list.length);
  const grid=$('#resultGrid');
  if(!list.length){grid.innerHTML='<div class="res-empty">'+escapeHTML(tnText('resources_empty','No hemos encontrado un archivo publicado con esos filtros. Prueba otra palabra o curso ✳'))+'</div>';$('#loadMore').hidden=true;return;}
- const chunks=COURSE_ORDER.map(c=>({label:c.label,items:list.filter(item=>item.level===c.id)})).filter(c=>c.items.length);
- grid.innerHTML=chunks.map(group=>'<section class="course-block"><h3>'+escapeHTML(group.label)+' <small>'+group.items.length+' '+escapeHTML(tnText('resource_group_count','recursos'))+'</small></h3>'
+ const chunks=COURSE_ORDER.map(c=>({id:c.id,label:c.label,items:list.filter(item=>item.level===c.id)})).filter(c=>c.items.length);
+ grid.innerHTML=chunks.map(group=>'<section class="course-block"'+(group.id==='ATENCION'?' lang="es"':'')+'><h3>'+escapeHTML(group.label)+' <small>'+group.items.length+' '+escapeHTML(group.id==='ATENCION'?'recursos':tnText('resource_group_count','recursos'))+'</small></h3>'
  +'<div class="resource-grid">'+group.items.slice(0,limit).map(resourceCard).join('')+'</div></section>').join('');
  $('#loadMore').hidden=chunks.every(group=>group.items.length<=limit);
 }
@@ -304,29 +318,38 @@ $('#loadMore').addEventListener('click',()=>{limit+=8;render();});
 $('#resultGrid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){const item=MATERIALS.find(x=>x.id===b.dataset.id);if(item)openDetail(item);}});
 function openDetail(item){
  lastFocus=document.activeElement;
+ const spanish=item.level==='ATENCION';
+ const local=spanish?x=>x:tr;
+ $('.detail-dialog').lang=spanish?'es':L.language;
+ $('#closeDetail').setAttribute('aria-label',spanish||!L.english?'Cerrar ficha':'Close resource');
+ $('[data-edit="detail_usage_label"]').textContent=spanish?'Ejemplo de uso en clase':tnText('detail_usage_label','Ejemplo de uso en clase');
+ $('[data-edit="detail_file_label"]').textContent=spanish?'Archivo de referencia':tnText('detail_file_label','Archivo de referencia');
+ $('[data-edit="detail_note"]').textContent=spanish?'Descarga gratuita para uso educativo.':tnText('detail_note','Descarga gratuita para uso educativo.');
  $('#detailTitle').textContent=item.title;
  $('#detailCode').textContent=item.id;
- $('#detailCategory').textContent=item.kind+' · '+item.category;
+ $('#detailCategory').textContent=local(item.kind)+' · '+local(item.category);
  $('#detailDescription').textContent=item.description||'';
- $('#detailUsage').textContent=item.usage||'Actividad para el aula.';
- $('#detailFile').textContent=item.file||'Archivo del material';
- $('#detailAccess').textContent=item.access||'Material disponible';
+ $('#detailUsage').textContent=spanish||!L.english?item.usage||'Actividad para el aula.':item.usage_en||'';
+ $('#detailUsage').hidden=!$('#detailUsage').textContent;
+ $('[data-edit="detail_usage_label"]').hidden=$('#detailUsage').hidden;
+ $('#detailFile').textContent=item.file|| (spanish||!L.english?'Archivo del material':'Resource file');
+ $('#detailAccess').textContent=item.access||local('Material disponible');
  const download=$('#detailDownload');
  if(item.download){
   download.href=item.download;download.setAttribute('download',(item.download||'').split('/').pop()||'teacher-nessa');
-  download.style.display='inline-flex';download.textContent=tnText('detail_download','Descargar archivo ↗');
+  download.style.display='inline-flex';download.textContent=spanish?'Descargar archivo ↗':tnText('detail_download','Descargar archivo ↗');
  }else{download.style.display='none';download.removeAttribute('href');}
  const extra=$('#detailExtraFiles');extra.replaceChildren();
  (item.downloads||[]).slice(1).forEach(doc=>{
   const link=document.createElement('a');link.className='btn btn-yellow';
   link.href=doc.url;link.setAttribute('download',doc.name||'material');
-  link.textContent=tnText('detail_extra_download','Descargar también:')+' '+(doc.name||'archivo');
+  link.textContent=(spanish?'Descargar también:':tnText('detail_extra_download','Descargar también:'))+' '+(doc.name||'archivo');
   extra.appendChild(link);
  });
  const media=$('#detailMedia');media.replaceChildren();
  if(item.preview){
   const poster=document.createElement('img');poster.src=item.preview;
-  poster.loading='lazy';poster.alt='Póster: '+item.title;poster.className='full-poster';
+  poster.loading='lazy';poster.alt=local('Póster: ')+item.title;poster.className='full-poster';
   media.appendChild(poster);
  }
  const src=item.video||item.audio;
@@ -334,7 +357,7 @@ function openDetail(item){
   const player=document.createElement(item.video?'video':'audio');
   player.controls=true;player.preload='none';player.src=src;
   player.style.width='100%';player.style.maxWidth='100%';
-  player.setAttribute('aria-label','Reproducir '+item.title);
+  player.setAttribute('aria-label',local('Reproducir ')+item.title);
   media.appendChild(player);
  }
  $('#detailBackdrop').classList.add('open');
@@ -346,8 +369,8 @@ $('#closeDetail').addEventListener('click',closeDetail);
 $('#detailBackdrop').addEventListener('click',e=>{if(e.target.id==='detailBackdrop')closeDetail();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detailBackdrop').classList.contains('open'))closeDetail();if(e.key==='Tab'&&$('#detailBackdrop').classList.contains('open')){const dialog=$('.detail-dialog');const buttons=$$('button,a,input',[dialog][0]).filter(n=>!n.disabled);if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 const menu=$('#menuLinks'),menuBtn=$('#menuBtn');menuBtn.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});$$('a',menu).forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
-const quiz=Array.isArray(window.TN_QUIZ)?window.TN_QUIZ:[];let qIndex=0,qScore=0,qAnswered=false;
-function showQuiz(){const s=$('#quizStage');if(qIndex>=quiz.length){s.innerHTML=`<p class="question">${escapeHTML(tnText("quiz_complete_title","¡Reto terminado! ✨"))}</p><p>${escapeHTML(tnText("quiz_score_prefix","Has acertado"))} <strong>${qScore} de ${quiz.length}</strong> preguntas.</p><p>${qScore===quiz.length?tnText('quiz_perfect','Brilliant! You are a grammar superstar.'):tnText('quiz_good','Good job! Cada intento cuenta.')}</p>`;$('#quizReset').hidden=false;return;}const q=quiz[qIndex];qAnswered=false;$('#quizReset').hidden=true;s.innerHTML=`<p class="mono" style="color:var(--violet);margin-top:20px">${escapeHTML(tnText("quiz_question_label","Pregunta"))} ${qIndex+1} / ${quiz.length}</p><p class="question">${escapeHTML(q.q)}</p><div class="quiz-options">${q.answers.map((a,i)=>`<button class="quiz-answer" data-answer="${i}">${escapeHTML(a)}</button>`).join('')}</div><div class="quiz-feedback" aria-live="polite"></div>`;}
+const qRaw=Array.isArray(window.TN_QUIZ)?window.TN_QUIZ:[];const quiz=L.quiz?L.quiz(qRaw):qRaw;let qIndex=0,qScore=0,qAnswered=false;
+function showQuiz(){const s=$('#quizStage');if(qIndex>=quiz.length){s.innerHTML=`<p class="question">${escapeHTML(tnText("quiz_complete_title","¡Reto terminado! ✨"))}</p><p>${escapeHTML(tnText("quiz_score_prefix","Has acertado"))} <strong>${qScore}${tr(' de ')}${quiz.length}</strong>${tr(' preguntas.')}</p><p>${qScore===quiz.length?tnText('quiz_perfect','Brilliant! You are a grammar superstar.'):tnText('quiz_good','Good job! Cada intento cuenta.')}</p>`;$('#quizReset').hidden=false;return;}const q=quiz[qIndex];qAnswered=false;$('#quizReset').hidden=true;s.innerHTML=`<p class="mono" style="color:var(--violet);margin-top:20px">${escapeHTML(tnText("quiz_question_label","Pregunta"))} ${qIndex+1} / ${quiz.length}</p><p class="question">${escapeHTML(q.q)}</p><div class="quiz-options">${q.answers.map((a,i)=>`<button class="quiz-answer" data-answer="${i}">${escapeHTML(a)}</button>`).join('')}</div><div class="quiz-feedback" aria-live="polite"></div>`;}
 $('#quizStage').addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b||qAnswered)return;qAnswered=true;const q=quiz[qIndex],selected=Number(b.dataset.answer);if(selected===q.correct)qScore++;$$('.quiz-answer',$('#quizStage')).forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===q.correct)x.classList.add('correct');else if(Number(x.dataset.answer)===selected)x.classList.add('wrong');});$('.quiz-feedback',$('#quizStage')).innerHTML=`${selected===q.correct?escapeHTML(tnText('quiz_correct','✅ ¡Correcto!')):escapeHTML(tnText('quiz_wrong','💡 Casi...'))} ${escapeHTML(q.why)} <button class="btn btn-pink" id="nextQuiz" style="display:block;margin-top:13px">${qIndex===quiz.length-1?tnText('quiz_result','Ver resultado'):tnText('quiz_next','Siguiente pregunta')} →</button>`;});
 $('#quizStage').addEventListener('click',e=>{if(e.target?.id==='nextQuiz'){qIndex++;showQuiz();}});
 $('#quizReset').addEventListener('click',()=>{qIndex=0;qScore=0;showQuiz();});
@@ -411,7 +434,7 @@ render();showQuiz();
  }
  if(typeof cfg.resources_search_placeholder==='string')document.getElementById('search').placeholder=cfg.resources_search_placeholder;
  const quizMeta=document.getElementById('quizMeta');
- if(quizMeta)quizMeta.textContent=quiz.length+' preguntas · '+tnText('quiz_topic_label','Present Perfect');
+ if(quizMeta)quizMeta.textContent=quiz.length+tr(' preguntas · ')+tnText('quiz_topic_label','Present Perfect');
  const quizSection=document.getElementById('reto');
  if(quizSection && (cfg.show_quiz===false || !quiz.length))quizSection.hidden=true;
  if(cfg.show_resources===false)document.getElementById('recursos').hidden=true;
