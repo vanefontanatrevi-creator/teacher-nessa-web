@@ -208,7 +208,7 @@ dialog::backdrop{background:#141019dd}
 <body>
 <header class="sitehead"><div class="container headrow"><a class="brand" href="index.html"><span class="brand-mark">TN</span><span class="teacher">Teacher</span><span class="nessa">Nessa</span> ✳</a><a class="back" href="index.html">← Inicio</a></div></header>
 <div class="tn-language-shell"><nav class="tn-language" aria-label="Idioma de la web" data-tn-language>
-<a data-lang="es" href="?lang=es" lang="es">Español</a><a data-lang="en" href="?lang=en" lang="en">English</a></nav></div>
+<a id="tn-quiz" style="margin-right:auto;scroll-margin-top:85px" href="juego.html?lang=es">✦ Minitest</a><a data-lang="es" href="?lang=es" lang="es">Español</a><a data-lang="en" href="?lang=en" lang="en">English</a></nav></div>
 <main>
 <section class="hero-cover">
  <div class="container cover-grid">
@@ -297,6 +297,7 @@ const L=window.TN_LANGUAGE||{english:false,language:'es',tr:x=>x,entries:x=>x,se
 const tr=L.tr;
 const entries=L.entries(Array.isArray(window.TN_MATERIALS)?window.TN_MATERIALS:[]);
 const site=L.settings(window.TN_SITE||{});
+if(L.english){const quizLink=document.getElementById('tn-quiz');quizLink.href='juego.html?lang=en';quizLink.textContent='✦ Mini quiz';}
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
  const credits=document.getElementById('tn-credits');

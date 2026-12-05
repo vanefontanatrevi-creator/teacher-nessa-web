@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f637a4">
+<title>Minitest de inglés · Teacher Nessa</title>
+<style>
+:root{--ink:#191920;--pink:#f637a4;--yellow:#ffe25c;--green:#b4f1d7}
+*{box-sizing:border-box}body{margin:0;background:#fff6fc;color:var(--ink);font:1rem/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{width:min(100%,720px);margin:auto;padding:20px clamp(16px,5vw,36px) 48px}nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:.2em}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+header{margin:24px 0}.brand{font-weight:850;font-size:.81rem;letter-spacing:.13em;color:#942061}
+h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04;letter-spacing:-.04em;margin:.2em 0}
+p{margin:.65em 0}#card{padding:clamp(14px,4vw,27px);border:2px solid var(--ink);border-radius:18px;background:white;box-shadow:5px 6px 0 var(--ink)}
+#step{font-weight:800;font-size:.86rem;color:#704259}
+h2{font-size:clamp(1.2rem,5vw,1.7rem);margin:.45em 0 .75em}
+#answers{display:grid;gap:10px}button{font:inherit;color:inherit;font-weight:750;background:white;border:2px solid var(--ink);border-radius:10px;min-height:48px;cursor:pointer;padding:9px 14px;text-align:left;width:100%}
+button[aria-disabled=true]{opacity:1;cursor:default}button.correct{background:var(--green)}button.wrong{background:#ffdae7}
+#next{margin-top:9px;background:var(--yellow);width:auto;box-shadow:3px 3px 0 var(--ink)}
+:focus-visible{outline:3px solid #a1326c;outline-offset:3px}.privacy{font-size:.87rem;color:#60545f;margin-top:22px}
+</style></head>
+<body><main>
+<nav><a id="back" href="galeria.html?lang=es">← Galería</a><a id="switch" href="?lang=en" lang="en">English</a></nav>
+<header><span class="brand">✦ TEACHER NESSA</span><h1 id="title">Minitest de inglés</h1><p id="intro">Diez preguntas de gramática y vocabulario. Elige una respuesta y descubre el porqué al instante.</p></header>
+<section id="card" aria-labelledby="question" hidden><div id="step"></div><h2 id="question" tabindex="-1" lang="en"></h2><div id="answers" lang="en"></div><p id="feedback" aria-live="polite"></p><button id="next" type="button" hidden></button></section>
+<noscript><p>Activa JavaScript para jugar. / Enable JavaScript to play.</p></noscript>
+<p id="privacy" class="privacy">No necesitas cuenta. Tus respuestas no se guardan ni se envían.</p>
+</main><script>
+'use strict';
+const qs=[["My sister ___ her homework after dinner.",["do","does","doing"],1,"Con he, she e it, usamos does en presente simple.","Use does with he, she and it in the present simple."],["We ___ a film last night.",["watch","have watched","watched"],2,"Last night indica un momento terminado: usamos el pasado simple.","Last night is a finished time, so use the past simple."],["You ___ bring a dictionary. I've got one for everyone.",["don't have to","mustn't","can't"],0,"Don't have to significa que no es necesario, no que esté prohibido.","Don't have to means it isn't necessary, not that it is forbidden."],["I haven't finished my poster ___.",["already","yet","since"],1,"Yet suele ir al final de las frases negativas en present perfect.","Yet often goes at the end of negative present perfect sentences."],["Look! The dog ___ in the snow.",["run","runs","is running"],2,"Look! señala algo que ocurre ahora: usamos is running.","Look! points to something happening now: use is running."],["Which word means the opposite of cheap?",["expensive","early","easy"],0,"Cheap significa barato. Su contrario es expensive, caro.","Cheap is the opposite of expensive."],["You ___ shout in the library. It’s against the rules.",["don't have to","mustn't","should"],1,"Mustn't expresa prohibición: no está permitido gritar.","Mustn't expresses prohibition: shouting is not allowed."],["I was reading when the phone ___.",["rings","was ringing","rang"],2,"La lectura ya estaba en marcha; rang marca el hecho puntual que la interrumpe.","The reading was already in progress; rang is the event that interrupts it."],["Please ___ a photo of the poster.",["take","make","do"],0,"En inglés decimos take a photo para «hacer una foto».","Take a photo is the usual expression in English."],["We've lived here ___ 2022.",["for","since","yet"],1,"Since indica cuándo empezó algo. For indica cuánto tiempo lleva.","Since gives the starting point. For gives the length of time."]];
+const english=new URLSearchParams(location.search).get('lang')==='en';
+const T=(es,en)=>english?en:es;
+const $=id=>document.getElementById(id);
+document.documentElement.lang=T('es','en');
+document.title=T('Minitest de inglés','English mini quiz')+' · Teacher Nessa';
+$('title').textContent=T('Minitest de inglés','English mini quiz');
+$('back').href='galeria.html?lang='+T('es','en')+'#tn-quiz';
+$('back').textContent=T('← Galería','← Gallery');
+$('switch').href='?lang='+T('en','es');
+$('switch').lang=T('en','es');
+$('switch').textContent=T('English','Español');
+$('intro').textContent=T('Diez preguntas de gramática y vocabulario. Elige una respuesta y descubre el porqué al instante.','Ten grammar and vocabulary questions. Pick an answer and find out why straight away.');
+$('privacy').textContent=T('No necesitas cuenta. Tus respuestas no se guardan ni se envían.','No account needed. Your answers aren’t saved or sent.');
+let i=0,score=0,answered=false;
+function render(moveFocus=false){
+ const end=i===qs.length;
+ answered=false;
+ $('answers').replaceChildren();$('feedback').textContent='';
+ $('step').textContent=end?T('RESULTADO FINAL','FINAL SCORE'):T('Pregunta ','Question ')+(i+1)+' / '+qs.length;
+ $('question').lang=end?T('es','en'):'en';
+ $('question').textContent=end?T('Has acertado ','You got ')+score+' / '+qs.length:qs[i][0];
+ $('next').hidden=!end;
+ $('next').textContent=end?T('Volver a jugar','Play again'):i===qs.length-1?T('Ver resultado','See your score'):T('Siguiente pregunta','Next question');
+ if(!end)qs[i][1].forEach((value,k)=>{
+   const b=document.createElement('button');b.type='button';b.textContent=value;
+   b.addEventListener('click',()=>choose(k));$('answers').append(b);
+ });
+ if(moveFocus)$('question').focus();
+}
+function choose(k){
+ if(answered)return;
+ answered=true;
+ const [,options,key,es,en]=qs[i],right=k===key;
+ if(right)score++;
+ const buttons=Array.from($('answers').children);
+ buttons.forEach((b,j)=>{
+  b.setAttribute('aria-disabled','true');
+  if(j===key)b.classList.add('correct');
+  else if(j===k)b.classList.add('wrong');
+ });
+ $('feedback').textContent=(right?T('¡Correcto! ','Correct! '):T('La respuesta es: ','The answer is: ')+options[key]+'. ')+T(es,en);
+ $('next').hidden=false;
+}
+$('next').addEventListener('click',()=>{
+ if(i===qs.length){i=0;score=0;}else if(answered)i++;else return;
+ render(true);
+});
+$('card').hidden=false;
+render();
+</script></body></html>
