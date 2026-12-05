@@ -144,6 +144,7 @@ footer{background:#fffaf7;padding:54px 0 26px}.footer-grid{display:grid;grid-tem
 .tn-language a[aria-current="true"]{background:#ffe25c;box-shadow:2px 2px 0 #191920}
 .tn-language a:focus-visible{outline:2px solid #a1326c;outline-offset:3px}
 </style>
+<style>#tnCourseBadge[hidden]{display:none!important}</style>
 </head>
 <body>
 <a class="skip" href="#principal">Saltar al contenido</a>
@@ -157,7 +158,7 @@ footer{background:#fffaf7;padding:54px 0 26px}.footer-grid{display:grid;grid-tem
 <a data-lang="es" href="?lang=es" lang="es">Español</a><a data-lang="en" href="?lang=en" lang="en">English</a></nav></div>
 <main id="principal">
 <section class="hero" id="inicio"><div class="container hero-grid">
-<div class="hero-copy"><span class="eyebrow"><span class="dot"></span> <span data-edit="hero_eyebrow">MADE FOR THE CLASSROOM · 2026—27</span></span>
+<div class="hero-copy"><span class="eyebrow" id="tnCourseBadge" hidden><span class="dot"></span> <span data-edit="hero_eyebrow"></span></span>
 <h1><span data-edit="hero_line1">El inglés</span><br><span data-edit="hero_line2_pre">se</span> <span class="highlight" data-edit="hero_line2_highlight">vive,</span><br><span data-edit="hero_line3_pre">se</span> <span class="script" data-edit="hero_line3_highlight">canta</span><br><span data-edit="hero_line4">y se crea</span><span style="color:var(--pink)">.</span></h1>
 <p class="lead">¡Bienvenidos a Teacher Nessa! Gramática y vocabulario en inglés para 1.º y 2.º de ESO, rúbricas, canciones y actividades de Atención Educativa en español para 1.º ESO.</p>
 <div class="hero-actions"><a class="btn btn-pink" href="galeria.html"><span data-edit="hero_primary_cta">Explorar materiales</span> <span aria-hidden="true">↗</span></a><a class="btn btn-yellow" href="#musica"><span data-edit="hero_music_cta">Rincón musical</span> <span aria-hidden="true">♫</span></a></div>
@@ -415,6 +416,9 @@ render();showQuiz();
  const insta=document.querySelector('a[href*="instagram.com"]');if(insta&&/^https:\/\/www\.instagram\.com\//.test(cfg.instagram||''))insta.href=cfg.instagram;
  const twitter=document.querySelector('a[href*="x.com/"]');if(twitter&&/^https:\/\/x\.com\//.test(cfg.x||''))twitter.href=cfg.x;
  const music=document.querySelector('#musica');if(music && cfg.show_music===false) music.style.display='none';
+
+ const courseBadge=document.getElementById('tnCourseBadge');
+ if(courseBadge)courseBadge.hidden=!(typeof cfg.hero_eyebrow==='string'&&cfg.hero_eyebrow.trim());
 
  // Public text and theme options controlled by Pages CMS.
  document.querySelectorAll('[data-edit]').forEach(el=>{
