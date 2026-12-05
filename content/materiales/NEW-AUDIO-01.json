@@ -1,0 +1,16 @@
+{
+  "id": "NEW-AUDIO-01",
+  "title": "Animal Vocabulary Song · 1.º A",
+  "description": "Vocabulario de animales en inglés y español. Letra y concepto de Teacher Nessa; música creada con Suno.",
+  "category": "Inglés 1.º ESO",
+  "public_kind": "Canciones",
+  "asset": "/recursos/audio/animal-vocabulary-1a.mp3",
+  "published": true,
+  "download_enabled": false,
+  "rights_checked": true,
+  "privacy_checked": true,
+  "internal": false,
+  "listen_enabled": true,
+  "audio_verified": true,
+  "music_group": "1A"
+}

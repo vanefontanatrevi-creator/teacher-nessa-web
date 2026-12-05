@@ -70,9 +70,9 @@ dialog::backdrop{background:#141019dd}
 .sheet .s-stars{font-size:2rem;color:var(--pink);z-index:1}.bigmic{font-size:5.5rem;filter:drop-shadow(3px 4px 0 #222);z-index:1}
 .sheet strong{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(2rem,4vw,3.1rem);line-height:1.02;z-index:1}
 .sheet strong span{color:var(--pink)}
-.sheet-caption{margin-top:17px;background:var(--yellow);border:2px solid var(--ink);padding:7px 12px;font-size:.72rem;font-weight:900;z-index:1}
+.sheet-footer{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;margin-top:17px}.sheet-caption{white-space:nowrap;background:var(--yellow);border:2px solid var(--ink);padding:7px 12px;font-size:.72rem;font-weight:900;z-index:1}
 .tape{position:absolute;top:12px;left:8px;z-index:2;background:var(--pink);color:white;padding:10px 15px;border:2px solid var(--ink);font-family:monospace;font-weight:900;transform:rotate(-11deg)}
-.heartnote{position:absolute;bottom:0;right:0;color:var(--pink);font-size:8rem;transform:rotate(-11deg)}
+.heartnote{flex:none;color:var(--pink);font-size:2.4rem;line-height:1;transform:rotate(-11deg);z-index:1}
 .marquee{background:#c9f0e2;border-bottom:2px solid var(--ink);font-family:monospace;font-weight:900;letter-spacing:.05em;font-size:.87rem;padding:14px 0;text-align:center}
 .library-section{padding-top:68px;padding-bottom:63px}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}
@@ -132,7 +132,7 @@ dialog::backdrop{background:#141019dd}
 .closing p{color:#685467}.closing-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:17px;font-weight:900;font-size:.9rem}.closing-links a{color:#a81e72}
 [hidden]{display:none!important}
 @media(max-width:960px){.cover-grid{grid-template-columns:1fr .7fr}.cover-illustration{min-height:380px}.sheet{width:min(100%,300px)}.music-top{grid-template-columns:1fr 250px}.vinyl{width:225px;height:225px}}
-@media(max-width:730px){.cover-grid{grid-template-columns:1fr;gap:15px;padding-top:35px;padding-bottom:35px}.cover-copy h1{font-size:clamp(3rem,12vw,4.5rem)}.cover-illustration{min-height:330px}.sheet{width:255px}.sheet .bigmic{font-size:3.8rem}.cover-illustration .tape{left:calc(50% - 180px);font-size:.73rem}.heartnote{right:15%;font-size:5rem}.section-heading{display:block}.section-heading p{margin-top:12px}.library-section{padding-top:48px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}.music-top{display:block}.record-wrap{min-height:245px}.vinyl{width:215px;height:215px}.songs-grid{grid-template-columns:1fr}}
+@media(max-width:730px){.cover-grid{grid-template-columns:1fr;gap:15px;padding-top:35px;padding-bottom:35px}.cover-copy h1{font-size:clamp(3rem,12vw,4.5rem)}.cover-illustration{min-height:330px}.sheet{width:255px}.sheet .bigmic{font-size:3.8rem}.cover-illustration .tape{left:calc(50% - 180px);font-size:.73rem}.heartnote{font-size:1.75rem}.sheet-caption{padding:6px 8px;font-size:.67rem}.section-heading{display:block}.section-heading p{margin-top:12px}.library-section{padding-top:48px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}.music-top{display:block}.record-wrap{min-height:245px}.vinyl{width:215px;height:215px}.songs-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.gallery{grid-template-columns:1fr}.poster-link{max-width:550px}.poster figcaption{max-width:550px}.cover-actions .big-btn{flex:1}.filter{font-size:.81rem;padding:9px 11px}.marquee{font-size:.68rem}.song-group{margin-top:5px}}
 @media(prefers-reduced-motion:reduce){.vinyl{animation:none}}
 
@@ -171,8 +171,7 @@ dialog::backdrop{background:#141019dd}
   </div>
   <div class="cover-illustration" aria-hidden="true">
    <div class="tape">TEACHER NESSA ORIGINALS ★</div>
-   <div class="sheet"><div class="s-stars">✦ ✳ ✦</div><div class="bigmic">🎤</div><strong>READ IT.<br>SEE IT.<br><span>SING IT!</span></strong><div class="sheet-caption">YOUR ENGLISH, YOUR WAY</div></div>
-   <div class="heartnote">♡</div>
+   <div class="sheet"><div class="s-stars">✦ ✳ ✦</div><div class="bigmic">🎤</div><strong>READ IT.<br>SEE IT.<br><span>SING IT!</span></strong><div class="sheet-footer"><div class="sheet-caption">YOUR ENGLISH, YOUR WAY</div><span class="heartnote">♡</span></div></div>
   </div>
  </div>
 </section>
