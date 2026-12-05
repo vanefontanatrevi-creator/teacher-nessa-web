@@ -900,5 +900,64 @@ window.TN_MATERIALS=[
     "level": "ATENCION",
     "preview": "recursos/posters/atencion/somos-distintos.webp",
     "download": "recursos/posters/atencion/somos-distintos.webp"
+  },
+  {
+    "id": "AE-MEDIACION",
+    "title": "El diálogo y la mediación",
+    "description": "Ficha-póster con una historia, preguntas, comunicación asertiva y una mediación para representar.",
+    "level": "ATENCION",
+    "kind": "Póster original",
+    "download": "recursos/posters/atencion/dialogo-mediacion.webp",
+    "preview": "recursos/posters/atencion/dialogo-mediacion.webp"
+  },
+  {
+    "id": "MOD-01",
+    "title": "Modal Verbs · Póster 1",
+    "description": "Ejercicios 1–15: forma base y tercera persona con have to y need to.",
+    "level": "AMBOS",
+    "kind": "Póster original",
+    "download": "recursos/posters/modal-verbs-1.webp",
+    "preview": "recursos/posters/modal-verbs-1.webp"
+  },
+  {
+    "id": "MOD-02",
+    "title": "Modal Verbs · Póster 2",
+    "description": "Ejercicios 16–30: obligación, prohibición, consejo y habilidad.",
+    "level": "AMBOS",
+    "kind": "Póster original",
+    "download": "recursos/posters/modal-verbs-2.webp",
+    "preview": "recursos/posters/modal-verbs-2.webp"
+  },
+  {
+    "id": "MOD-PDF",
+    "title": "Modal Verbs · 30 ejercicios",
+    "description": "Los dos pósteres en un único PDF imprimible.",
+    "level": "AMBOS",
+    "kind": "Ficha",
+    "download": "recursos/Teacher_Nessa_30_Ejercicios_Modales.pdf"
+  },
+  {
+    "id": "MOD-SOL",
+    "title": "Modal Verbs · 30 ejercicios con soluciones explicadas",
+    "description": "Los dos pósteres y el solucionario razonado de cada actividad.",
+    "level": "AMBOS",
+    "kind": "Ficha",
+    "download": "recursos/Teacher_Nessa_30_Ejercicios_Modales_Con_Soluciones.pdf"
+  },
+  {
+    "id": "XMAS-01",
+    "title": "Christmas Around the World · 1.º ESO Sección",
+    "description": "Tres fichas en inglés para leer, entrevistar y comparar tradiciones navideñas.",
+    "level": "1ESO",
+    "kind": "Ficha",
+    "download": "recursos/Teacher_Nessa_Christmas_Around_the_World_1ESO.pdf"
+  },
+  {
+    "id": "XMAS-02",
+    "title": "Christmas Around the World · 2.º ESO Sección",
+    "description": "Tres fichas en inglés para interpretar, comparar y mediar sobre tradiciones navideñas.",
+    "level": "2ESO",
+    "kind": "Ficha",
+    "download": "recursos/Teacher_Nessa_Christmas_Around_the_World_2ESO.pdf"
   }
 ];
