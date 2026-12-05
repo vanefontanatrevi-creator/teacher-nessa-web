@@ -166,6 +166,25 @@ dialog::backdrop{background:#141019dd}
 .tn-heart{display:block;position:static;margin:0;color:#d52687;font-size:1.65rem;line-height:1;font-family:Arial,sans-serif}
 @media (max-width:730px){.cover-illustration.tn-photo-frame{padding:15px 6px 12px}.tn-photo-sheet{max-width:440px}}
 </style>
+<style id="tn-colecciones">
+.season-index{padding:42px 0 34px;background:#fff9ed;border-bottom:2px solid var(--ink);scroll-margin-top:76px}
+.season-index h2,.season-card h3{margin:0;color:var(--ink);line-height:1.13}
+.season-index h2{font-size:clamp(1.7rem,5vw,2.7rem)}
+.season-intro{margin:9px 0 18px;color:#564c56}
+.season-jump{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+.season-jump a{min-height:44px;text-decoration:none}
+.season-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.season-card{background:white;border:2px solid var(--ink);box-shadow:4px 5px 0 var(--ink);border-radius:15px;overflow:hidden;scroll-margin-top:76px}
+.season-card>h3{padding:14px 17px;border-bottom:2px solid var(--ink);background:var(--yellow);font-size:1.2rem}
+.season-card.navidad>h3{background:#b4f1d7}
+.season-body{padding:3px 17px 17px}
+.season-body h4{font-size:.84rem;margin:14px 0 5px;color:#8b2b65}
+.season-items{list-style:none;margin:0;padding:0}
+.season-items a{display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-wrap:anywhere;min-height:44px;padding:8px 0;border-bottom:1px solid #efdfec;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:700}
+.season-items a:hover,.season-items a:focus-visible{text-decoration:underline}
+.season-format{flex:none;color:#775067;font-size:.74rem;font-weight:800}
+@media(max-width:680px){.season-index{padding:30px 0}.season-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="sitehead"><div class="container headrow"><a class="brand" href="index.html"><span class="brand-mark">TN</span><span class="teacher">Teacher</span><span class="nessa">Nessa</span> ✳</a><a class="back" href="index.html">← Inicio</a></div></header>
@@ -191,6 +210,17 @@ dialog::backdrop{background:#141019dd}
  </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="container">✳ GRAMMAR &nbsp; ★ VOCABULARY &nbsp; ♫ MUSIC CLUB &nbsp; ✿ TEACHER NESSA ORIGINALS &nbsp; ♡ 1.º + 2.º ESO</div></div>
+<section id="temporadas" class="season-index" aria-labelledby="temporadas-titulo">
+ <div class="container">
+  <h2 id="temporadas-titulo">Halloween y Navidad</h2>
+  <p class="season-intro">Pósteres, fichas y actividades de cada celebración, por curso.</p>
+  <nav class="season-jump" aria-label="Ir a una celebración"><a class="big-btn yellow" href="#halloween">Halloween ↓</a><a class="big-btn teal" href="#navidad">Navidad ↓</a></nav>
+  <div class="season-grid">
+   <section id="halloween" class="season-card" aria-labelledby="halloween-titulo"><h3 id="halloween-titulo">Halloween</h3><div id="halloween-materiales" class="season-body"></div></section>
+   <section id="navidad" class="season-card navidad" aria-labelledby="navidad-titulo"><h3 id="navidad-titulo">Navidad</h3><div id="navidad-materiales" class="season-body"></div></section>
+  </div>
+ </div>
+</section>
 <section id="posteres" class="container library-section">
  <div class="section-heading"><div><span class="eyebrow" data-gallery-edit="gallery_visual_eyebrow">01 · GRAMMAR & VOCABULARY</span><h2><span data-gallery-edit="gallery_visual_first">Aprende y crea</span> <em data-gallery-edit="gallery_visual_second">con Teacher Nessa.</em></h2></div><p data-gallery-edit="gallery_visual_intro">Explicaciones claras, ejemplos y recursos visuales para comprender, practicar y recordar lo aprendido. Elige tu curso y explora los materiales.</p></div>
  <div class="library-toolbar">
@@ -247,7 +277,7 @@ for(const el of document.querySelectorAll('[data-gallery-edit]')){const key=el.d
 const areaSettings=[['#posteres','gallery_show_visuals','gallery_order_visual'],['#otros-materiales','gallery_show_activities','gallery_order_activities'],['#atencion','gallery_show_attention','gallery_order_attention'],['#canciones','gallery_show_music','gallery_order_music']];
 const mainContainer=document.querySelector('main');mainContainer.style.display='flex';mainContainer.style.flexDirection='column';for(const child of mainContainer.children)child.style.width='100%';
 const headline=document.querySelector('.hero-cover'),ticker=document.querySelector('.marquee'),closing=document.querySelector('.closing');
-if(headline)headline.style.order='0';if(ticker)ticker.style.order='1';if(closing)closing.style.order='100';
+if(headline)headline.style.order='0';if(ticker)ticker.style.order='1';document.getElementById('temporadas').style.order='1';if(closing)closing.style.order='100';
 for(const [selector,showKey,orderKey] of areaSettings){const sec=document.querySelector(selector);if(!sec)continue;if(site[showKey]===false)sec.hidden=true;const n=Number(site[orderKey]);sec.style.order=String(Number.isFinite(n)&&n>=1&&n<=99?n+1:4)};
 const posterItems=entries.filter(item=>item&&item.preview&&item.download&&/\.(?:png|jpe?g|webp)$/i.test(item.preview)&&['1ESO','2ESO','AMBOS'].includes(item.level));
 const unique=new Map();for(const item of posterItems){if(!unique.has(item.preview))unique.set(item.preview,item)}
@@ -347,6 +377,37 @@ function render(){
 filters.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.level;filters.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render()}));
 search.addEventListener('input',render);render();
 const forbiddenDoc=/programaci[oó]n|secuenciaci[oó]n|ex[aá]men(?:es)?|\bexam\b|\bexams\b|diagn[oó]stic/i;
+const seasonalLevels=[
+ ['1ESO','Inglés · 1.º ESO'],['2ESO','Inglés · 2.º ESO'],
+ ['AMBOS','Inglés · Ambos cursos'],['ATENCION','Atención Educativa · 1.º ESO']
+];
+for(const [id,pattern] of [
+ ['halloween',/halloween|samhain|monstruos con corazón|monstruos también tienen corazón/i],['navidad',/navidad|navideñ|christmas|joy ride/i]
+]){
+ const host=document.getElementById(id+'-materiales');
+ const used=new Set();
+ const matches=entries.filter(item=>{
+  const file=safeFile(item.download)||safeFile(item.audio)||safeFile(item.video);
+  if(!file||used.has(file)||forbiddenDoc.test([item.title,item.file].join(' '))||!pattern.test([item.title,item.topic].join(' ')))return false;
+  used.add(file);return true;
+ });
+ for(const [level,label] of seasonalLevels){
+  const group=matches.filter(item=>item.level===level);
+  if(!group.length)continue;
+  host.appendChild(node('h4',null,label));
+  const list=node('ul','season-items');
+  for(const item of group){
+   const file=safeFile(item.download)||safeFile(item.audio)||safeFile(item.video);
+   const li=node('li'), a=node('a');
+   a.href=file;a.target='_blank';a.rel='noopener noreferrer';
+   const format=item.preview?'Póster':file.toLowerCase().endsWith('.pdf')?'PDF':item.audio&&!item.download?'Audio':item.video&&!item.download?'Vídeo':'Abrir';
+   a.append(node('span',null,item.title),node('span','season-format',format+' ↗'));
+   li.appendChild(a);list.appendChild(li);
+  }
+  host.appendChild(list);
+ }
+ if(!matches.length)host.appendChild(node('p',null,'Todavía no hay materiales publicados en esta colección.'));
+}
 const otherMaterials=entries.filter(item=>item.download && !item.preview && item.kind!=='Canciones' && ['1ESO','2ESO','AMBOS'].includes(item.level) && safeFile(item.download) && !forbiddenDoc.test([item.title,item.file].join(' ')));
 const other=document.getElementById('otherMaterials');
 document.getElementById('otherCount').textContent='('+otherMaterials.length+')';
