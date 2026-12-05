@@ -156,6 +156,16 @@ dialog::backdrop{background:#141019dd}
 @media(max-width:620px){.attention-grid{grid-template-columns:1fr}}
 </style>
 <style>.attention-jump{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);background:#def8e8}.attention-jump:hover{background:#b4f1d7}</style>
+<style id="tn-portada-foto">
+
+.cover-illustration.tn-photo-frame{min-width:0;min-height:auto;padding:16px 5px 16px;justify-items:center}
+.tn-photo-sheet{width:min(100%,520px);margin:0;padding:12px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:8px 9px 0 var(--ink);text-align:center;min-width:0}
+.tn-photo-image{width:100%;height:auto;display:block;border-radius:10px;border:1.5px solid var(--ink)}
+.tn-photo-caption{display:flex;flex-direction:column;align-items:center;gap:12px;padding:13px 0 2px;margin:0}
+.tn-photo-caption .sheet-caption{display:block;position:static;margin:0;white-space:normal;max-width:100%;width:fit-content;overflow-wrap:anywhere;line-height:1.4}
+.tn-heart{display:block;position:static;margin:0;color:#d52687;font-size:1.65rem;line-height:1;font-family:Arial,sans-serif}
+@media (max-width:730px){.cover-illustration.tn-photo-frame{padding:15px 6px 12px}.tn-photo-sheet{max-width:440px}}
+</style>
 </head>
 <body>
 <header class="sitehead"><div class="container headrow"><a class="brand" href="index.html"><span class="brand-mark">TN</span><span class="teacher">Teacher</span><span class="nessa">Nessa</span> ✳</a><a class="back" href="index.html">← Inicio</a></div></header>
@@ -169,10 +179,15 @@ dialog::backdrop{background:#141019dd}
    <div class="cover-pills"><span>✿ Grammar</span><span>★ Vocabulary</span><span>♫ Songs</span><span>♡ Learning with heart</span></div>
    <div class="cover-actions"><a href="#posteres" class="big-btn pink" data-gallery-edit="gallery_hero_cta_resources">Explorar materiales ↗</a><a href="#canciones" class="big-btn yellow" data-gallery-edit="gallery_hero_cta_music">Ir a las canciones ♫</a><a href="#atencion" class="big-btn teal" data-gallery-edit="gallery_hero_cta_attention">Atención Educativa ♡</a></div>
   </div>
-  <div class="cover-illustration" aria-hidden="true">
-   <div class="tape">TEACHER NESSA ORIGINALS ★</div>
-   <div class="sheet"><div class="s-stars">✦ ✳ ✦</div><div class="bigmic">🎤</div><strong>READ IT.<br>SEE IT.<br><span>SING IT!</span></strong><div class="sheet-footer"><div class="sheet-caption">YOUR ENGLISH, YOUR WAY</div><span class="heartnote">♡</span></div></div>
-  </div>
+  <div class="cover-illustration tn-photo-frame">
+  <figure class="tn-photo-sheet">
+   <img class="tn-photo-image" src="assets/teacher-nessa-microfono-rosa.webp" width="1493" height="1054" alt="Teacher Nessa con cascos y su micrófono rosa">
+   <figcaption class="tn-photo-caption">
+    <span class="sheet-caption">YOUR ENGLISH, YOUR WAY</span>
+    <span class="tn-heart" aria-hidden="true">♡</span>
+   </figcaption>
+  </figure>
+ </div>
  </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="container">✳ GRAMMAR &nbsp; ★ VOCABULARY &nbsp; ♫ MUSIC CLUB &nbsp; ✿ TEACHER NESSA ORIGINALS &nbsp; ♡ 1.º + 2.º ESO</div></div>
