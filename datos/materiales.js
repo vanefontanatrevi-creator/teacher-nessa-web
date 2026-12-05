@@ -846,5 +846,59 @@ window.TN_MATERIALS=[
     "file": "Teacher_Nessa_I5-04_Original.pdf",
     "download": "recursos/Teacher_Nessa_I5-04_Original.pdf",
     "access": "Documento original conservado en su formato de archivo; descarga gratuita para uso educativo."
+  },
+  {
+    "id": "AE-POSTER-1",
+    "title": "Los monstruos también tienen corazón",
+    "description": "Tres retos de Halloween para practicar autoestima, empatía y solidaridad.",
+    "kind": "Póster original",
+    "level": "ATENCION",
+    "preview": "recursos/posters/atencion/monstruos-corazon.webp",
+    "download": "recursos/posters/atencion/monstruos-corazon.webp"
+  },
+  {
+    "id": "AE-POSTER-2",
+    "title": "Ponte en mis zapatos · 1 sesión",
+    "description": "Dinámica en grupo para reflexionar sobre situaciones de convivencia y proponer soluciones respetuosas.",
+    "kind": "Póster original",
+    "level": "ATENCION",
+    "preview": "recursos/posters/atencion/ponte-en-mis-zapatos-una-sesion.webp",
+    "download": "recursos/posters/atencion/ponte-en-mis-zapatos-una-sesion.webp"
+  },
+  {
+    "id": "AE-POSTER-3",
+    "title": "La frustración",
+    "description": "Póster explicativo con estrategias para gestionar la frustración y preguntas para el cuaderno.",
+    "kind": "Póster original",
+    "level": "ATENCION",
+    "preview": "recursos/posters/atencion/frustracion.webp",
+    "download": "recursos/posters/atencion/frustracion.webp"
+  },
+  {
+    "id": "AE-POSTER-4",
+    "title": "Las cuerdas que nos unen",
+    "description": "Letra ilustrada y propuesta de aula sobre empatía, solidaridad y confianza en uno mismo.",
+    "kind": "Póster original",
+    "level": "ATENCION",
+    "preview": "recursos/posters/atencion/las-cuerdas-que-nos-unen.webp",
+    "download": "recursos/posters/atencion/las-cuerdas-que-nos-unen.webp"
+  },
+  {
+    "id": "AE-POSTER-5",
+    "title": "Ponte en mis zapatos · 2 sesiones",
+    "description": "Versión en dos sesiones con cinco casos ilustrados, preguntas de reflexión y un compromiso de grupo.",
+    "kind": "Póster original",
+    "level": "ATENCION",
+    "preview": "recursos/posters/atencion/ponte-en-mis-zapatos-dos-sesiones.webp",
+    "download": "recursos/posters/atencion/ponte-en-mis-zapatos-dos-sesiones.webp"
+  },
+  {
+    "id": "AE-POSTER-6",
+    "title": "Somos distintos",
+    "description": "Letra ilustrada para trabajar la diversidad, la empatía y la inclusión.",
+    "kind": "Póster original",
+    "level": "ATENCION",
+    "preview": "recursos/posters/atencion/somos-distintos.webp",
+    "download": "recursos/posters/atencion/somos-distintos.webp"
   }
 ];
