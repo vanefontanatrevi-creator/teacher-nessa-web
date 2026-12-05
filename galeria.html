@@ -284,7 +284,7 @@ dialog::backdrop{background:#141019dd}
 </section>
 <section class="closing"><div class="container"><h2>Teacher <em>Nessa</em> ♡</h2><p data-gallery-edit="gallery_footer_text">Teaching with music & heart · Aprender, crear y cantar juntos.</p><div class="closing-links"><a href="index.html">Volver a la web principal ↗</a><a href="editar.html">Acceso al editor ✎</a></div></div></section>
 </main>
-<footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.</footer>
+<footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.<p id="tn-credits" lang="es"><strong>Créditos:</strong> <span>Yo creo las letras y los textos de mis materiales. Para darles forma en pósteres, canciones y vídeos, uso Canva, ChatGPT, Suno y HeyGen.</span></p></footer>
 <dialog id="zoomDialog" aria-label="Vista ampliada de póster original"><div class="dialog-head"><span class="dialog-title" id="dialogTitle">Póster original</span><button class="dialog-close" id="closeDialog" aria-label="Cerrar">×</button></div><div class="dialog-body"><img id="dialogImg" alt=""></div><div class="dialog-foot"><a id="originalLink" target="_blank" rel="noopener noreferrer">Abrir original ↗</a></div></dialog>
 <script src="assets/tn-english-catalogue.js"></script>
 <script src="assets/tn-language.js"></script>
@@ -298,6 +298,12 @@ const tr=L.tr;
 const entries=L.entries(Array.isArray(window.TN_MATERIALS)?window.TN_MATERIALS:[]);
 const site=L.settings(window.TN_SITE||{});
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
+if(L.english){
+ const credits=document.getElementById('tn-credits');
+ credits.lang='en';
+ credits.querySelector('strong').textContent='Credits:';
+ credits.querySelector('span').textContent='I write the lyrics and texts for my resources. To turn them into posters, songs and videos, I use Canva, ChatGPT, Suno and HeyGen.';
+}
 // Estos títulos, párrafos y secciones se gestionan desde Pages CMS.
 for(const el of document.querySelectorAll('[data-gallery-edit]')){const key=el.dataset.galleryEdit;if(typeof site[key]==='string')el.textContent=site[key]}
 const areaSettings=[['#posteres','gallery_show_visuals','gallery_order_visual'],['#otros-materiales','gallery_show_activities','gallery_order_activities'],['#atencion','gallery_show_attention','gallery_order_attention'],['#canciones','gallery_show_music','gallery_order_music']];
