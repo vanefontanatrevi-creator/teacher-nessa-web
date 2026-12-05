@@ -4,7 +4,7 @@ Run: python3 scripts/compilar.py
 No external libraries needed. GitHub Actions runs this on each CMS edit.
 """
 from pathlib import Path
-import json, shutil, sys
+import hashlib, json, re, shutil, sys
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'_site'
@@ -203,5 +203,16 @@ for nfile in (ROOT/'content'/'novedades').glob('*.json'):
 # Old general catalogs are deliberately excluded: they contain out-of-scope material.\n# GitHub Pages domain: optional and only when configured / purchased
 cname=ROOT/'CNAME'
 if cname.exists():shutil.copy2(cname,OUT/'CNAME')
+# Give generated data a content-based URL so a refreshed page immediately sees this publication.
+for html in OUT.glob('*.html'):
+ text = html.read_text(encoding='utf8')
+ def revisioned(m):
+  asset = m.group(1)
+  data = OUT / asset
+  if not data.is_file(): return m.group(0)
+  revision = hashlib.sha256(data.read_bytes()).hexdigest()[:12]
+  return f'src="{asset}?v={revision}"'
+ revised = re.sub(r'src="(datos/[A-Za-z0-9_-]+[.]js)"', revisioned, text)
+ if revised != text: html.write_text(revised, encoding='utf8')
 print(f'Sitio generado. Fichas: {len(materiales)} · Descargas: {len(public_files)}')
 for err in bad:print('Aviso:',err,file=sys.stderr)
