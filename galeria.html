@@ -192,6 +192,18 @@ dialog::backdrop{background:#141019dd}
 .tn-language a[aria-current="true"]{background:#ffe25c;box-shadow:2px 2px 0 #191920}
 .tn-language a:focus-visible{outline:2px solid #a1326c;outline-offset:3px}
 </style>
+<style id="tn-calpurnia-group">
+.calpurnia-group{grid-column:1/-1;border:2px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 5px 0 var(--ink);min-width:0;scroll-margin-top:85px}
+.calpurnia-group>summary{cursor:pointer;min-height:54px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;background:#fff4c4;border-radius:14px;color:var(--ink);font-weight:900}
+.calpurnia-group>summary::-webkit-details-marker{display:none}
+.calpurnia-group>summary:focus-visible{outline:2px solid #9a2070;outline-offset:3px}
+.calpurnia-group[open]>summary{border-bottom:2px solid var(--ink);border-radius:14px 14px 0 0}
+.calpurnia-summary-title{font-size:clamp(1.02rem,2.1vw,1.3rem)}
+.calpurnia-summary-end{display:flex;gap:9px;align-items:center;flex:none;font-size:.81rem}
+.calpurnia-caret{display:inline-block;font-size:1.18rem;line-height:1}
+.calpurnia-group[open] .calpurnia-caret{transform:rotate(180deg)}
+.calpurnia-grid{padding:18px 15px 20px}
+</style>
 </head>
 <body>
 <header class="sitehead"><div class="container headrow"><a class="brand" href="index.html"><span class="brand-mark">TN</span><span class="teacher">Teacher</span><span class="nessa">Nessa</span> ✳</a><a class="back" href="index.html">← Inicio</a></div></header>
@@ -382,11 +394,44 @@ function card(item){
  meta.appendChild(link);caption.appendChild(meta);fig.appendChild(caption);
  return fig;
 }
+let calpurniaOpen=location.hash==='#calpurnia';
+function isCalpurniaPoster(item){
+ return /calpurnia[ _-]+tate/i.test([item.title,item._originalTitle,item.topic,item.preview].join(' '));
+}
+function calpurniaChapter(item){
+ const match=String(item.preview||'').match(/(?:Ch|Chapter)[_ -]*(\d+)/i)||
+ (String(item._originalTitle||item.title||'')).match(/(?:cap[ií]tulo|chapter)\s+(\d+)/i);
+ return match?Number(match[1]):Number.MAX_SAFE_INTEGER;
+}
+function calpurniaGroup(items,query){
+ const group=node('details','calpurnia-group');group.id='calpurnia';
+ group.open=Boolean(query)||calpurniaOpen;
+ const summary=node('summary');
+ const tail=node('span','calpurnia-summary-end');
+ const label=L.english?(items.length===1?'poster':'posters'):(items.length===1?'póster':'pósteres');
+ const marker=node('span','calpurnia-caret','⌄');marker.setAttribute('aria-hidden','true');
+ tail.append(node('span',null,items.length+' '+label),marker);
+ summary.append(node('span','calpurnia-summary-title','Calpurnia Tate'),tail);
+ const grid=node('div','gallery calpurnia-grid');
+ const ordered=items.slice().sort((a,b)=>calpurniaChapter(a)-calpurniaChapter(b));
+ for(const item of ordered){const el=card(item);if(el)grid.appendChild(el)}
+ group.append(summary,grid);
+ group.addEventListener('toggle',()=>{if(!query&&group.isConnected)calpurniaOpen=group.open;});
+ return group;
+}
 function render(){
  const q=search.value.trim().toLocaleLowerCase(L.language);
  const shown=posters.filter(item=>(active==='all'||item.level===active)&&(makeTitle(item)+' '+makeDescription(item)+' '+(item.kind||'')+' '+(item.topic||'')+' '+(item._originalTitle||'')+' '+(item._originalDescription||'')).toLocaleLowerCase(L.language).includes(q));
  const frag=document.createDocumentFragment();
- for(const item of shown){const el=card(item);if(el)frag.appendChild(el)}
+ const calpurnia=shown.filter(isCalpurniaPoster);
+ let placed=false;
+ for(const item of shown){
+  if(isCalpurniaPoster(item)){
+   if(!placed){frag.appendChild(calpurniaGroup(calpurnia,q));placed=true;}
+   continue;
+  }
+  const el=card(item);if(el)frag.appendChild(el);
+ }
  gallery.replaceChildren(frag);empty.hidden=shown.length!==0;
  count.textContent=(active==='all'?tr('Recursos visuales'):courseNames[active])+' · '+shown.length+tr(q?' resultados':' recursos visuales');
 }
