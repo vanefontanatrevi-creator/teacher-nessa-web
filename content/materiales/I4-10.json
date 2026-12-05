@@ -1,18 +1,19 @@
 {
   "id": "I4-10",
-  "title": "Writing Guide Options B1",
-  "description": "Guía para organizar textos y mejorar la escritura de 1.º ESO.",
-  "usage": "Escribir una narración breve.",
+  "title": "Writing Guide · Inglés 1.º ESO Sección",
+  "description": "Guía original con modelos y plantillas de narración, artículo, correo, consejos, descripción y reseña.",
+  "usage": "Planificar, redactar y revisar un texto.",
   "category": "Inglés 1.º ESO",
   "topic": "Gramática, vocabulario y escritura",
   "reference_file": "Writing_Guide_1ESO_Seccion_Options_B1.pdf",
   "published": true,
-  "download_enabled": false,
-  "rights_checked": false,
-  "privacy_checked": false,
-  "asset": "",
+  "download_enabled": true,
+  "rights_checked": true,
+  "privacy_checked": true,
+  "asset": "/recursos/Writing_Guide_1ESO_Seccion_Options_B1.pdf",
   "thumbnail": "",
   "featured": false,
   "internal": false,
-  "editor_notes": "La descarga del original está desactivada hasta revisar licencia, contenidos de terceros y datos personales."
+  "editor_notes": "Material didáctico original. No contiene páginas del libro ni registros del alumnado.",
+  "public_kind": "Gramática"
 }
