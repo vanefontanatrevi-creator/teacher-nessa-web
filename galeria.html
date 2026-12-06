@@ -594,7 +594,14 @@ if(L.english){
   fetch(origin+'/count?p='+encodeURIComponent(page)+'&rnd='+Date.now(),{...options,mode:'no-cors',cache:'no-store',keepalive:true})
    .catch(()=>{});
   fetch(origin+'/counter/'+encodeURIComponent(page)+'.json',options)
-   .then(response=>response.ok?response.json():null)
+   .then(async response=>{
+    if(response.ok)return response.json();
+    if(response.status===404&&/^application\/json\b/i.test(response.headers.get('content-type')||'')){
+     const empty=await response.json();
+     if(empty&&(empty.count==='0'||empty.count===0))return empty;
+    }
+    return null;
+   })
    .then(data=>{
     const value=data&&data.count;
     if((typeof value==='number'||typeof value==='string')&&/^[0-9][0-9 ,.  ]*$/.test(String(value))){
