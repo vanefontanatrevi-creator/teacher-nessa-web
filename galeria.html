@@ -291,6 +291,29 @@ dialog::backdrop{background:#141019dd}
     </video>
    </div>
   </details>
+  <details id="listo-para-el-aula" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
+   <summary data-teacher-en="Classroom-ready packs">Listo para llevar al aula</summary>
+   <div class="extras-content">
+    <h3 lang="en">Modal verbs · he, she, it</h3>
+    <p data-teacher-en="Got 15 minutes? Watch the video (4 min), compare the forms on the posters (3 min), try the first five exercises (5 min), then go through the answers together (3 min).">¿Tienes 15 minutos? Pon el vídeo (4 min), comparad las formas en los pósteres (3 min), haced los cinco primeros ejercicios (5 min) y comentad las soluciones (3 min).</p>
+    <ul>
+     <li><a href="#clases-en-video" data-teacher-en="Watch the video lesson">Ver la clase en vídeo</a></li>
+     <li><a href="recursos/posters/modal-verbs-1.webp" data-teacher-en="Open poster 1">Abrir el póster 1</a> · <a href="recursos/posters/modal-verbs-2.webp" data-teacher-en="Open poster 2">Abrir el póster 2</a></li>
+     <li><a href="recursos/Teacher_Nessa_30_Ejercicios_Modales.pdf" data-teacher-en="Worksheet: 30 exercises (PDF)">Ficha: 30 ejercicios (PDF)</a></li>
+     <li><a href="recursos/Teacher_Nessa_30_Ejercicios_Modales_Con_Soluciones.pdf" data-teacher-en="Worksheet with explained answers (PDF)">Ficha con soluciones explicadas (PDF)</a></li>
+    </ul>
+   </div>
+  </details>
+  <details id="lo-ultimo" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
+   <summary data-teacher-en="What's new with Teacher Nessa">Lo último de Teacher Nessa</summary>
+   <div class="extras-content">
+    <ul>
+     <li><a href="#listo-para-el-aula" data-teacher-en="A 15-minute modal verbs pack">Un pack de verbos modales para 15 minutos</a></li>
+     <li><a href="#entre-bastidores" data-teacher-en="Behind the scenes: from a classroom question to a video">Entre bastidores: de una duda en clase a un vídeo</a></li>
+     <li><a href="#clases-en-video" data-teacher-en="Video lesson: what changes with he, she and it?">Clase en vídeo: ¿qué cambia con he, she e it?</a></li>
+    </ul>
+   </div>
+  </details>
   <details class="extras-details"><summary><span data-gallery-edit="gallery_activities_summary">Ver fichas, lecturas, juegos y rúbricas</span> <span id="otherCount"></span></summary><div id="otherMaterials" class="extras-content"></div></details>
  </div>
 </section>
@@ -371,6 +394,13 @@ if(L.english){
  words[5].textContent='he, she and it';
  document.getElementById('entre-bastidores-proceso').textContent='I write the explanation and choose the examples. On the poster, I put the sentences side by side. In the video, I give you a quick test: swap “I” for “she” and see which word changes and which one stays the same.';
  document.getElementById('entre-bastidores-video').textContent='Watch the lesson on modal verbs ↗';
+}
+{
+ const newPanels=['listo-para-el-aula','lo-ultimo'].map(id=>document.getElementById(id));
+ const showLinkedPanel=()=>{const panel=newPanels.find(item=>'#'+item.id===location.hash);if(panel)panel.open=true;};
+ showLinkedPanel();
+ window.addEventListener('hashchange',showLinkedPanel);
+ if(L.english){for(const panel of newPanels){panel.querySelectorAll('[data-teacher-en]').forEach(label=>{label.textContent=label.dataset.teacherEn;});}}
 }
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
