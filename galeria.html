@@ -278,13 +278,24 @@ dialog::backdrop{background:#141019dd}
    <div><span class="eyebrow" data-gallery-edit="gallery_music_eyebrow">03 · THE TEACHER NESSA MUSIC CLUB</span><h2><span data-gallery-edit="gallery_music_first">Grammar has</span> <em data-gallery-edit="gallery_music_second">a rhythm!</em></h2><p data-gallery-edit="gallery_music_intro">Aprender también puede sonar muy bien: canciones, letras y actividades musicales para practicar inglés, trabajando el lenguaje de una manera diferente.</p><a href="#songCollections" class="big-btn yellow" data-gallery-edit="gallery_music_cta">Ver mis canciones y letras ♫</a></div>
    <div class="record-wrap" aria-hidden="true"><div class="vinyl"><div class="vinyl-label">TEACHER<br>NESSA<br>MIX</div></div><div class="record-star">✦</div></div>
   </div>
+  <section id="dale-al-play" class="song" aria-labelledby="dale-al-play-titulo" style="margin-top:24px;scroll-margin-top:94px">
+   <h3 id="dale-al-play-titulo">♫ Dale al play</h3>
+   <p id="dale-al-play-intro">Escucha <cite lang="en">Learning English on the Road</cite> y pon a prueba tu oído.</p>
+   <audio id="dale-al-play-audio" controls preload="none" aria-label="Reproducir Learning English on the Road"></audio>
+   <ol id="dale-al-play-reto" lang="en">
+    <li>Which words about travel or camping can you hear? Write down three.</li>
+    <li>Which word or phrase do you hear more than once?</li>
+    <li>What would you pack for this trip? Use one word from the song in your answer.</li>
+   </ol>
+   <p id="dale-al-play-verso"><strong>Tu turno:</strong> inventa un verso en inglés sobre tu próximo viaje y cántalo con el ritmo de la canción.</p>
+  </section>
   <div id="songCollections" class="songs-grid" aria-live="polite"></div>
   <p class="music-safety-note" id="musicNote" data-gallery-edit="gallery_music_note">Las canciones nuevas se incorporarán cuando el MP3 y su curso estén confirmados. Puedes consultar las letras y actividades musicales disponibles.</p>
  </div>
 </section>
 <section class="closing"><div class="container"><h2>Teacher <em>Nessa</em> ♡</h2><p data-gallery-edit="gallery_footer_text">Teaching with music & heart · Aprender, crear y cantar juntos.</p><div class="closing-links"><a href="index.html">Volver a la web principal ↗</a><a href="editar.html">Acceso al editor ✎</a></div></div></section>
 </main>
-<footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.<p id="tn-credits" lang="es"><strong>Créditos:</strong> <span>Yo creo las letras y los textos de mis materiales. Para darles forma en pósteres, canciones y vídeos, uso Canva, ChatGPT, Suno y HeyGen.</span></p></footer>
+<footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.<p id="tn-credits" lang="es"><strong>Créditos:</strong> <span>Yo creo las letras y los textos de mis materiales. Para darles forma en pósteres, canciones y vídeos, uso Canva, ChatGPT, Suno y HeyGen.</span></p><section id="escribeme" aria-labelledby="escribeme-titulo" style="margin-top:24px;scroll-margin-top:94px"><h2 id="escribeme-titulo" class="section-title">Escríbeme a Teacher Nessa</h2><p id="escribeme-texto" style="max-width:42rem;margin:0 auto 10px">¿Has usado algún material en clase o tienes una idea para una canción o actividad? Me encantará leerte. Si te gusta mi proyecto y quieres patrocinarlo o invitarme a un evento educativo para darlo a conocer, estaré encantada de hablar contigo.</p><a href="mailto:vane.fontanatrevi@gmail.com">vane.fontanatrevi@gmail.com</a></section></footer>
 <dialog id="zoomDialog" aria-label="Vista ampliada de póster original"><div class="dialog-head"><span class="dialog-title" id="dialogTitle">Póster original</span><button class="dialog-close" id="closeDialog" aria-label="Cerrar">×</button></div><div class="dialog-body"><img id="dialogImg" alt=""></div><div class="dialog-foot"><a id="originalLink" target="_blank" rel="noopener noreferrer">Abrir original ↗</a></div></dialog>
 <script src="assets/tn-english-catalogue.js"></script>
 <script src="assets/tn-language.js"></script>
@@ -304,6 +315,17 @@ if(L.english){
  credits.lang='en';
  credits.querySelector('strong').textContent='Credits:';
  credits.querySelector('span').textContent='I write the lyrics and texts for my resources. To turn them into posters, songs and videos, I use Canva, ChatGPT, Suno and HeyGen.';
+}
+if(L.english){
+ document.getElementById('dale-al-play-titulo').textContent='♫ Press play';
+ const intro=document.getElementById('dale-al-play-intro');
+ intro.replaceChildren('Listen to ',intro.querySelector('cite'),' and see what you can pick out.');
+ document.getElementById('dale-al-play-audio').setAttribute('aria-label','Play Learning English on the Road');
+ const verse=document.getElementById('dale-al-play-verso');
+ verse.querySelector('strong').textContent='Your turn:';
+ verse.lastChild.textContent=' write a line in English about your next trip and sing it to the rhythm of the song.';
+ document.getElementById('escribeme-titulo').textContent='Write to Teacher Nessa';
+ document.getElementById('escribeme-texto').textContent='Have you used any of my resources in class, or do you have an idea for a song or activity? I’d love to hear from you. If you like my project and would like to sponsor it or invite me to an educational event to help share it with a wider audience, I’d be delighted to hear from you.';
 }
 // Estos títulos, párrafos y secciones se gestionan desde Pages CMS.
 for(const el of document.querySelectorAll('[data-gallery-edit]')){const key=el.dataset.galleryEdit;if(typeof site[key]==='string')el.textContent=site[key]}
@@ -512,6 +534,17 @@ document.getElementById('attentionEmpty').hidden=attentionList.length!==0;
 
 const music=entries.filter(item=>item.kind==='Canciones'&&(safeFile(item.download)||safeFile(item.audio)||safeFile(item.video)));
 const songs=document.getElementById('songCollections');
+const featuredPlay=document.getElementById('dale-al-play');
+const featuredAudio=document.getElementById('dale-al-play-audio');
+const featuredSrc=safeFile(music.find(x=>x.id==='SUNO-2-03')?.audio);
+if(featuredSrc){
+ featuredAudio.src=featuredSrc;
+ document.getElementById('canciones').addEventListener('play',e=>{
+  if(e.target===featuredAudio)songs.querySelectorAll('audio,video').forEach(el=>el.pause());
+  else if(songs.contains(e.target))featuredAudio.pause();
+ },true);
+}else featuredPlay.hidden=true;
+
 for(const level of levelOrder){
  const group=music.filter(x=>x.level===level);
  if(!group.length)continue;
