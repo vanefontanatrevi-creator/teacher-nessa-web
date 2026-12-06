@@ -314,6 +314,34 @@ dialog::backdrop{background:#141019dd}
     </ul>
    </div>
   </details>
+  <details id="lecturas-recomendadas" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
+   <summary data-teacher-en="Recommended reading">Lecturas recomendadas</summary>
+   <div class="extras-content">
+    <p data-teacher-en="Use the levels as a guide, not a rule. Try a page first: if you can follow the story without looking up every word, the level is right for you.">Los niveles son orientativos. Prueba una página: si puedes seguir la historia sin buscar cada palabra, ese nivel te va bien.</p>
+    <h3 data-teacher-en="Graded readers in English · 1st year of ESO">Lecturas graduadas en inglés · 1.º ESO</h3>
+    <ul>
+     <li><a href="https://www.penguinreaders.co.uk/ladybird-books/the-canterville-ghost/"><cite lang="en">The Canterville Ghost</cite></a>. Oscar Wilde. Penguin Readers (Penguin Random House), Level 1 (A1). <span data-teacher-en="A haunted house and a family that refuses to be scared.">Una casa encantada y una familia que no se deja asustar.</span></li>
+     <li><a href="https://www.oup.es/es/sherlock-holmes-and-the-dukes-son/"><cite lang="en">Sherlock Holmes and the Duke’s Son</cite></a>. Arthur Conan Doyle. <span data-teacher-en="Retold by Jennifer Bassett. Oxford University Press (Bookworms), Stage 1 (A1–A2). Follow the clues and make your own prediction.">Adaptación de Jennifer Bassett. Oxford University Press (Bookworms), Stage 1 (A1–A2). Sigue las pistas y formula tu propia hipótesis.</span></li>
+     <li><a href="https://www.oup.es/the-elephant-man/"><cite lang="en">The Elephant Man</cite></a>. Tim Vicary. Oxford University Press (Bookworms), Stage 1 (A1–A2). <span data-teacher-en="A story to discuss how we treat people who look different.">Una historia para hablar de cómo tratamos a quienes tienen un aspecto diferente.</span></li>
+    </ul>
+    <h3 data-teacher-en="Graded readers in English · 2nd year of ESO">Lecturas graduadas en inglés · 2.º ESO</h3>
+    <ul>
+     <li><a href="https://www.oup.es/es/anne-of-green-gables/"><cite lang="en">Anne of Green Gables</cite></a>. L. M. Montgomery. <span data-teacher-en="Retold by Clare West. Oxford University Press (Bookworms), Stage 2 (A2–B1). A good choice if you like funny, imaginative characters.">Adaptación de Clare West. Oxford University Press (Bookworms), Stage 2 (A2–B1). Para quienes disfrutan con personajes imaginativos y con humor.</span></li>
+     <li><a href="https://www.oup.es/the-secret-garden/"><cite lang="en">The Secret Garden</cite></a>. Frances Hodgson Burnett. <span data-teacher-en="Retold by Clare West. Oxford University Press (Bookworms), Stage 3 (B1). Try it if you like stories about friendship with a touch of mystery.">Adaptación de Clare West. Oxford University Press (Bookworms), Stage 3 (B1). Para quienes buscan una historia de amistad con un toque de misterio.</span></li>
+     <li><a href="https://www.oup.es/the-picture-of-dorian-gray/"><cite lang="en">The Picture of Dorian Gray</cite></a>. Oscar Wilde. <span data-teacher-en="Retold by Jill Nevile. Oxford University Press (Bookworms), Stage 3 (B1). A darker choice for a discussion about appearances and the consequences of our choices.">Adaptación de Jill Nevile. Oxford University Press (Bookworms), Stage 3 (B1). Una opción más oscura para hablar de las apariencias y las consecuencias de nuestras decisiones.</span></li>
+    </ul>
+    <section id="lecturas-atencion" lang="es" aria-labelledby="lecturas-atencion-titulo" style="scroll-margin-top:94px">
+     <h3 id="lecturas-atencion-titulo">Atención Educativa · lecturas en español</h3>
+     <p>Para leer y conversar sobre el buen trato, la empatía y la convivencia. No son lecturas graduadas de inglés; la primera tiene una edición de Lectura Fácil.</p>
+     <ul>
+      <li><a href="https://es.literaturasm.com/libro/club-de-raros-lectura-facil"><cite>El club de los raros</cite> (Lectura Fácil)</a>. Jordi Sierra i Fabra. SM. ¿Qué podemos hacer para que nadie se quede fuera?</li>
+      <li><a href="https://www.anayainfantilyjuvenil.com/libro/sopa-de-libros/nata-y-chocolate-9788466793018/"><cite>Nata y chocolate</cite></a>. Alicia Borrás Sanjurjo. Anaya Infantil y Juvenil. ¿Qué cambia cuando alguien decide no quedarse mirando?</li>
+      <li><a href="https://www.penguinlibros.com/es/novelas-juveniles/32944-libro-invisible-9788416588435"><cite>Invisible</cite></a>. Eloy Moreno. Nube de Tinta. ¿Qué señales pasan desapercibidas cuando alguien lo está pasando mal?</li>
+      <li><a href="https://www.penguinlibros.com/es/novelas-juveniles/238229-libro-wonder-la-leccion-de-august-9788417605858"><cite>Wonder. La lección de August</cite></a>. R. J. Palacio. Nube de Tinta. ¿Cómo cambia la historia cuando la cuenta otro personaje?</li>
+     </ul>
+    </section>
+   </div>
+  </details>
   <details class="extras-details"><summary><span data-gallery-edit="gallery_activities_summary">Ver fichas, lecturas, juegos y rúbricas</span> <span id="otherCount"></span></summary><div id="otherMaterials" class="extras-content"></div></details>
  </div>
 </section>
@@ -401,6 +429,16 @@ if(L.english){
  showLinkedPanel();
  window.addEventListener('hashchange',showLinkedPanel);
  if(L.english){for(const panel of newPanels){panel.querySelectorAll('[data-teacher-en]').forEach(label=>{label.textContent=label.dataset.teacherEn;});}}
+}
+{
+ const readingPanel=document.getElementById('lecturas-recomendadas');
+ const showReadingPanel=()=>{
+  if(location.hash==='#lecturas-recomendadas'||location.hash==='#lecturas-atencion')readingPanel.open=true;
+  if(location.hash==='#lecturas-atencion')requestAnimationFrame(()=>document.getElementById('lecturas-atencion').scrollIntoView());
+ };
+ showReadingPanel();
+ window.addEventListener('hashchange',showReadingPanel);
+ if(L.english)readingPanel.querySelectorAll('[data-teacher-en]').forEach(label=>{label.textContent=label.dataset.teacherEn;});
 }
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
