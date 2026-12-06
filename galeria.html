@@ -366,6 +366,31 @@ dialog::backdrop{background:#141019dd}
     <p><span data-sound-en="More audio (UK):">Más audios (UK):</span> <a href="https://dictionary.cambridge.org/dictionary/english/ship" lang="en">ship</a> · <a href="https://dictionary.cambridge.org/dictionary/english/sheep" lang="en">sheep</a> (Cambridge Dictionary).</p>
    </div>
   </details>
+  <details id="del-borrador-al-texto" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
+   <summary data-draft-en="From first draft to final text">Del borrador al texto</summary>
+   <div class="extras-content">
+    <h3 data-draft-en="A short news report: the book swap">Una noticia breve: el intercambio de libros</h3>
+    <p data-draft-en="Fictional classroom example set at CEIPSO Ángel Nieto, featuring classes 1.º ESO A and B.">Ejemplo ficticio ambientado en el CEIPSO Ángel Nieto, con 1.º ESO A y B como protagonistas.</p>
+    <h4 data-draft-en="Before · First draft">Antes · Borrador</h4>
+    <div lang="en">
+     <p><strong>Something new at school</strong></p>
+     <p>Last week, some students did a book swap. Lots of people came and brought books. Someone found a note in a book. It was great.</p>
+    </div>
+    <h4 data-draft-en="After · Revised report">Después · Noticia revisada</h4>
+    <div lang="en">
+     <p><strong>School book swap gives 48 books a new home</strong></p>
+     <p>On Friday, students from 1.º ESO A and B held a book swap in the library at CEIPSO Ángel Nieto. By the end of lunchtime, 48 books had found new readers.</p>
+     <p>One reader found a handwritten note inside a book: “Your next adventure starts here.” Soon, other students were writing notes to leave in the books for the next readers.</p>
+    </div>
+    <h4 data-draft-en="Three changes you can use in your own writing">Tres cambios que puedes aplicar a tu texto</h4>
+    <ol>
+     <li data-draft-en="Make the headline tell the story. School book swap gives 48 books a new home is more informative than Something new at school.">Haz que el titular cuente lo que pasó: «School book swap gives 48 books a new home» dice más que «Something new at school».</li>
+     <li data-draft-en="Answer who, what, when and where in the opening sentence so readers can place the story straight away.">Responde a quién, qué, cuándo y dónde en la primera frase para situar al lector.</li>
+     <li data-draft-en="Swap an opinion for details. Instead of It was great, tell us how many books were swapped and what one reader found. In a real report, check both facts before publishing.">Cambia la opinión por detalles. En vez de «It was great», cuenta cuántos libros se intercambiaron y qué encontró alguien al abrir uno. En una noticia real, comprueba los datos antes de publicarla.</li>
+    </ol>
+    <p data-draft-en="Your turn: imagine both classes organised an activity to cut down on playground litter. Write a headline and an opening sentence in English. Does your first sentence answer all four questions?">Tu turno: imagina que los dos grupos organizaron una actividad para reducir la basura del patio. Escribe en inglés un titular y una primera frase. ¿Responde a las cuatro preguntas?</p>
+   </div>
+  </details>
   <details class="extras-details"><summary><span data-gallery-edit="gallery_activities_summary">Ver fichas, lecturas, juegos y rúbricas</span> <span id="otherCount"></span></summary><div id="otherMaterials" class="extras-content"></div></details>
  </div>
 </section>
@@ -509,6 +534,13 @@ if(L.english){
    }
   }));
  }else result.textContent=unavailable;
+}
+{
+ const draftPanel=document.getElementById('del-borrador-al-texto');
+ const showDraft=()=>{if(location.hash==='#del-borrador-al-texto')draftPanel.open=true;};
+ showDraft();
+ window.addEventListener('hashchange',showDraft);
+ if(L.english)draftPanel.querySelectorAll('[data-draft-en]').forEach(label=>{label.textContent=label.dataset.draftEn;});
 }
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
