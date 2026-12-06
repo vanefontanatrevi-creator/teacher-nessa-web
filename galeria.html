@@ -321,7 +321,13 @@ dialog::backdrop{background:#141019dd}
 </section>
 <section class="closing"><div class="container"><h2>Teacher <em>Nessa</em> ♡</h2><p data-gallery-edit="gallery_footer_text">Teaching with music & heart · Aprender, crear y cantar juntos.</p></div></section>
 </main>
-<footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.<p id="tn-credits" lang="es"><strong>Créditos:</strong> <span>Yo creo las letras y los textos de mis materiales. Para darles forma en pósteres, canciones y vídeos, uso Canva, ChatGPT, Suno y HeyGen.</span></p><p id="tn-copyright">© Teacher Nessa. Materiales originales de la autora.</p><section id="escribeme" aria-labelledby="escribeme-titulo" style="margin-top:24px;scroll-margin-top:94px"><h2 id="escribeme-titulo" class="section-title">Escríbeme a Teacher Nessa</h2><p id="escribeme-texto" style="max-width:42rem;margin:0 auto 10px">¿Has usado algún material en clase o tienes una idea para una canción o actividad? Me encantará leerte. Si te gusta mi proyecto y quieres patrocinarlo o invitarme a un evento educativo para darlo a conocer, estaré encantada de hablar contigo.</p><a href="mailto:vane.fontanatrevi@gmail.com">vane.fontanatrevi@gmail.com</a></section></footer>
+<footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.<p id="tn-credits" lang="es"><strong>Créditos:</strong> <span>Yo creo las letras y los textos de mis materiales. Para darles forma en pósteres, canciones y vídeos, uso Canva, ChatGPT, Suno y HeyGen.</span></p><p id="tn-copyright">© Teacher Nessa. Materiales originales de la autora.</p><section id="entre-bastidores" aria-labelledby="entre-bastidores-titulo" style="max-width:42rem;margin:24px auto 0;scroll-margin-top:94px">
+ <h2 id="entre-bastidores-titulo" class="section-title">Entre bastidores con Teacher Nessa</h2>
+ <p><strong id="entre-bastidores-historia">De una duda en clase a un vídeo</strong></p>
+ <p id="entre-bastidores-pregunta">¿Por qué decimos <em lang="en">she can swim</em> pero <em lang="en">she has to study</em>? Me gusta partir de dos frases que se puedan comparar: <em lang="en">can</em> no cambia, pero <em lang="en">have to</em> pasa a <em lang="en">has to</em> con <em lang="en">he, she</em> e <em lang="en">it</em>.</p>
+ <p id="entre-bastidores-proceso">Escribo la explicación y elijo los ejemplos. En el póster, pongo las frases una al lado de la otra; en el vídeo, propongo una prueba: cambia «I» por «she» y fíjate en qué palabra cambia y cuál se queda igual.</p>
+ <a id="entre-bastidores-video" href="#clases-en-video">Ver la clase de verbos modales ↗</a>
+</section><section id="escribeme" aria-labelledby="escribeme-titulo" style="margin-top:24px;scroll-margin-top:94px"><h2 id="escribeme-titulo" class="section-title">Escríbeme a Teacher Nessa</h2><p id="escribeme-texto" style="max-width:42rem;margin:0 auto 10px">¿Has usado algún material en clase o tienes una idea para una canción o actividad? Me encantará leerte. Si te gusta mi proyecto y quieres patrocinarlo o invitarme a un evento educativo para darlo a conocer, estaré encantada de hablar contigo.</p><a href="mailto:vane.fontanatrevi@gmail.com">vane.fontanatrevi@gmail.com</a></section></footer>
 <dialog id="zoomDialog" aria-label="Vista ampliada de póster original"><div class="dialog-head"><span class="dialog-title" id="dialogTitle">Póster original</span><button class="dialog-close" id="closeDialog" aria-label="Cerrar">×</button></div><div class="dialog-body"><img id="dialogImg" alt=""></div><div class="dialog-foot"><a id="originalLink" target="_blank" rel="noopener noreferrer">Abrir original ↗</a></div></dialog>
 <script src="assets/tn-english-catalogue.js"></script>
 <script src="assets/tn-language.js"></script>
@@ -355,6 +361,16 @@ if(L.english){
   document.getElementById('clases-en-video-titulo').textContent='Video lessons';
   document.getElementById('clases-en-video-intro').textContent='Teacher Nessa explains modal verbs and when the form changes with he, she or it. Duration: 3 min 45 sec.';
  }
+}
+if(L.english){
+ document.getElementById('entre-bastidores-titulo').textContent='Behind the scenes with Teacher Nessa';
+ document.getElementById('entre-bastidores-historia').textContent='From a classroom question to a video';
+ const question=document.getElementById('entre-bastidores-pregunta');
+ const words=Array.from(question.querySelectorAll('em'));
+ question.replaceChildren('Why do we say ',words[0],' but ',words[1],'? I like to start with two sentences you can compare: ',words[2],' stays the same, but ',words[3],' becomes ',words[4],' with ',words[5],'.');
+ words[5].textContent='he, she and it';
+ document.getElementById('entre-bastidores-proceso').textContent='I write the explanation and choose the examples. On the poster, I put the sentences side by side. In the video, I give you a quick test: swap “I” for “she” and see which word changes and which one stays the same.';
+ document.getElementById('entre-bastidores-video').textContent='Watch the lesson on modal verbs ↗';
 }
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
