@@ -231,6 +231,12 @@ dialog::backdrop{background:#141019dd}
  </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="container">✳ GRAMMAR &nbsp; ★ VOCABULARY &nbsp; ♫ MUSIC CLUB &nbsp; ✿ TEACHER NESSA ORIGINALS &nbsp; ♡ 1.º + 2.º ESO</div></div>
+<nav id="empieza-aqui" class="tn-language" aria-labelledby="empieza-aqui-titulo" style="order:1;justify-content:center;flex-wrap:wrap;scroll-margin-top:94px">
+ <strong id="empieza-aqui-titulo">Empieza aquí:</strong>
+ <a id="empieza-cancion" href="#dale-al-play">Canción del día ♫</a>
+ <a id="empieza-minitest" href="juego.html?lang=es">Minitest ✦</a>
+ <a id="empieza-atencion" href="#atencion" lang="es">Atención Educativa ♡</a>
+</nav>
 <section id="temporadas" class="season-index" aria-labelledby="temporadas-titulo">
  <div class="container">
   <h2 id="temporadas-titulo">Halloween y Navidad</h2>
@@ -305,6 +311,13 @@ const tr=L.tr;
 const entries=L.entries(Array.isArray(window.TN_MATERIALS)?window.TN_MATERIALS:[]);
 const site=L.settings(window.TN_SITE||{});
 if(L.english){const quizLink=document.getElementById('tn-quiz');quizLink.href='juego.html?lang=en';quizLink.textContent='✦ Mini quiz';}
+if(L.english){
+ document.getElementById('empieza-aqui-titulo').textContent='Start here:';
+ document.getElementById('empieza-cancion').textContent='Song of the day ♫';
+ const startQuiz=document.getElementById('empieza-minitest');
+ startQuiz.href='juego.html?lang=en';
+ startQuiz.textContent='Mini quiz ✦';
+}
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
  const credits=document.getElementById('tn-credits');
@@ -575,6 +588,8 @@ if(featuredQueue.length){
   else if(songs.contains(e.target))featuredAudio.pause();
  },true);
 }else featuredPlay.hidden=true;
+document.getElementById('empieza-cancion').hidden=featuredPlay.hidden||document.getElementById('canciones').hidden;
+document.getElementById('empieza-atencion').hidden=document.getElementById('atencion').hidden;
 
 for(const level of levelOrder){
  const group=music.filter(x=>x.level===level);
