@@ -24,7 +24,101 @@ button[aria-disabled=true]{opacity:1;cursor:default}button.correct{background:va
 <p id="privacy" class="privacy">No necesitas cuenta. Tus respuestas no se guardan ni se envían.</p>
 </main><script>
 'use strict';
-const qs=[["My sister ___ her homework after dinner.",["do","does","doing"],1,"Con he, she e it, usamos does en presente simple.","Use does with he, she and it in the present simple."],["We ___ a film last night.",["watch","have watched","watched"],2,"Last night indica un momento terminado: usamos el pasado simple.","Last night is a finished time, so use the past simple."],["You ___ bring a dictionary. I've got one for everyone.",["don't have to","mustn't","can't"],0,"Don't have to significa que no es necesario, no que esté prohibido.","Don't have to means it isn't necessary, not that it is forbidden."],["I haven't finished my poster ___.",["already","yet","since"],1,"Yet suele ir al final de las frases negativas en present perfect.","Yet often goes at the end of negative present perfect sentences."],["Look! The dog ___ in the snow.",["run","runs","is running"],2,"Look! señala algo que ocurre ahora: usamos is running.","Look! points to something happening now: use is running."],["Which word means the opposite of cheap?",["expensive","early","easy"],0,"Cheap significa barato. Su contrario es expensive, caro.","Cheap is the opposite of expensive."],["You ___ shout in the library. It’s against the rules.",["don't have to","mustn't","should"],1,"Mustn't expresa prohibición: no está permitido gritar.","Mustn't expresses prohibition: shouting is not allowed."],["I was reading when the phone ___.",["rings","was ringing","rang"],2,"La lectura ya estaba en marcha; rang marca el hecho puntual que la interrumpe.","The reading was already in progress; rang is the event that interrupts it."],["Please ___ a photo of the poster.",["take","make","do"],0,"En inglés decimos take a photo para «hacer una foto».","Take a photo is the usual expression in English."],["We've lived here ___ 2022.",["for","since","yet"],1,"Since indica cuándo empezó algo. For indica cuánto tiempo lleva.","Since gives the starting point. For gives the length of time."]];
+const dailyQuizzes=[
+ [
+  ["My sister ___ her homework after dinner.",["do","does","doing"],1,"Con he, she e it, usamos does en presente simple.","Use does with he, she and it in the present simple."],
+  ["We ___ a film last night.",["watch","have watched","watched"],2,"Last night indica un momento terminado: usamos el pasado simple.","Last night is a finished time, so use the past simple."],
+  ["You ___ bring a dictionary. I've got one for everyone.",["don't have to","mustn't","can't"],0,"Don't have to significa que no es necesario, no que esté prohibido.","Don't have to means it isn't necessary, not that it is forbidden."],
+  ["I haven't finished my poster ___.",["already","yet","since"],1,"Yet suele ir al final de las frases negativas en present perfect.","Yet often goes at the end of negative present perfect sentences."],
+  ["Look! The dog ___ in the snow.",["run","runs","is running"],2,"Look! señala algo que ocurre ahora: usamos is running.","Look! points to something happening now: use is running."],
+  ["Which word means the opposite of cheap?",["expensive","early","easy"],0,"Cheap significa barato. Su contrario es expensive, caro.","Cheap is the opposite of expensive."],
+  ["You ___ shout in the library. It’s against the rules.",["don't have to","mustn't","should"],1,"Mustn't expresa prohibición: no está permitido gritar.","Mustn't expresses prohibition: shouting is not allowed."],
+  ["I was reading when the phone ___.",["rings","was ringing","rang"],2,"La lectura ya estaba en marcha; rang marca el hecho puntual que la interrumpe.","The reading was already in progress; rang is the event that interrupts it."],
+  ["Please ___ a photo of the poster.",["take","make","do"],0,"En inglés decimos take a photo para «hacer una foto».","Take a photo is the usual expression in English."],
+  ["We've lived here ___ 2022.",["for","since","yet"],1,"Since indica cuándo empezó algo. For indica cuánto tiempo lleva.","Since gives the starting point. For gives the length of time."]
+ ],
+ [
+  ["Maya usually ___ to school on foot.",["walks","walk","walking"],0,"Con Maya usamos walks en presente simple.","Use walks with Maya in the present simple."],
+  ["Listen! Someone ___ at the door.",["knocks","is knocking","knocked"],1,"Listen! indica una acción que está ocurriendo ahora.","Listen! points to an action happening now."],
+  ["There ___ two notebooks on the desk.",["is","be","are"],2,"Two notebooks es plural, así que usamos there are.","Two notebooks is plural, so use there are."],
+  ["I can’t find my keys. Have you seen ___?",["them","they","their"],0,"Them es el pronombre de objeto plural.","Them is the plural object pronoun."],
+  ["I ___ breakfast at seven every morning.",["do","have","take to"],1,"Have breakfast significa desayunar.","Have breakfast is the usual expression for eating your morning meal."],
+  ["How ___ apples do we need?",["much","any","many"],2,"Many se usa con sustantivos contables en plural.","Use many with plural countable nouns."],
+  ["My cousins ___ live here. They live in Madrid.",["don’t","doesn’t","isn’t"],0,"Con my cousins usamos don’t en presente simple.","Use don’t with the plural subject my cousins."],
+  ["Which word names a room where you cook?",["bathroom","kitchen","bedroom"],1,"Kitchen significa cocina.","You usually cook in a kitchen."],
+  ["The opposite of early is ___.",["tall","quiet","late"],2,"Late significa tarde; es lo contrario de early.","Late is the opposite of early."],
+  ["This is ___ umbrella, not yours.",["my","me","I"],0,"My va delante del sustantivo para indicar posesión.","My goes before a noun to show possession."]
+ ],
+ [
+  ["We ___ the museum last Saturday.",["visit","visited","have visited"],1,"Last Saturday sitúa la acción en un pasado terminado.","Last Saturday puts the action at a finished time in the past."],
+  ["While I ___ dinner, the lights went out.",["am cooking","have cooked","was cooking"],2,"Was cooking describe la acción que estaba en marcha.","Was cooking describes the action already in progress."],
+  ["___ you see the match yesterday?",["Did","Do","Have"],0,"Para preguntar por ayer usamos did y el verbo base.","For a question about yesterday, use did and the base verb."],
+  ["They didn’t ___ any photos.",["took","take","taken"],1,"Tras didn’t, el verbo va en forma base.","After didn’t, use the base verb."],
+  ["What is the past simple of buy?",["buyed","buying","bought"],2,"Buy es irregular: su pasado es bought.","Buy is irregular: its past form is bought."],
+  ["First, open the book. ___, turn to page ten.",["Next","Ago","Never"],0,"Next ayuda a ordenar los pasos.","Next helps put instructions in order."],
+  ["I met Sam three days ___.",["since","ago","yet"],1,"Ago indica cuánto tiempo ha pasado desde un hecho.","Ago tells us how long before now something happened."],
+  ["What is the past simple of meet?",["meeted","meeting","met"],2,"El pasado irregular de meet es met.","The irregular past form of meet is met."],
+  ["The film ___ at eight yesterday.",["started","starts","has started"],0,"Yesterday indica un momento pasado y terminado.","Yesterday points to a finished time in the past."],
+  ["I was cycling when I ___ a fox.",["see","saw","have seen"],1,"Saw marca el hecho puntual durante la acción de montar en bici.","Saw is the event that happened while I was cycling."]
+ ],
+ [
+  ["You ___ take photographs here. The sign says ‘No photography’.",["don’t have to","should","mustn’t"],2,"Mustn’t indica que está prohibido.","Mustn’t means it is not allowed."],
+  ["You ___ pack lunch. Lunch is included in the trip.",["don’t have to","mustn’t","can’t"],0,"Don’t have to indica que no hace falta.","Don’t have to means it is not necessary."],
+  ["My sister can ___ very well.",["swims","swim","to swim"],1,"Después de can va el verbo base, sin to.","After can, use the base verb without to."],
+  ["You seem tired. You ___ get some rest.",["can’t","mustn’t","should"],2,"Should sirve para dar un consejo.","Should is used to give advice."],
+  ["Leo ___ to finish his homework before he can go out.",["has","have","having"],0,"En tercera persona del singular usamos has to.","Use has to with a third-person singular subject."],
+  ["Students must ___ quiet during the test.",["are","be","to be"],1,"Must va seguido del verbo base sin to.","Must is followed by the base verb without to."],
+  ["Does Anna have to ___ a uniform?",["wears","wearing","wear"],2,"Con does, usamos have to y luego el verbo base.","With does, use have to followed by the base verb."],
+  ["I’m allergic to peanuts, so I ___ eat this peanut butter.",["mustn’t","should","have to"],0,"Mustn’t expresa que no se debe hacer algo.","Mustn’t expresses a strong instruction not to do something."],
+  ["Which item would keep you dry in the rain?",["sandals","raincoat","shorts"],1,"Raincoat significa impermeable.","A raincoat helps keep you dry."],
+  ["What does lend mean?",["take something without asking","buy something for yourself","let someone use something temporarily"],2,"Lend significa prestar; borrow significa pedir prestado.","Lend means to give something temporarily; borrow is the other side of that action."]
+ ],
+ [
+  ["I’ve ___ finished my project. I finished it a moment ago.",["just","yet","ever"],0,"Just indica que algo acaba de ocurrir.","Just shows that something happened very recently."],
+  ["Have you ___ been to Ireland? It doesn’t matter when.",["since","ever","yet"],1,"Ever significa alguna vez en este tipo de preguntas.","Ever means at any time in your life in this question."],
+  ["She has played the violin ___ six years.",["since","ago","for"],2,"For acompaña una duración.","Use for to introduce a length of time."],
+  ["Our club has met here ___ Monday.",["since","for","yet"],0,"Since señala el día en que empezó.","Since gives the day it started."],
+  ["I’ve never ___ a horse.",["rode","ridden","riding"],1,"Después de have usamos el participio ridden.","After have, use the past participle ridden."],
+  ["He ___ his bike yesterday.",["has fixed","fixes","fixed"],2,"Yesterday pide pasado simple.","Yesterday calls for the past simple."],
+  ["She has ___ her breakfast, so she isn’t hungry.",["eaten","ate","eat"],0,"Eaten es el participio de eat.","Eaten is the past participle of eat."],
+  ["Have they finished their homework ___?",["since","yet","for"],1,"Yet suele ir al final de las preguntas sobre si algo ya se ha hecho.","Yet often goes at the end of questions about whether something has happened."],
+  ["We’ve known each other ___ we were six.",["for","ago","since"],2,"Since puede introducir la frase que marca el comienzo.","Since can introduce a clause that marks the starting point."],
+  ["Before we left for the station, we checked the ___.",["timetable","wardrobe","recipe"],0,"Timetable significa horario.","A timetable shows departure and arrival times."]
+ ],
+ [
+  ["Ben is ___ than his brother.",["tallest","taller","more tall"],1,"Con tall usamos taller seguido de than.","Use taller followed by than."],
+  ["This exercise is ___ than the last one.",["easiest","more easy","easier"],2,"En easy cambiamos la y por i antes de añadir -er.","In easy, change y to i before adding -er."],
+  ["Of the three routes, that one is the ___.",["shortest","shorter","more short"],0,"Para elegir entre tres opciones usamos el superlativo shortest.","Use the superlative shortest to compare the three routes."],
+  ["The blue shoes are ___ expensive than the red ones.",["most","more","much"],1,"Con expensive usamos more para comparar dos cosas.","Use more with expensive to compare two things."],
+  ["The test was ___ than I expected.",["gooder","best","better"],2,"Better es el comparativo irregular de good.","Better is the irregular comparative form of good."],
+  ["We haven’t got ___ milk left.",["any","many","a"],0,"En negativas usamos any con nombres como milk.","Use any with uncountable nouns such as milk in negative sentences."],
+  ["How ___ water did you drink?",["many","much","few"],1,"Water es incontable aquí, así que usamos much.","Water is uncountable here, so use much."],
+  ["Could I have ___ glass of water?",["an","many","a"],2,"Glass empieza por un sonido consonántico, por eso va a.","Glass starts with a consonant sound, so use a."],
+  ["What is the opposite of heavy?",["light","high","wide"],0,"Light significa ligero; es el opuesto de heavy.","Light is the opposite of heavy."],
+  ["Which word names something you carry on your back?",["suitcase","backpack","wallet"],1,"Backpack es una mochila.","A backpack is designed to be carried on your back."]
+ ],
+ [
+  ["This time tomorrow, I ___ on the train to London.",["was sitting","have sat","will be sitting"],2,"Will be sitting expresa lo que estará pasando a esa hora.","Will be sitting describes an action in progress at that future time."],
+  ["We’ve bought the tickets. We ___ visit Edinburgh next weekend.",["are going to","went to","have been to"],0,"Be going to expresa un plan, aquí con billetes ya comprados.","Be going to expresses a plan, here with tickets already bought."],
+  ["Look at those dark clouds! It ___ rain.",["has to","is going to","used to"],1,"Going to sirve para predecir algo a partir de lo que vemos.","Use going to for a prediction based on what you can see."],
+  ["By the time you arrive, I ___ the report. It’ll be ready for you.",["have finished yesterday","am finishing yesterday","will have finished"],2,"Will have finished indica que algo estará acabado antes de un momento futuro.","Will have finished describes something that will be complete before a future time."],
+  ["What word names the place where a train stops?",["station","beach","theatre"],0,"Station significa estación.","A train stops at a station."],
+  ["We’re meeting our friends ___ Saturday.",["at","on","in"],1,"Con los días de la semana usamos on.","Use on before days of the week."],
+  ["The bus leaves ___ eight o’clock.",["in","on","at"],2,"Con horas concretas usamos at.","Use at with specific times."],
+  ["Which word means the bags you take on a trip?",["luggage","furniture","homework"],0,"Luggage significa equipaje.","Luggage means the bags you take when travelling."],
+  ["We need to ___ the bus at the next stop.",["get up","get off","get dressed"],1,"Get off significa bajar de un autobús, tren u otro transporte.","Get off means to leave a bus, train or other form of transport."],
+  ["If you don’t know where to go, ask for ___.",["desserts","discounts","directions"],2,"Ask for directions significa pedir indicaciones.","Ask for directions when you need help finding your way."]
+ ]
+];
+const quizCalendar=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'});
+const firstQuizDay=Date.UTC(2026,11,6);
+function quizForDate(now=new Date()){
+ const parts=Object.fromEntries(quizCalendar.formatToParts(now).map(p=>[p.type,p.value]));
+ const day=(Date.UTC(+parts.year,+parts.month-1,+parts.day)-firstQuizDay)/86400000;
+ const length=dailyQuizzes.length;
+ return dailyQuizzes[((day%length)+length)%length];
+}
+let qs=quizForDate();
 const english=new URLSearchParams(location.search).get('lang')==='en';
 const T=(es,en)=>english?en:es;
 const $=id=>document.getElementById(id);
@@ -69,7 +163,7 @@ function choose(k){
  $('next').hidden=false;
 }
 $('next').addEventListener('click',()=>{
- if(i===qs.length){i=0;score=0;}else if(answered)i++;else return;
+ if(i===qs.length){qs=quizForDate();i=0;score=0;}else if(answered)i++;else return;
  render(true);
 });
 $('card').hidden=false;
