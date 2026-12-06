@@ -454,6 +454,7 @@ dialog::backdrop{background:#141019dd}
 </main>
 <footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.<p id="tn-credits" lang="es"><strong>Créditos:</strong> <span>Yo creo las letras y los textos de mis materiales. Para darles forma en pósteres, canciones y vídeos, uso Canva, ChatGPT, Suno y HeyGen.</span></p><p id="tn-copyright">© Teacher Nessa. Materiales originales de la autora.</p><section id="entre-bastidores" aria-labelledby="entre-bastidores-titulo" style="max-width:42rem;margin:24px auto 0;scroll-margin-top:94px">
  <h2 id="entre-bastidores-titulo" class="section-title">Entre bastidores con Teacher Nessa</h2>
+ <p id="entre-bastidores-resumen">Mis materiales suelen empezar con una pregunta de clase. Yo escribo los textos y las letras, elijo los ejemplos y pienso cómo practicar lo aprendido. A veces la mejor forma de explicarlo es un póster; otras, una canción que se te quede pegada o un vídeo que puedas volver a ver en casa.</p>
  <p><strong id="entre-bastidores-historia">De una duda en clase a un vídeo</strong></p>
  <p id="entre-bastidores-pregunta">¿Por qué decimos <em lang="en">she can swim</em> pero <em lang="en">she has to study</em>? Me gusta partir de dos frases que se puedan comparar: <em lang="en">can</em> no cambia, pero <em lang="en">have to</em> pasa a <em lang="en">has to</em> con <em lang="en">he, she</em> e <em lang="en">it</em>.</p>
  <p id="entre-bastidores-proceso">Escribo la explicación y elijo los ejemplos. En el póster, pongo las frases una al lado de la otra; en el vídeo, propongo una prueba: cambia «I» por «she» y fíjate en qué palabra cambia y cuál se queda igual.</p>
@@ -495,6 +496,7 @@ if(L.english){
 }
 if(L.english){
  document.getElementById('entre-bastidores-titulo').textContent='Behind the scenes with Teacher Nessa';
+ document.getElementById('entre-bastidores-resumen').textContent="My materials often start with a question from class. I write the texts and lyrics, choose the examples and think about how to practise what we’ve learnt. Sometimes a poster explains it best. Other times, it’s a song that sticks in your head or a video you can watch again at home.";
  document.getElementById('entre-bastidores-historia').textContent='From a classroom question to a video';
  const question=document.getElementById('entre-bastidores-pregunta');
  const words=Array.from(question.querySelectorAll('em'));
