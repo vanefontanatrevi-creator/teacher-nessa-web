@@ -280,14 +280,10 @@ dialog::backdrop{background:#141019dd}
   </div>
   <section id="dale-al-play" class="song" aria-labelledby="dale-al-play-titulo" style="margin-top:24px;scroll-margin-top:94px">
    <h3 id="dale-al-play-titulo">♫ Dale al play</h3>
-   <p id="dale-al-play-intro">Escucha <cite lang="en">Learning English on the Road</cite> y pon a prueba tu oído.</p>
-   <audio id="dale-al-play-audio" controls preload="none" aria-label="Reproducir Learning English on the Road"></audio>
-   <ol id="dale-al-play-reto" lang="en">
-    <li>Which words about travel or camping can you hear? Write down three.</li>
-    <li>Which word or phrase do you hear more than once?</li>
-    <li>What would you pack for this trip? Use one word from the song in your answer.</li>
-   </ol>
-   <p id="dale-al-play-verso"><strong>Tu turno:</strong> inventa un verso en inglés sobre tu próximo viaje y cántalo con el ritmo de la canción.</p>
+   <p id="dale-al-play-intro">Canción de hoy: <cite lang="en"></cite></p>
+   <audio id="dale-al-play-audio" controls preload="none"></audio>
+   <ol id="dale-al-play-reto" lang="en"></ol>
+   <p id="dale-al-play-verso"><strong>Tu turno:</strong> <span lang="es"></span></p>
   </section>
   <div id="songCollections" class="songs-grid" aria-live="polite"></div>
   <p class="music-safety-note" id="musicNote" data-gallery-edit="gallery_music_note">Las canciones nuevas se incorporarán cuando el MP3 y su curso estén confirmados. Puedes consultar las letras y actividades musicales disponibles.</p>
@@ -319,11 +315,8 @@ if(L.english){
 if(L.english){
  document.getElementById('dale-al-play-titulo').textContent='♫ Press play';
  const intro=document.getElementById('dale-al-play-intro');
- intro.replaceChildren('Listen to ',intro.querySelector('cite'),' and see what you can pick out.');
- document.getElementById('dale-al-play-audio').setAttribute('aria-label','Play Learning English on the Road');
- const verse=document.getElementById('dale-al-play-verso');
- verse.querySelector('strong').textContent='Your turn:';
- verse.lastChild.textContent=' write a line in English about your next trip and sing it to the rhythm of the song.';
+ intro.firstChild.textContent='Today’s song: ';
+ document.querySelector('#dale-al-play-verso strong').textContent='Your turn:';
  document.getElementById('escribeme-titulo').textContent='Write to Teacher Nessa';
  document.getElementById('escribeme-texto').textContent='Have you used any of my resources in class, or do you have an idea for a song or activity? I’d love to hear from you. If you like my project and would like to sponsor it or invite me to an educational event to help share it with a wider audience, I’d be delighted to hear from you.';
 }
@@ -536,9 +529,47 @@ const music=entries.filter(item=>item.kind==='Canciones'&&(safeFile(item.downloa
 const songs=document.getElementById('songCollections');
 const featuredPlay=document.getElementById('dale-al-play');
 const featuredAudio=document.getElementById('dale-al-play-audio');
-const featuredSrc=safeFile(music.find(x=>x.id==='SUNO-2-03')?.audio);
-if(featuredSrc){
- featuredAudio.src=featuredSrc;
+const featuredQueue=[
+ ["SUNO-2-03","Learning English on the Road",["Which words about travel or camping can you hear? Write down three.","Which word or phrase do you hear more than once?","What would you pack? Use one word from the song."],"Write a line about your next trip and sing it to the rhythm.","Inventa un verso sobre tu próximo viaje y cántalo con el ritmo."],
+ ["NEW-AUDIO-01","Animal Vocabulary Song · 1.º A",["Write down two animals you hear.","Can you hear an English word for part of an animal’s body?","Choose one animal from the song. How would you describe it in English?"],"Sing a new line that begins with ‘My favourite animal is…’.","Canta un verso nuevo que empiece por «My favourite animal is…»."],
+ ["NEW-AUDIO-05","Blog It, Post It!",["Which words in the song make you think of writing or publishing?","Which line would make a good title for a travel blog?","What detail about a trip would you share in your first post?"],"Sing the opening line of your own travel blog.","Canta la primera frase de tu propio blog de viajes."],
+ ["SUNO-2-01","Outdoor English",["Write down three words connected with the outdoors.","Can you sort the words you heard into places, objects and actions?","Which item would you take on a hike, and why?"],"Add a line about something you do outdoors.","Añade un verso sobre algo que hagas al aire libre."],
+ ["I4-13","Tell Me a Story",["Listen for a word that helps put events in order. Which one did you hear?","Can you catch a verb in the past tense? What is its base form?","How would you start a story about a surprising day?"],"Sing the next line of your story using a past-tense verb.","Canta el siguiente verso de tu historia con un verbo en pasado."],
+ ["NEW-AUDIO-03","Fashion Vocabulary Song",["Which items of clothing can you hear? Write down two.","Pick one fashion word you heard. How would you say it in Spanish?","What would you wear to a concert? Use a word from the song."],"Sing a line about your favourite outfit.","Canta un verso sobre tu conjunto favorito."],
+ ["SUNO-2-05","English on the Road",["Can you hear a verb in the past simple? Write it down.","Can you hear a phrase with ‘have’ or ‘has’ and a past participle?","How would you describe something you did on your last trip?"],"Sing one line beginning ‘I’ve never…’ and another beginning ‘Last summer…’.","Canta un verso que empiece por «I’ve never…» y otro por «Last summer…»."],
+ ["NEW-AUDIO-02","Animal Vocabulary Song · 1.º B",["Which parts of an animal’s body can you hear?","Pick a word you heard in English and say it in Spanish.","Use one word from the song to describe a mystery animal. Can someone guess it?"],"Make up a line beginning ‘It has got…’.","Inventa un verso que empiece por «It has got…»."],
+ ["NEW-AUDIO-04","Tell Your Story",["Which words help you follow the order of the story?","Write down a past-tense verb you can hear.","How would you connect two events in your own story?"],"Sing a line that starts with ‘Then’ or ‘Finally’.","Canta un verso que empiece por «Then» o «Finally»."],
+ ["SUNO-2-02","The Camping Crew",["Which camping words can you hear? Write down three.","Which of those words would you use when planning a campsite?","What campsite job would you choose, and why?"],"Sing a line about what you do when you go camping.","Canta un verso sobre lo que haces cuando vas de acampada."],
+ ["SUNO-2-06","The Adventure Never Ends",["Which words in the song make you think of an adventure?","Can you hear a line about an experience or a past event? Which is it?","Where would you go for your next adventure? Explain why."],"Sing a line starting ‘I’ve always wanted to…’.","Canta un verso que empiece por «I’ve always wanted to…»."]
+].flatMap(([id,title,questions,en,es])=>{
+ const src=safeFile(music.find(x=>x.id===id)?.audio);
+ return src?[{id,title,questions,en,es,src}]:[];
+});
+const madridDay=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'});
+const firstFeaturedDay=Date.UTC(2026,11,6);
+let currentFeaturedId='';
+function refreshFeatured(now=new Date()){
+ if(!featuredQueue.length||!featuredAudio.paused&&!featuredAudio.ended)return;
+ const parts=Object.fromEntries(madridDay.formatToParts(now).map(p=>[p.type,p.value]));
+ const day=(Date.UTC(+parts.year,+parts.month-1,+parts.day)-firstFeaturedDay)/86400000;
+ const length=featuredQueue.length;
+ const pick=featuredQueue[((day%length)+length)%length];
+ if(pick.id===currentFeaturedId)return;
+ currentFeaturedId=pick.id;
+ featuredAudio.src=pick.src;
+ featuredAudio.setAttribute('aria-label',(L.english?'Play ':'Reproducir ')+pick.title);
+ featuredPlay.querySelector('cite').textContent=pick.title;
+ document.getElementById('dale-al-play-reto').replaceChildren(...pick.questions.map(q=>node('li',null,q)));
+ const verse=featuredPlay.querySelector('#dale-al-play-verso span');
+ verse.lang=L.english?'en':'es';
+ verse.textContent=L.english?pick.en:pick.es;
+}
+if(featuredQueue.length){
+ refreshFeatured();
+ window.addEventListener('pageshow',()=>refreshFeatured());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFeatured();});
+ window.setInterval(()=>{if(!document.hidden)refreshFeatured();},60000);
+ featuredAudio.addEventListener('ended',()=>refreshFeatured());
  document.getElementById('canciones').addEventListener('play',e=>{
   if(e.target===featuredAudio)songs.querySelectorAll('audio,video').forEach(el=>el.pause());
   else if(songs.contains(e.target))featuredAudio.pause();
