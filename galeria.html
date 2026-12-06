@@ -281,6 +281,16 @@ dialog::backdrop{background:#141019dd}
     </ol>
    </div>
   </details>
+  <details id="clases-en-video" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
+   <summary id="clases-en-video-titulo">Clases en vídeo</summary>
+   <div class="extras-content">
+    <h3 lang="en">Modal verbs · he, she, it</h3>
+    <p id="clases-en-video-intro">Teacher Nessa te explica los verbos modales y cuándo cambia la forma con <em lang="en">he, she</em> o <em lang="en">it</em>. Duración: 3 min 45 s.</p>
+    <video controls playsinline preload="none" width="360" height="640" style="display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;background:#191920" aria-labelledby="clases-en-video-titulo">
+     <source src="assets/videos/teacher-nessa-modal-verbs.mp4" type="video/mp4">
+    </video>
+   </div>
+  </details>
   <details class="extras-details"><summary><span data-gallery-edit="gallery_activities_summary">Ver fichas, lecturas, juegos y rúbricas</span> <span id="otherCount"></span></summary><div id="otherMaterials" class="extras-content"></div></details>
  </div>
 </section>
@@ -335,6 +345,16 @@ if(L.english){
 if(L.english){
  document.getElementById('mini-clase-titulo').textContent='A class with Teacher Nessa';
  document.getElementById('mini-clase-intro').textContent='In ten minutes, you’ll practise travel vocabulary and explain what you’d pack for a weekend away.';
+}
+{
+ const videoLessons=document.getElementById('clases-en-video');
+ const openVideoLessons=()=>{if(location.hash==='#clases-en-video')videoLessons.open=true;};
+ openVideoLessons();
+ window.addEventListener('hashchange',openVideoLessons);
+ if(L.english){
+  document.getElementById('clases-en-video-titulo').textContent='Video lessons';
+  document.getElementById('clases-en-video-intro').textContent='Teacher Nessa explains modal verbs and when the form changes with he, she or it. Duration: 3 min 45 sec.';
+ }
 }
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
