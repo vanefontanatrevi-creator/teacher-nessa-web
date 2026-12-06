@@ -267,6 +267,20 @@ dialog::backdrop{background:#141019dd}
 <section class="extras-section" id="otros-materiales">
  <div class="container">
   <div class="section-heading compact"><div><span class="eyebrow" data-gallery-edit="gallery_activities_eyebrow">02 · PRACTISE & LEARN</span><h2><span data-gallery-edit="gallery_activities_first">Practica, lee</span> <em data-gallery-edit="gallery_activities_second">y descubre.</em></h2></div><p data-gallery-edit="gallery_activities_intro">Actividades, juegos, lecturas, fichas de trabajo y rúbricas para seguir aprendiendo. También encontrarás recursos de Atención Educativa en español.</p></div>
+  <details id="una-clase-con-teacher-nessa" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
+   <summary id="mini-clase-titulo">Una clase con Teacher Nessa</summary>
+   <div class="extras-content">
+    <h3 lang="en">What’s in your backpack?</h3>
+    <p id="mini-clase-intro">En 10 minutos practicarás vocabulario de viajes y explicarás en inglés qué llevarías para un fin de semana fuera.</p>
+    <ol lang="en">
+     <li><strong>Listen · 2 min.</strong> Play <cite>Learning English on the Road</cite> and write down three travel words you hear.
+      <audio id="mini-clase-audio" controls preload="none" style="display:block;width:100%;max-width:28rem;margin:10px 0" aria-label="Learning English on the Road"></audio>
+     </li>
+     <li><strong>Look · 3 min.</strong> <a id="mini-clase-poster" target="_blank" rel="noopener noreferrer">Open the travel vocabulary poster</a>. Pick two useful words to add to your list.</li>
+     <li><strong>Speak · 5 min.</strong> In pairs, choose five things to pack for a weekend away. Take turns explaining why. Start with: <em>I’d pack a waterproof jacket because it might rain.</em></li>
+    </ol>
+   </div>
+  </details>
   <details class="extras-details"><summary><span data-gallery-edit="gallery_activities_summary">Ver fichas, lecturas, juegos y rúbricas</span> <span id="otherCount"></span></summary><div id="otherMaterials" class="extras-content"></div></details>
  </div>
 </section>
@@ -317,6 +331,10 @@ if(L.english){
  const startQuiz=document.getElementById('empieza-minitest');
  startQuiz.href='juego.html?lang=en';
  startQuiz.textContent='Mini quiz ✦';
+}
+if(L.english){
+ document.getElementById('mini-clase-titulo').textContent='A class with Teacher Nessa';
+ document.getElementById('mini-clase-intro').textContent='In ten minutes, you’ll practise travel vocabulary and explain what you’d pack for a weekend away.';
 }
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
@@ -545,6 +563,21 @@ document.getElementById('attentionEmpty').hidden=attentionList.length!==0;
 
 const music=entries.filter(item=>item.kind==='Canciones'&&(safeFile(item.download)||safeFile(item.audio)||safeFile(item.video)));
 const songs=document.getElementById('songCollections');
+const miniClass=document.getElementById('una-clase-con-teacher-nessa');
+const miniClassAudio=document.getElementById('mini-clase-audio');
+const miniClassSong=safeFile(music.find(x=>x.id==='SUNO-2-03')?.audio);
+const miniClassPoster=safeFile(entries.find(x=>x.preview==='recursos/posters/Poster_Vocab_Animales_Viajes.webp')?.preview);
+if(miniClassSong&&miniClassPoster){
+ miniClassAudio.src=miniClassSong;
+ document.getElementById('mini-clase-poster').href=miniClassPoster;
+ const openMiniClass=()=>{if(location.hash==='#una-clase-con-teacher-nessa')miniClass.open=true;};
+ openMiniClass();
+ window.addEventListener('hashchange',openMiniClass);
+ document.addEventListener('play',e=>{
+  if(e.target===miniClassAudio)document.querySelectorAll('#canciones audio,#canciones video').forEach(el=>el.pause());
+  else if(document.getElementById('canciones').contains(e.target))miniClassAudio.pause();
+ },true);
+}else miniClass.hidden=true;
 const featuredPlay=document.getElementById('dale-al-play');
 const featuredAudio=document.getElementById('dale-al-play-audio');
 const featuredQueue=[
