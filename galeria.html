@@ -410,6 +410,22 @@ dialog::backdrop{background:#141019dd}
     </ol>
     <p><strong>Frase para empezar:</strong> «Si os he entendido bien, un equipo contaba con un turno que había acordado y el otro no sabía que había un turno reservado. ¿Es así? ¿Qué os parecería justo ahora?»</p>
     <p><strong>Para cerrar:</strong> ¿Qué cambió en la conversación al explicar lo que necesitaba cada equipo, en lugar de decidir quién tenía la culpa?</p>
+    <section id="mediacion-en-casa" aria-labelledby="mediacion-en-casa-titulo" style="scroll-margin-top:94px">
+     <h3 id="mediacion-en-casa-titulo">En casa · versión individual</h3>
+     <p>En unos 10 minutos, ponte en el papel de la persona mediadora. Solo necesitas papel y boli; no hace falta que nadie represente a los equipos.</p>
+     <p>Dos grupos quieren usar la misma aula durante los próximos veinte minutos. Uno dice: «Necesitamos ensayar la exposición de mañana en voz alta». El otro responde: «Estamos terminando el trabajo y nos cuesta concentrarnos con ruido». No hay otra aula libre.</p>
+     <ol>
+      <li><strong>Separa las dos versiones.</strong> Escribe qué necesita cada grupo y una pregunta que harías antes de proponer nada.</li>
+      <li><strong>Reformula sin culpar.</strong> Escribe lo que dirías empezando por «Si os he entendido bien, un grupo necesita… y el otro necesita… ¿Es así?».</li>
+      <li><strong>Propón dos opciones.</strong> Elige una que ofrecerías a ambos. Especifica qué harán, cuándo y cómo sabrás si los dos grupos están de acuerdo.</li>
+     </ol>
+     <p><strong>Antes de mirar el ejemplo:</strong> ¿Tu propuesta tiene en cuenta las dos necesidades? ¿Se la ofreces a los grupos o se la impones?</p>
+     <details>
+      <summary>Ver un ejemplo de respuesta</summary>
+      <p>«Un grupo necesita ensayar en voz alta y el otro quiere terminar en silencio. ¿Cuánto tiempo necesita cada uno? Si os parece bien, podéis trabajar los primeros diez minutos en silencio y ensayar en voz alta los diez siguientes. Otra opción es que un grupo revise el guion en silencio mientras el otro termina y, si acaban antes, empiece el ensayo. ¿Os encaja alguna de las dos?»</p>
+      <p>No hace falta que tu respuesta sea igual. Lo importante es que se entienda qué necesita cada grupo y que ambos puedan opinar sobre el acuerdo.</p>
+     </details>
+    </section>
    </div>
   </details>
   <div id="attentionMaterials" class="attention-grid" aria-label="Materiales de Atención Educativa en español"></div>
@@ -558,7 +574,10 @@ if(L.english){
 }
 {
  const mediationPanel=document.getElementById('taller-de-mediacion');
- const showMediation=()=>{if(location.hash==='#taller-de-mediacion')mediationPanel.open=true;};
+ const showMediation=()=>{
+  if(location.hash==='#taller-de-mediacion'||location.hash==='#mediacion-en-casa')mediationPanel.open=true;
+  if(location.hash==='#mediacion-en-casa')requestAnimationFrame(()=>document.getElementById('mediacion-en-casa').scrollIntoView());
+ };
  showMediation();
  window.addEventListener('hashchange',showMediation);
 }
