@@ -457,7 +457,7 @@ dialog::backdrop{background:#141019dd}
  <p id="entre-bastidores-pregunta">¿Por qué decimos <em lang="en">she can swim</em> pero <em lang="en">she has to study</em>? Me gusta partir de dos frases que se puedan comparar: <em lang="en">can</em> no cambia, pero <em lang="en">have to</em> pasa a <em lang="en">has to</em> con <em lang="en">he, she</em> e <em lang="en">it</em>.</p>
  <p id="entre-bastidores-proceso">Escribo la explicación y elijo los ejemplos. En el póster, pongo las frases una al lado de la otra; en el vídeo, propongo una prueba: cambia «I» por «she» y fíjate en qué palabra cambia y cuál se queda igual.</p>
  <a id="entre-bastidores-video" href="#clases-en-video">Ver la clase de verbos modales ↗</a>
-</section><section id="escribeme" aria-labelledby="escribeme-titulo" style="margin-top:24px;scroll-margin-top:94px"><h2 id="escribeme-titulo" class="section-title">Escríbeme a Teacher Nessa</h2><p id="escribeme-texto" style="max-width:42rem;margin:0 auto 10px">¿Has usado algún material en clase o tienes una idea para una canción o actividad? Me encantará leerte. Si te gusta mi proyecto y quieres patrocinarlo o invitarme a un evento educativo para darlo a conocer, estaré encantada de hablar contigo.</p><a href="mailto:vane.fontanatrevi@gmail.com">vane.fontanatrevi@gmail.com</a></section></footer>
+</section><section id="escribeme" aria-labelledby="escribeme-titulo" style="margin-top:24px;scroll-margin-top:94px"><h2 id="escribeme-titulo" class="section-title">Escríbeme a Teacher Nessa</h2><p id="escribeme-texto" style="max-width:42rem;margin:0 auto 10px">¿Has usado algún material en clase o tienes una idea para una canción o actividad? Me encantará leerte. Si te gusta mi proyecto y quieres patrocinarlo o invitarme a un evento educativo para darlo a conocer, estaré encantada de hablar contigo.</p><a href="mailto:vane.fontanatrevi@gmail.com">vane.fontanatrevi@gmail.com</a><p id="sigueme" lang="es" style="margin:12px 0 0;scroll-margin-top:94px"><a id="sigueme-instagram" href="https://www.instagram.com/TeacherNessa/" rel="noreferrer">Sígueme en Instagram <span lang="en">@TeacherNessa</span></a></p></section></footer>
 <dialog id="zoomDialog" aria-label="Vista ampliada de póster original"><div class="dialog-head"><span class="dialog-title" id="dialogTitle">Póster original</span><button class="dialog-close" id="closeDialog" aria-label="Cerrar">×</button></div><div class="dialog-body"><img id="dialogImg" alt=""></div><div class="dialog-foot"><a id="originalLink" target="_blank" rel="noopener noreferrer">Abrir original ↗</a></div></dialog>
 <script src="assets/tn-english-catalogue.js"></script>
 <script src="assets/tn-language.js"></script>
@@ -595,6 +595,10 @@ if(L.english){
  intro.firstChild.textContent='Today’s song: ';
  document.querySelector('#dale-al-play-verso strong').textContent='Your turn:';
  document.getElementById('escribeme-titulo').textContent='Write to Teacher Nessa';
+ const follow=document.getElementById('sigueme');
+ follow.lang='en';
+ const followLink=document.getElementById('sigueme-instagram');
+ followLink.firstChild.nodeValue='Follow me on Instagram ';
  document.getElementById('escribeme-texto').textContent='Have you used any of my resources in class, or do you have an idea for a song or activity? I’d love to hear from you. If you like my project and would like to sponsor it or invite me to an educational event to help share it with a wider audience, I’d be delighted to hear from you.';
 }
 // Estos títulos, párrafos y secciones se gestionan desde Pages CMS.
