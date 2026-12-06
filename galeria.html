@@ -294,6 +294,7 @@ dialog::backdrop{background:#141019dd}
   <details id="listo-para-el-aula" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
    <summary data-teacher-en="Classroom-ready packs">Listo para llevar al aula</summary>
    <div class="extras-content">
+    <p id="aula-destacado"><strong>Esta semana:</strong> <a href="#clases-en-video">Verbos modales: práctica en 15 minutos</a>. <span>Mira el vídeo y prueba los primeros cinco ejercicios de la ficha.</span></p>
     <h3 lang="en">Modal verbs · he, she, it</h3>
     <p data-teacher-en="Got 15 minutes? Watch the video (4 min), compare the forms on the posters (3 min), try the first five exercises (5 min), then go through the answers together (3 min).">¿Tienes 15 minutos? Pon el vídeo (4 min), comparad las formas en los pósteres (3 min), haced los cinco primeros ejercicios (5 min) y comentad las soluciones (3 min).</p>
     <ul>
@@ -508,6 +509,22 @@ if(L.english){
  showLinkedPanel();
  window.addEventListener('hashchange',showLinkedPanel);
  if(L.english){for(const panel of newPanels){panel.querySelectorAll('[data-teacher-en]').forEach(label=>{label.textContent=label.dataset.teacherEn;});}}
+  // Monday-to-Sunday rotation in Madrid, independent of the visitor's time zone.
+  const classroomPicks=[
+   ['#clases-en-video','Verbos modales: práctica en 15 minutos','Modal verbs: 15 minutes of practice','Mira el vídeo y prueba los primeros cinco ejercicios de la ficha.','Watch the video and try the first five exercises on the worksheet.'],
+   ['#una-clase-con-teacher-nessa','¿Qué llevas en la mochila?','What’s in your backpack?','Escucha la canción y elige cinco cosas que llevarías de viaje.','Listen to the song and choose five things you would take on a trip.'],
+   ['#suena-a-ingles','Pronunciación: ship o sheep','Pronunciation: ship or sheep','Escucha, repite y adivina qué palabra has oído.','Listen, repeat and guess which word you heard.'],
+   ['#del-borrador-al-texto','Del borrador a la noticia','From draft to news report','Compara las dos versiones de la noticia y mejora tu propio titular.','Compare the two versions of the news report and improve your own headline.']
+  ];
+  const madridDate=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(({type,value})=>[type,Number(value)]));
+  const week=Math.floor((Date.UTC(madridDate.year,madridDate.month-1,madridDate.day)-Date.UTC(2026,10,30))/(7*86400000));
+  const pick=classroomPicks[((week%classroomPicks.length)+classroomPicks.length)%classroomPicks.length];
+  const featured=document.getElementById('aula-destacado');
+  featured.querySelector('strong').textContent=L.english?'This week:':'Esta semana:';
+  const featuredLink=featured.querySelector('a');
+  featuredLink.href=pick[0];
+  featuredLink.textContent=pick[L.english?2:1];
+  featured.querySelector('span').textContent=pick[L.english?4:3];
 }
 {
  const readingPanel=document.getElementById('lecturas-recomendadas');
