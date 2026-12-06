@@ -450,7 +450,11 @@ function calpurniaGroup(items,query){
  const grid=node('div','gallery calpurnia-grid');
  const ordered=items.slice().sort((a,b)=>calpurniaChapter(a)-calpurniaChapter(b));
  for(const item of ordered){const el=card(item);if(el)grid.appendChild(el)}
- group.append(summary,grid);
+ const credit=node('p',null,L.english?'Original Teacher Nessa posters and activities to accompany the reading of ':'Pósteres y actividades originales de Teacher Nessa para acompañar la lectura de ');
+ credit.style.margin='12px 15px 0';
+ const book=node('cite',null,'The Evolution of Calpurnia Tate');book.lang='en';
+ credit.append(book,L.english?', by Jacqueline Kelly.':', de Jacqueline Kelly.');
+ group.append(summary,credit,grid);
  group.addEventListener('toggle',()=>{if(!query&&group.isConnected)calpurniaOpen=group.open;});
  return group;
 }
