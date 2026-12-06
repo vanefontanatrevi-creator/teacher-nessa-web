@@ -398,6 +398,20 @@ dialog::backdrop{background:#141019dd}
  <div class="container">
   <div class="section-heading"><div><span class="eyebrow" data-gallery-edit="gallery_attention_eyebrow">03 · EDUCACIÓN EN VALORES</span><h2><span data-gallery-edit="gallery_attention_first">Atención Educativa</span> <em data-gallery-edit="gallery_attention_second">1.º ESO</em></h2></div><p data-gallery-edit="gallery_attention_intro">Un espacio en español para reflexionar sobre las emociones, la empatía, la solidaridad, el respeto y la convivencia. Actividades para leer, pensar, dialogar y trabajar en el cuaderno.</p></div>
   <p class="attention-instructions" data-gallery-edit="gallery_attention_instructions">Lee las explicaciones de cada actividad, sigue las instrucciones y responde en español.</p>
+  <details id="taller-de-mediacion" class="extras-details" lang="es" style="margin-bottom:26px;scroll-margin-top:94px">
+   <summary>Atención Educativa · Taller de mediación</summary>
+   <div class="extras-content">
+    <h3>De ida y vuelta: un turno para cada equipo</h3>
+    <p>En el recreo, dos grupos quieren usar la misma pista. Uno dice: «Ayer quedamos en que hoy nos tocaba». El otro responde: «A nosotros nadie nos avisó y ya tenemos los equipos hechos». Os quedan veinte minutos. ¿Cómo podéis poneros de acuerdo sin dar por hecho que alguien tiene la culpa?</p>
+    <ol>
+     <li><strong>Escucha.</strong> En grupos de tres, dos personas representan a los equipos y la tercera hace de mediadora. Cada equipo explica qué pasó y qué necesita, sin interrupciones.</li>
+     <li><strong>Reformula.</strong> Resume las dos versiones sin añadir juicios. Comprueba con cada equipo si has entendido bien.</li>
+     <li><strong>Buscad un acuerdo.</strong> Proponed dos opciones y elegid una entre todos. Dejad claro quién empieza, cómo se avisa del cambio y qué haréis mañana.</li>
+    </ol>
+    <p><strong>Frase para empezar:</strong> «Si os he entendido bien, un equipo contaba con un turno que había acordado y el otro no sabía que había un turno reservado. ¿Es así? ¿Qué os parecería justo ahora?»</p>
+    <p><strong>Para cerrar:</strong> ¿Qué cambió en la conversación al explicar lo que necesitaba cada equipo, en lugar de decidir quién tenía la culpa?</p>
+   </div>
+  </details>
   <div id="attentionMaterials" class="attention-grid" aria-label="Materiales de Atención Educativa en español"></div>
   <p id="attentionEmpty" class="empty-message" hidden>En este momento no hay archivos disponibles en esta sección.</p>
  </div>
@@ -541,6 +555,12 @@ if(L.english){
  showDraft();
  window.addEventListener('hashchange',showDraft);
  if(L.english)draftPanel.querySelectorAll('[data-draft-en]').forEach(label=>{label.textContent=label.dataset.draftEn;});
+}
+{
+ const mediationPanel=document.getElementById('taller-de-mediacion');
+ const showMediation=()=>{if(location.hash==='#taller-de-mediacion')mediationPanel.open=true;};
+ showMediation();
+ window.addEventListener('hashchange',showMediation);
 }
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
