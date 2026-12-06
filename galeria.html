@@ -342,6 +342,30 @@ dialog::backdrop{background:#141019dd}
     </section>
    </div>
   </details>
+  <details id="suena-a-ingles" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
+   <summary data-sound-en="Sound it out with Teacher Nessa">Suena a inglés con Teacher Nessa</summary>
+   <div class="extras-content">
+    <h3 lang="en">Ship or sheep?</h3>
+    <p data-sound-en="Listen, repeat and guess which word you heard. The vowels sound different: /ɪ/ is not just a shorter /iː/.">Escucha, repite y adivina qué palabra has oído. Las vocales suenan distinto: /ɪ/ no es simplemente una /iː/ más corta.</p>
+    <ul>
+     <li><strong lang="en">ship</strong> /ʃɪp/ <span data-sound-en="(a boat)">(barco)</span></li>
+     <li><strong lang="en">sheep</strong> /ʃiːp/ <span data-sound-en="(an animal)">(oveja)</span></li>
+    </ul>
+    <div id="sound-controls" hidden>
+     <p data-sound-en="Practice audio: a synthetic voice from your device.">Audio de práctica: voz sintética de tu dispositivo.</p>
+     <p><button type="button" class="big-btn yellow" data-sound-play="ship" data-sound-en="Listen: ship">Escuchar: ship</button> <button type="button" class="big-btn yellow" data-sound-play="sheep" data-sound-en="Listen: sheep">Escuchar: sheep</button></p>
+     <p><button type="button" class="big-btn teal" id="sound-challenge" data-sound-en="Play a mystery word">Escuchar una palabra sorpresa</button> <button type="button" id="sound-replay" disabled data-sound-en="Replay">Volver a escuchar</button></p>
+     <p id="sound-answers" hidden><span data-sound-en="What did you hear?">¿Qué has oído?</span> <button type="button" data-sound-answer="ship" lang="en">ship</button> <button type="button" data-sound-answer="sheep" lang="en">sheep</button></p>
+    </div>
+    <p id="sound-result" role="status"></p>
+    <p data-sound-en="Now say these two sentences aloud:">Ahora di estas dos frases en voz alta:</p>
+    <ul lang="en">
+     <li>I can see a <strong>ship</strong> in the harbour.</li>
+     <li>I can see a <strong>sheep</strong> in the field.</li>
+    </ul>
+    <p><span data-sound-en="More audio (UK):">Más audios (UK):</span> <a href="https://dictionary.cambridge.org/dictionary/english/ship" lang="en">ship</a> · <a href="https://dictionary.cambridge.org/dictionary/english/sheep" lang="en">sheep</a> (Cambridge Dictionary).</p>
+   </div>
+  </details>
   <details class="extras-details"><summary><span data-gallery-edit="gallery_activities_summary">Ver fichas, lecturas, juegos y rúbricas</span> <span id="otherCount"></span></summary><div id="otherMaterials" class="extras-content"></div></details>
  </div>
 </section>
@@ -439,6 +463,52 @@ if(L.english){
  showReadingPanel();
  window.addEventListener('hashchange',showReadingPanel);
  if(L.english)readingPanel.querySelectorAll('[data-teacher-en]').forEach(label=>{label.textContent=label.dataset.teacherEn;});
+}
+{
+ const panel=document.getElementById('suena-a-ingles');
+ const showSoundPanel=()=>{if(location.hash==='#suena-a-ingles')panel.open=true;};
+ showSoundPanel();
+ window.addEventListener('hashchange',showSoundPanel);
+ if(L.english)panel.querySelectorAll('[data-sound-en]').forEach(label=>{label.textContent=label.dataset.soundEn;});
+ const result=document.getElementById('sound-result');
+ const unavailable=L.english?'Audio isn’t available on this device. Try the Cambridge Dictionary links below.':'El audio no está disponible en este dispositivo. Prueba los enlaces a Cambridge Dictionary de abajo.';
+ const synth=window.speechSynthesis;
+ if(synth&&typeof window.SpeechSynthesisUtterance==='function'){
+  const controls=document.getElementById('sound-controls');
+  const answers=document.getElementById('sound-answers');
+  const replay=document.getElementById('sound-replay');
+  controls.hidden=false;
+  let target='', playback=0;
+  const speak=word=>{
+   const serial=++playback;
+   try{
+    synth.cancel();
+    const clip=new window.SpeechSynthesisUtterance(word);
+    const uk=synth.getVoices().find(voice=>voice.localService&&voice.lang.toLowerCase().replace('_','-')==='en-gb');
+    if(uk)clip.voice=uk;
+    clip.lang='en-GB';clip.rate=.88;
+    clip.onerror=()=>{if(serial===playback)result.textContent=unavailable;};
+    synth.speak(clip);
+   }catch{result.textContent=unavailable;}
+  };
+  panel.querySelectorAll('[data-sound-play]').forEach(button=>button.addEventListener('click',()=>{
+   target='';answers.hidden=true;replay.disabled=true;result.textContent='';speak(button.dataset.soundPlay);
+  }));
+  document.getElementById('sound-challenge').addEventListener('click',()=>{
+   target=Math.random()<.5?'ship':'sheep';
+   answers.hidden=false;replay.disabled=false;result.textContent='';speak(target);
+  });
+  replay.addEventListener('click',()=>{if(target){result.textContent='';speak(target);}});
+  panel.querySelectorAll('[data-sound-answer]').forEach(button=>button.addEventListener('click',()=>{
+   if(!target)return;
+   const correct=button.dataset.soundAnswer===target;
+   if(correct){
+    result.textContent=(L.english?'That’s right: ':'¡Eso es! Era ')+target+'.';
+   }else{
+    result.textContent=L.english?'Not quite. Listen again.':'Casi. Vuelve a escuchar.';
+   }
+  }));
+ }else result.textContent=unavailable;
 }
 if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
