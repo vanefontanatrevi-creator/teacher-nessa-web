@@ -353,25 +353,25 @@ dialog::backdrop{background:#141019dd}
   <details id="suena-a-ingles" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
    <summary data-sound-en="Sound it out with Teacher Nessa">Suena a inglés con Teacher Nessa</summary>
    <div class="extras-content">
-    <h3 lang="en">Ship or sheep?</h3>
-    <p data-sound-en="Listen, repeat and guess which word you heard. The vowels sound different: /ɪ/ is not just a shorter /iː/.">Escucha, repite y adivina qué palabra has oído. Las vocales suenan distinto: /ɪ/ no es simplemente una /iː/ más corta.</p>
+    <h3 id="sound-pair-title" lang="en">Fan or van?</h3>
+    <p id="sound-pair-tip">Escucha, repite y adivina qué palabra has oído. Pon los dientes de arriba sobre el labio inferior: en /f/ no vibra la garganta; en /v/, sí.</p>
     <ul>
-     <li><strong lang="en">ship</strong> /ʃɪp/ <span data-sound-en="(a boat)">(barco)</span></li>
-     <li><strong lang="en">sheep</strong> /ʃiːp/ <span data-sound-en="(an animal)">(oveja)</span></li>
+     <li data-sound-word><strong lang="en">fan</strong> <span>/fæn/</span> <span>(ventilador)</span></li>
+     <li data-sound-word><strong lang="en">van</strong> <span>/væn/</span> <span>(furgoneta)</span></li>
     </ul>
     <div id="sound-controls" hidden>
      <p data-sound-en="Practice audio: a synthetic voice from your device.">Audio de práctica: voz sintética de tu dispositivo.</p>
-     <p><button type="button" class="big-btn yellow" data-sound-play="ship" data-sound-en="Listen: ship">Escuchar: ship</button> <button type="button" class="big-btn yellow" data-sound-play="sheep" data-sound-en="Listen: sheep">Escuchar: sheep</button></p>
+     <p><button type="button" class="big-btn yellow" data-sound-play="fan">Escuchar: fan</button> <button type="button" class="big-btn yellow" data-sound-play="van">Escuchar: van</button></p>
      <p><button type="button" class="big-btn teal" id="sound-challenge" data-sound-en="Play a mystery word">Escuchar una palabra sorpresa</button> <button type="button" id="sound-replay" disabled data-sound-en="Replay">Volver a escuchar</button></p>
-     <p id="sound-answers" hidden><span data-sound-en="What did you hear?">¿Qué has oído?</span> <button type="button" data-sound-answer="ship" lang="en">ship</button> <button type="button" data-sound-answer="sheep" lang="en">sheep</button></p>
+     <p id="sound-answers" hidden><span data-sound-en="What did you hear?">¿Qué has oído?</span> <button type="button" data-sound-answer="fan" lang="en">fan</button> <button type="button" data-sound-answer="van" lang="en">van</button></p>
     </div>
     <p id="sound-result" role="status"></p>
     <p data-sound-en="Now say these two sentences aloud:">Ahora di estas dos frases en voz alta:</p>
     <ul lang="en">
-     <li>I can see a <strong>ship</strong> in the harbour.</li>
-     <li>I can see a <strong>sheep</strong> in the field.</li>
+     <li data-sound-sentence>Turn on the <strong>fan</strong>, please.</li>
+     <li data-sound-sentence>We carried the boxes in a <strong>van</strong>.</li>
     </ul>
-    <p><span data-sound-en="More audio (UK):">Más audios (UK):</span> <a href="https://dictionary.cambridge.org/dictionary/english/ship" lang="en">ship</a> · <a href="https://dictionary.cambridge.org/dictionary/english/sheep" lang="en">sheep</a> (Cambridge Dictionary).</p>
+    <p><span data-sound-en="More audio (UK):">Más audios (UK):</span> <a data-sound-dictionary href="https://dictionary.cambridge.org/pronunciation/english/fan" lang="en">fan</a> · <a data-sound-dictionary href="https://dictionary.cambridge.org/pronunciation/english/van" lang="en">van</a> (Cambridge Dictionary).</p>
    </div>
   </details>
   <details id="del-borrador-al-texto" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
@@ -567,14 +567,61 @@ if(L.english){
  window.addEventListener('hashchange',showSoundPanel);
  if(L.english)panel.querySelectorAll('[data-sound-en]').forEach(label=>{label.textContent=label.dataset.soundEn;});
  const result=document.getElementById('sound-result');
- const unavailable=L.english?'Audio isn’t available on this device. Try the Cambridge Dictionary links below.':'El audio no está disponible en este dispositivo. Prueba los enlaces a Cambridge Dictionary de abajo.';
+ const unavailable=L.english?'Audio isn’t available on this device. Try the Cambridge Dictionary links below.':'El audio no está disponible en este dispositivo. Prueba los enlaces de Cambridge Dictionary.';
+ // Each entry contains two words and a bilingual tip. The display, quiz and links use the same pair.
+ const soundPairs=[
+  [[['fan','/fæn/','ventilador','a device that moves air','Turn on the ','fan',', please.'],['van','/væn/','furgoneta','a vehicle','We carried the boxes in a ','van','.']], 'Pon los dientes de arriba sobre el labio inferior: en /f/ no vibra la garganta; en /v/, sí.', 'Put your top teeth on your lower lip: your throat vibrates for /v/, but not for /f/.'],
+  [[['thin','/θɪn/','fino','not thick','Cut the apple into ','thin',' slices.'],['tin','/tɪn/','lata','a metal container','Open the ','tin',' of tomatoes.']], 'Para /θ/, asoma un poco la lengua entre los dientes y deja salir el aire. En /t/, el aire se suelta de golpe.', 'For /θ/, let air pass with the tip of your tongue just between your teeth. For /t/, release the air in a short burst.'],
+  [[['cap','/kæp/','gorra','a hat','I wore a ','cap',' in the sun.'],['cup','/kʌp/','taza','a drink container','She wants a ','cup',' of tea.']], 'Compara la vocal /æ/ de cat con la /ʌ/ de bus. Las consonantes son las mismas.', 'Compare /æ/ as in cat with /ʌ/ as in bus. Keep the consonants the same.'],
+  [[['light','/laɪt/','luz','something that helps you see','Turn off the ','light',' when you leave.'],['right','/raɪt/','derecha','the opposite of left','Turn ','right',' at the corner.']], 'Para /l/, toca con la lengua justo detrás de los dientes de arriba. Para la /r/ inglesa, la lengua no toca ahí.', 'For /l/, touch the ridge behind your top teeth. For the English /r/, keep your tongue from touching it.'],
+  [[['coat','/kəʊt/','abrigo','a piece of clothing','Put on your ','coat',' before you go.'],['goat','/ɡəʊt/','cabra','an animal','The ','goat',' jumped over the fence.']], 'La diferencia está al principio: /k/ no lleva vibración de la voz; /ɡ/ sí.', 'Listen to the first sound: /k/ is voiceless; /ɡ/ is voiced.'],
+  [[['ship','/ʃɪp/','barco','a large boat','I can see a ','ship',' in the harbour.'],['sheep','/ʃiːp/','oveja','an animal','I can see a ','sheep',' in the field.']], 'Las vocales /ɪ/ y /iː/ no se distinguen solo por la duración: también cambia el sonido.', 'Listen to the difference between /ɪ/ and /iː/: it is not just a difference in length.']
+ ];
+ const soundCalendar=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'});
+ const soundControls=document.getElementById('sound-controls');
+ const answers=document.getElementById('sound-answers');
+ const replay=document.getElementById('sound-replay');
+ const wordRows=Array.from(panel.querySelectorAll('[data-sound-word]'));
+ const sentenceRows=Array.from(panel.querySelectorAll('[data-sound-sentence]'));
+ const dictionaryLinks=Array.from(panel.querySelectorAll('[data-sound-dictionary]'));
+ const playButtons=Array.from(panel.querySelectorAll('[data-sound-play]'));
+ const answerButtons=Array.from(panel.querySelectorAll('[data-sound-answer]'));
+ const canSpeak=!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==='function';
+ let currentRound, soundWords=[], target='', playback=0;
+ function refreshSoundPair(now=new Date()){
+  const date=Object.fromEntries(soundCalendar.formatToParts(now).map(({type,value})=>[type,Number(value)]));
+  const round=Math.floor((Date.UTC(date.year,date.month-1,date.day)-Date.UTC(2026,11,7))/(3*86400000));
+  if(round===currentRound)return;
+  currentRound=round;
+  const [pair,tipES,tipEN]=soundPairs[((round%soundPairs.length)+soundPairs.length)%soundPairs.length];
+  soundWords=pair.map(entry=>entry[0]);
+  const [first,second]=soundWords;
+  document.getElementById('sound-pair-title').textContent=first[0].toUpperCase()+first.slice(1)+' or '+second+'?';
+  document.getElementById('sound-pair-tip').textContent=(L.english?'New pair every three days. Listen, repeat and guess! ':'Una pareja nueva cada tres días. ¡Escucha, repite y adivina! ')+(L.english?tipEN:tipES);
+  pair.forEach(([word,ipa,es,en,before,emphasis,after],index)=>{
+   wordRows[index].querySelector('strong').textContent=word;
+   const spans=wordRows[index].querySelectorAll('span');
+   spans[0].textContent=ipa;
+   spans[1].textContent='('+(L.english?en:es)+')';
+   const strong=document.createElement('strong');
+   strong.textContent=emphasis;
+   sentenceRows[index].replaceChildren(before,strong,after);
+   dictionaryLinks[index].href='https://dictionary.cambridge.org/pronunciation/english/'+encodeURIComponent(word);
+   dictionaryLinks[index].textContent=word;
+   playButtons[index].dataset.soundPlay=word;
+   playButtons[index].textContent=(L.english?'Listen: ':'Escuchar: ')+word;
+   answerButtons[index].dataset.soundAnswer=word;
+   answerButtons[index].textContent=word;
+  });
+  ++playback;target='';answers.hidden=true;replay.disabled=true;result.textContent=canSpeak?'':unavailable;
+ }
+ refreshSoundPair();
+ window.addEventListener('pageshow',()=>refreshSoundPair());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSoundPair();});
+ panel.addEventListener('toggle',()=>{if(panel.open)refreshSoundPair();});
  const synth=window.speechSynthesis;
- if(synth&&typeof window.SpeechSynthesisUtterance==='function'){
-  const controls=document.getElementById('sound-controls');
-  const answers=document.getElementById('sound-answers');
-  const replay=document.getElementById('sound-replay');
-  controls.hidden=false;
-  let target='', playback=0;
+ if(canSpeak){
+  soundControls.hidden=false;
   const speak=word=>{
    const serial=++playback;
    try{
@@ -588,10 +635,11 @@ if(L.english){
    }catch{result.textContent=unavailable;}
   };
   panel.querySelectorAll('[data-sound-play]').forEach(button=>button.addEventListener('click',()=>{
-   target='';answers.hidden=true;replay.disabled=true;result.textContent='';speak(button.dataset.soundPlay);
+   refreshSoundPair();target='';answers.hidden=true;replay.disabled=true;result.textContent='';speak(button.dataset.soundPlay);
   }));
   document.getElementById('sound-challenge').addEventListener('click',()=>{
-   target=Math.random()<.5?'ship':'sheep';
+   refreshSoundPair();
+   target=soundWords[Math.floor(Math.random()*soundWords.length)];
    answers.hidden=false;replay.disabled=false;result.textContent='';speak(target);
   });
   replay.addEventListener('click',()=>{if(target){result.textContent='';speak(target);}});
