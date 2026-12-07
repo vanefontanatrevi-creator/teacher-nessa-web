@@ -1,0 +1,17 @@
+{
+  "id": "TN-VOC-BRITISH-AMERICAN",
+  "level": "AMBOS",
+  "kind": "Vocabulario",
+  "topic": "Inglés británico y americano",
+  "title": "Inglés británico y americano: 30 pares de palabras",
+  "title_en": "British English vs American English: 30 word pairs",
+  "description": "Compara 30 pares de palabras de uso cotidiano en inglés británico y americano, repartidos en seis temas: comida, viajes, ropa, casa, instituto y vida cotidiana.",
+  "description_en": "Compare 30 everyday British and American English word pairs across six topics: food, travel, clothes, home, school and everyday life.",
+  "usage": "Elige tres pares y escribe cada frase de dos maneras: una con vocabulario británico y otra con vocabulario americano.",
+  "usage_en": "Choose three pairs and write each sentence two ways, using British and American vocabulary.",
+  "asset": "recursos/posters/british-vs-american-english.jpg",
+  "published": true,
+  "download_enabled": true,
+  "rights_checked": true,
+  "privacy_checked": true
+}
