@@ -459,7 +459,9 @@ dialog::backdrop{background:#141019dd}
 </section>
 <section class="closing"><div class="container"><h2>Teacher <em>Nessa</em> ♡</h2><p data-gallery-edit="gallery_footer_text">Teaching with music & heart · Aprender, crear y cantar juntos.</p></div></section>
 </main>
-<footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.<p id="tn-credits" lang="es"><strong>Créditos:</strong> <span>Yo creo las letras y los textos de mis materiales. Para darles forma en pósteres, canciones y vídeos, uso Canva, ChatGPT, Suno y HeyGen.</span></p><p id="tn-copyright">© Teacher Nessa. Materiales originales de la autora.</p><section id="entre-bastidores" aria-labelledby="entre-bastidores-titulo" style="max-width:42rem;margin:24px auto 0;scroll-margin-top:94px">
+<footer class="bottom-note">Teacher Nessa · English with creativity, music & heart.<p id="tn-credits" lang="es"><strong>Créditos:</strong> <span>Yo creo las letras y los textos de mis materiales. Para darles forma en pósteres, canciones y vídeos, uso Canva, ChatGPT, Suno y HeyGen.</span></p>
+<p id="uso-de-ia" lang="es" style="max-width:42rem;margin-inline:auto;scroll-margin-top:94px"><strong>Uso de inteligencia artificial:</strong> <span>Uso inteligencia artificial como apoyo para crear o editar algunas imágenes, voces, canciones y vídeos. Yo decido qué trabajar y cómo adaptar los recursos al aula.</span></p>
+<p id="tn-copyright">© Teacher Nessa. Materiales originales de la autora.</p><section id="entre-bastidores" aria-labelledby="entre-bastidores-titulo" style="max-width:42rem;margin:24px auto 0;scroll-margin-top:94px">
  <h2 id="entre-bastidores-titulo" class="section-title">Entre bastidores con Teacher Nessa</h2>
  <p id="entre-bastidores-resumen">Mis materiales suelen empezar con una pregunta de clase. Yo escribo los textos y las letras, elijo los ejemplos y pienso cómo practicar lo aprendido. A veces la mejor forma de explicarlo es un póster; otras, una canción que se te quede pegada o un vídeo que puedas volver a ver en casa.</p>
  <p><strong id="entre-bastidores-historia">De una duda en clase a un vídeo</strong></p>
@@ -715,6 +717,10 @@ if(L.english)document.title='Teacher Nessa · Learn, create and sing';
 if(L.english){
  const credits=document.getElementById('tn-credits');
  credits.lang='en';
+ const aiNote=document.getElementById('uso-de-ia');
+ aiNote.lang='en';
+ aiNote.querySelector('strong').textContent='Use of artificial intelligence:';
+ aiNote.querySelector('span').textContent="I use AI to help create or edit some images, voices, songs and videos. I decide what to teach and how to adapt the resources for the classroom.";
  document.getElementById('tn-copyright').textContent='© Teacher Nessa. Original materials by the author.';
  credits.querySelector('strong').textContent='Credits:';
  credits.querySelector('span').textContent='I write the lyrics and texts for my resources. To turn them into posters, songs and videos, I use Canva, ChatGPT, Suno and HeyGen.';
