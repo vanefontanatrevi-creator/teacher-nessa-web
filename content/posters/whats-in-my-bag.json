@@ -1,0 +1,16 @@
+{
+  "id": "TN-VOC-WHATS-IN-MY-BAG",
+  "kind": "Vocabulario",
+  "level": "1ESO",
+  "title": "What’s in My Bag? · Objetos de clase",
+  "title_en": "What’s in My Bag? · Classroom objects",
+  "description": "Relaciona las palabras con los dibujos y practica «What’s this?» en voz alta.",
+  "description_en": "Match words to pictures and practise saying “What’s this?” aloud.",
+  "usage": "Relaciona las palabras con los dibujos y practica «What’s this?» en voz alta.",
+  "usage_en": "Match words to pictures and practise saying “What’s this?” aloud.",
+  "asset": "recursos/posters/whats-in-my-bag.webp",
+  "published": true,
+  "download_enabled": true,
+  "rights_checked": true,
+  "privacy_checked": true
+}

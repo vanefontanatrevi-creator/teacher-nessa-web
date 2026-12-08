@@ -1,0 +1,16 @@
+{
+  "id": "TN-VOC-COUNT-1-10",
+  "kind": "Vocabulario",
+  "level": "1ESO",
+  "title": "Let’s Count! · Números del 1 al 10",
+  "title_en": "Let’s Count! · Numbers 1–10",
+  "description": "Escribe los números con letras y completa dos series.",
+  "description_en": "Write numbers in words and complete two number sequences.",
+  "usage": "Escribe los números con letras y completa dos series.",
+  "usage_en": "Write numbers in words and complete two number sequences.",
+  "asset": "recursos/posters/lets-count.webp",
+  "published": true,
+  "download_enabled": true,
+  "rights_checked": true,
+  "privacy_checked": true
+}

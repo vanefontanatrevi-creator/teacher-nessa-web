@@ -1,0 +1,16 @@
+{
+  "id": "TN-VOC-HELLO-ENGLISH",
+  "kind": "Vocabulario",
+  "level": "1ESO",
+  "title": "Hello, English! · Saludos",
+  "title_en": "Hello, English! · Greetings",
+  "description": "Une saludos, completa frases y ensaya una presentación.",
+  "description_en": "Match greetings, complete sentences and practise introducing yourself.",
+  "usage": "Une saludos, completa frases y ensaya una presentación.",
+  "usage_en": "Match greetings, complete sentences and practise introducing yourself.",
+  "asset": "recursos/posters/hello-english.webp",
+  "published": true,
+  "download_enabled": true,
+  "rights_checked": true,
+  "privacy_checked": true
+}
