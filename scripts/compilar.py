@@ -42,7 +42,7 @@ LEGACY_PUBLIC={
  'A2-04':'Atención Educativa',
 }
 PUBLIC_KINDS={'Gramática','Vocabulario','Canciones','Rúbricas','Atención Educativa'}
-LEVEL_ORDER={'1ESO':0,'2ESO':1,'ATENCION':2,'AMBOS':3}
+LEVEL_ORDER={'1ESO':0,'2ESO':1,'ATENCION':2,'AMBOS':3,'STEP':4}
 AUDIO_TYPES={'.mp3','.m4a','.ogg','.wav'}
 VIDEO_TYPES={'.mp4','.webm'}
 SUPPORTED={'.pdf','.png','.jpg','.jpeg','.webp','.docx','.mp3','.m4a','.ogg','.wav','.mp4','.webm'}
@@ -152,8 +152,8 @@ for file in sorted((ROOT/'content'/'posters').glob('*.json')):
   bad.append(f'{code}: póster no encontrado: {path}')
   continue
  if record.get('download_enabled') is not True:continue
- category={'1ESO':'Inglés 1.º ESO','2ESO':'Inglés 2.º ESO','ATENCION':'Atención Educativa','AMBOS':'Inglés 1.º y 2.º'}[level]
- label={'1ESO':'Inglés · 1.º ESO','2ESO':'Inglés · 2.º ESO','ATENCION':'Atención Educativa · 1.º ESO','AMBOS':'Inglés · 1.º y 2.º ESO'}[level]
+ category={'1ESO':'Inglés 1.º ESO','2ESO':'Inglés 2.º ESO','ATENCION':'Atención Educativa','AMBOS':'Inglés 1.º y 2.º','STEP':'English Step by Step'}[level]
+ label={'1ESO':'Inglés · 1.º ESO','2ESO':'Inglés · 2.º ESO','ATENCION':'Atención Educativa · 1.º ESO','AMBOS':'Inglés · 1.º y 2.º ESO','STEP':'English Step by Step'}[level]
  desc=record.get('description','')
  materiales.append({
   'id':code,'title':record.get('title',original.stem.replace('_',' ')),

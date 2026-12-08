@@ -254,6 +254,11 @@ dialog::backdrop{background:#141019dd}
    <h3 data-step-en="3. Try a short conversation">3. Prueba una conversación corta</h3>
    <p lang="en"><strong>A:</strong> Hi! What’s your name?<br><strong>B:</strong> Hi! I’m Sam. What’s your name?<br><strong>A:</strong> I’m Alex. Nice to meet you!</p>
    <p data-step-en="Read both parts aloud. Then swap in two different names and try it again without looking.">Lee los dos papeles en voz alta. Luego cambia los nombres e inténtalo otra vez sin mirar.</p>
+   <section id="step-vocab" aria-labelledby="step-vocab-title" style="scroll-margin-top:94px" hidden>
+    <h3 id="step-vocab-title" data-step-en="First words">Primeras palabras</h3>
+    <p data-step-en="Three visual worksheets for practising greetings, numbers and classroom objects.">Tres fichas visuales para practicar saludos, números y objetos de clase.</p>
+    <div class="gallery" id="step-vocab-gallery"></div>
+   </section>
    <section aria-labelledby="step-pdf-title">
     <h3 id="step-pdf-title" data-step-en="Download and practise">Descarga y practica</h3>
     <p data-step-en="Choose a worksheet. The answers are on the last page of each PDF.">Elige una ficha. Las soluciones están en la última página de cada PDF.</p>
@@ -543,7 +548,13 @@ const site=L.settings(window.TN_SITE||{});
 if(L.english){const quizLink=document.getElementById('tn-quiz');quizLink.href='juego.html?lang=en';quizLink.textContent='✦ Mini quiz';}
 {
  const stepPanel=document.getElementById('step-english-panel');
- const openStepPanel=()=>{if(location.hash==='#english-step-by-step')stepPanel.open=true;};
+ const openStepPanel=()=>{
+  if(location.hash==='#english-step-by-step'||location.hash==='#step-vocab')stepPanel.open=true;
+  if(location.hash==='#step-vocab')requestAnimationFrame(()=>{
+   const section=document.getElementById('step-vocab');
+   if(!section.hidden)section.scrollIntoView();
+  });
+ };
  openStepPanel();
  window.addEventListener('hashchange',openStepPanel);
  if(L.english){
@@ -841,7 +852,7 @@ for(const [selector,showKey,orderKey] of areaSettings){const sec=document.queryS
 const posterItems=entries.filter(item=>item&&item.preview&&item.download&&/\.(?:png|jpe?g|webp)$/i.test(item.preview)&&['1ESO','2ESO','AMBOS'].includes(item.level));
 const unique=new Map();for(const item of posterItems){if(!unique.has(item.preview))unique.set(item.preview,item)}
 const posters=[...unique.values()];
-const courseNames={'1ESO':tr('Inglés · 1.º ESO'),'2ESO':tr('Inglés · 2.º ESO'),'ATENCION':'Atención Educativa · 1.º ESO · En español','AMBOS':tr('Materiales comunes · 1.º y 2.º ESO')};
+const courseNames={'1ESO':tr('Inglés · 1.º ESO'),'2ESO':tr('Inglés · 2.º ESO'),'ATENCION':'Atención Educativa · 1.º ESO · En español','AMBOS':tr('Materiales comunes · 1.º y 2.º ESO'),'STEP':'English Step by Step'};
 const descriptions={
 'Cartel_Animales_Viajes.webp':'Vocabulario ilustrado sobre animales y viajes, útil para aprender palabras y preparar actividades orales.',
 'Guia_Repaso_Ingles.webp':'Guía visual de repaso de inglés para recordar contenidos antes de las actividades y pruebas.',
@@ -974,6 +985,17 @@ function render(){
 }
 filters.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.level;filters.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render()}));
 search.addEventListener('input',render);render();
+const stepVocabGallery=document.getElementById('step-vocab-gallery');
+for(const item of entries.filter(item=>item.level==='STEP'&&item.download)){
+ const visual=item.preview&&card(item);
+ if(visual){stepVocabGallery.appendChild(visual);continue;}
+ const path=safeFile(item.download);
+ if(!path)continue;
+ const link=node('a','docrow',makeTitle(item));
+ link.href=path;link.target='_blank';link.rel='noopener noreferrer';
+ stepVocabGallery.appendChild(link);
+}
+document.getElementById('step-vocab').hidden=!stepVocabGallery.childElementCount;
 const forbiddenDoc=/programaci[oó]n|secuenciaci[oó]n|ex[aá]men(?:es)?|\bexam\b|\bexams\b|diagn[oó]stic/i;
 const seasonalLevels=[
  ['1ESO',tr('Inglés · 1.º ESO')],['2ESO',tr('Inglés · 2.º ESO')],
@@ -1136,7 +1158,7 @@ for(const level of levelOrder){
 if(!music.length)songs.appendChild(node('p','music-safety-note',tr('Las letras y los audios revisados aparecerán aquí al publicarlos desde tu editor.')));
 const dialog=document.getElementById('zoomDialog'),zoom=document.getElementById('dialogImg');
 const caption=document.getElementById('dialogTitle'),original=document.getElementById('originalLink');
-gallery.addEventListener('click',e=>{
+for(const host of [gallery,stepVocabGallery])host.addEventListener('click',e=>{
  const a=e.target.closest('[data-poster]');if(!a||typeof dialog.showModal!=='function')return;
  e.preventDefault();zoom.src=a.href;zoom.alt=tr('Póster original: ')+a.dataset.title;caption.textContent=a.dataset.title;original.href=a.href;dialog.showModal();
 });

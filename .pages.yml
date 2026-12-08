@@ -156,7 +156,7 @@ content:
         label: Tema de vocabulario o gramatica
         type: string
       - name: level
-        label: Curso al que corresponde
+        label: Curso o sección
         type: select
         required: true
         options:
@@ -165,6 +165,7 @@ content:
             - {name: 2ESO, label: "Inglés 2.º ESO"}
             - {name: ATENCION, label: "Atención Educativa 1.º ESO"}
             - {name: AMBOS, label: "Inglés 1.º y 2.º ESO"}
+            - {name: STEP, label: "English Step by Step"}
       - name: kind
         label: Tipo de poster
         type: select
