@@ -1,0 +1,17 @@
+{
+  "id": "TN-XMAS-ADS-UK",
+  "kind": "Vocabulario",
+  "level": "1ESO",
+  "topic": "Navidad · Anuncios navideños",
+  "title": "Monty the Penguin · Reino Unido (B1)",
+  "title_en": "Monty the Penguin · United Kingdom (B1)",
+  "description": "Interpreta las pistas visuales del anuncio de John Lewis y escribe una entrada de diario en pasado.",
+  "description_en": "Read the visual clues in John Lewis’s advert and write a diary entry in the past tense.",
+  "usage": "Interpreta las pistas visuales del anuncio de John Lewis y escribe una entrada de diario en pasado.",
+  "usage_en": "Read the visual clues in John Lewis’s advert and write a diary entry in the past tense.",
+  "asset": "recursos/posters/christmas-ad-monty-the-penguin.jpg",
+  "published": true,
+  "download_enabled": true,
+  "rights_checked": true,
+  "privacy_checked": true
+}

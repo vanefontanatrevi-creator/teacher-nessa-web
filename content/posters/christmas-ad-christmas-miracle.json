@@ -1,0 +1,17 @@
+{
+  "id": "TN-XMAS-ADS-CA",
+  "kind": "Vocabulario",
+  "level": "1ESO",
+  "topic": "Navidad · Anuncios navideños",
+  "title": "Christmas Miracle · Canadá (B1)",
+  "title_en": "Christmas Miracle · Canada (B1)",
+  "description": "Ordena las escenas del anuncio de WestJet y cuenta la historia desde el punto de vista de un pasajero.",
+  "description_en": "Put the scenes from WestJet’s advert in order, then retell the story from a passenger’s point of view.",
+  "usage": "Ordena las escenas del anuncio de WestJet y cuenta la historia desde el punto de vista de un pasajero.",
+  "usage_en": "Put the scenes from WestJet’s advert in order, then retell the story from a passenger’s point of view.",
+  "asset": "recursos/posters/christmas-ad-christmas-miracle.jpg",
+  "published": true,
+  "download_enabled": true,
+  "rights_checked": true,
+  "privacy_checked": true
+}
