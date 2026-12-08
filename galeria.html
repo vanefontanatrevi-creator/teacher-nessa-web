@@ -233,10 +233,34 @@ dialog::backdrop{background:#141019dd}
 <div class="marquee" aria-hidden="true"><div class="container">✳ GRAMMAR &nbsp; ★ VOCABULARY &nbsp; ♫ MUSIC CLUB &nbsp; ✿ TEACHER NESSA ORIGINALS &nbsp; ♡ 1.º + 2.º ESO</div></div>
 <nav id="empieza-aqui" class="tn-language" aria-labelledby="empieza-aqui-titulo" style="order:1;justify-content:center;flex-wrap:wrap;scroll-margin-top:94px">
  <strong id="empieza-aqui-titulo">Empieza aquí:</strong>
+ <a href="#english-step-by-step" lang="en">English Step by Step</a>
  <a id="empieza-cancion" href="#dale-al-play">Canción del día ♫</a>
  <a id="empieza-minitest" href="juego.html?lang=es">Minitest ✦</a>
  <a id="empieza-atencion" href="#atencion" lang="es">Atención Educativa ♡</a>
 </nav>
+<section id="english-step-by-step" class="container" aria-labelledby="step-english-title" style="margin-block:16px;scroll-margin-top:94px">
+ <details id="step-english-panel" class="extras-details">
+  <summary id="step-english-title" lang="en">English Step by Step</summary>
+  <div class="extras-content">
+   <p data-step-en="Practise a little at a time: say hello, introduce yourself and ask for help in class. Start wherever you like.">Practica poco a poco: saluda, preséntate y pide ayuda en clase. Empieza por donde quieras.</p>
+   <h3 data-step-en="1. Say hello and introduce yourself">1. Saluda y preséntate</h3>
+   <p><strong lang="en">Hi! I’m Alex. I like music.</strong> <span data-step-en="Now say it with your name and something you like.">Ahora dilo con tu nombre y algo que te guste.</span></p>
+   <p lang="en">Hi! I’m ___. I like ___.</p>
+   <h3 data-step-en="2. Ask for help in class">2. Pide ayuda en clase</h3>
+   <ul>
+    <li><strong lang="en">I don’t understand.</strong> <span data-step-en="Say this when you’re not sure what something means.">(No lo entiendo.)</span></li>
+    <li><strong lang="en">Can you repeat that, please?</strong> <span data-step-en="Say this when you want to hear something again.">(¿Puedes repetirlo, por favor?)</span></li>
+   </ul>
+   <h3 data-step-en="3. Try a short conversation">3. Prueba una conversación corta</h3>
+   <p lang="en"><strong>A:</strong> Hi! What’s your name?<br><strong>B:</strong> Hi! I’m Sam. What’s your name?<br><strong>A:</strong> I’m Alex. Nice to meet you!</p>
+   <p data-step-en="Read both parts aloud. Then swap in two different names and try it again without looking.">Lee los dos papeles en voz alta. Luego cambia los nombres e inténtalo otra vez sin mirar.</p>
+   <details><summary data-step-en="Quick check">Comprueba lo que has aprendido</summary>
+    <p data-step-en="What could you say if someone speaks too quickly and you want to hear the sentence again?">¿Qué dirías si alguien habla demasiado rápido y quieres volver a oír la frase?</p>
+    <details><summary data-step-en="Show a possible answer">Ver una posible respuesta</summary><p lang="en">Can you repeat that, please?</p></details>
+   </details>
+  </div>
+ </details>
+</section>
 <section id="temporadas" class="season-index" aria-labelledby="temporadas-titulo">
  <div class="container">
   <h2 id="temporadas-titulo">Halloween y Navidad</h2>
@@ -482,6 +506,15 @@ const tr=L.tr;
 const entries=L.entries(Array.isArray(window.TN_MATERIALS)?window.TN_MATERIALS:[]);
 const site=L.settings(window.TN_SITE||{});
 if(L.english){const quizLink=document.getElementById('tn-quiz');quizLink.href='juego.html?lang=en';quizLink.textContent='✦ Mini quiz';}
+{
+ const stepPanel=document.getElementById('step-english-panel');
+ const openStepPanel=()=>{if(location.hash==='#english-step-by-step')stepPanel.open=true;};
+ openStepPanel();
+ window.addEventListener('hashchange',openStepPanel);
+ if(L.english){
+  for(const el of stepPanel.querySelectorAll('[data-step-en]'))el.textContent=el.dataset.stepEn;
+ }
+}
 if(L.english){
  document.getElementById('empieza-aqui-titulo').textContent='Start here:';
  document.getElementById('empieza-cancion').textContent='Song of the day ♫';
