@@ -268,8 +268,8 @@ dialog::backdrop{background:#141019dd}
     </ul>
    </section>
    <details><summary data-step-en="Quick check">Comprueba lo que has aprendido</summary>
-    <p data-step-en="What could you say if someone speaks too quickly and you want to hear the sentence again?">¿Qué dirías si alguien habla demasiado rápido y quieres volver a oír la frase?</p>
-    <details><summary data-step-en="Show a possible answer">Ver una posible respuesta</summary><p lang="en">Can you repeat that, please?</p></details>
+    <p id="step-daily-question" data-step-en="What could you say if someone speaks too quickly and you want to hear the sentence again?">¿Qué dirías si alguien habla demasiado rápido y quieres volver a oír la frase?</p>
+    <details id="step-daily-reveal"><summary data-step-en="Show a possible answer">Ver una posible respuesta</summary><p id="step-daily-answer" lang="en">Can you repeat that, please?</p></details>
    </details>
   </div>
  </details>
@@ -527,6 +527,27 @@ if(L.english){const quizLink=document.getElementById('tn-quiz');quizLink.href='j
  if(L.english){
   for(const el of stepPanel.querySelectorAll('[data-step-en]'))el.textContent=el.dataset.stepEn;
  }
+ const stepRounds=[["Ordena: you / like / do / music.","Put the words in order: you / like / do / music.","Do you like music?"],["Completa con am, is o are: ___ she at home?","Complete with am, is or are: ___ she at home?","Is she at home?"],["Corrige la pregunta: Does he likes football?","Correct the question: Does he likes football?","Does he like football?"],["Pon la frase en negativo: I like tea.","Make this sentence negative: I like tea.","I don’t like tea."],["Completa con have o has: She ___ a pen.","Complete with have or has: She ___ a pen.","She has a pen."],["Ordena: he / where / live / does.","Put the words in order: he / where / live / does.","Where does he live?"],["Pasa a pregunta: They are ready.","Turn this sentence into a question: They are ready.","Are they ready?"],["Di en inglés: «Hola, me llamo Alex».","Introduce yourself in English. Use Alex as your name.","Hi! I’m Alex."],["Completa la respuesta corta: Do you play tennis? Yes, I ___.","Complete the short answer: Do you play tennis? Yes, I ___.","Yes, I do."],["Elige go o goes: He ___ to school every day.","Choose go or goes: He ___ to school every day.","He goes to school every day."],["Pon la frase en negativo: She is tired.","Make this sentence negative: She is tired.","She isn’t tired."],["¿Qué dirías si alguien habla demasiado rápido y quieres volver a oír la frase?","What could you say if someone speaks too quickly and you want to hear the sentence again?","Can you repeat that, please?"]];
+ const stepCalendar=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'});
+ const stepQuestion=document.getElementById('step-daily-question');
+ const stepAnswer=document.getElementById('step-daily-answer');
+ const stepReveal=document.getElementById('step-daily-reveal');
+ const stepStartDay=Date.UTC(2026,11,8);
+ let stepLastDay;
+ function refreshStepQuestion(now=new Date()){
+  const today=Object.fromEntries(stepCalendar.formatToParts(now).map(p=>[p.type,p.value]));
+  const day=Math.round((Date.UTC(+today.year,+today.month-1,+today.day)-stepStartDay)/86400000);
+  if(day===stepLastDay)return;
+  stepLastDay=day;
+  const [es,en,model]=stepRounds[((day%stepRounds.length)+stepRounds.length)%stepRounds.length];
+  stepQuestion.textContent=L.english?en:es;
+  stepAnswer.textContent=model;
+  stepReveal.open=false;
+ }
+ refreshStepQuestion();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStepQuestion();});
+ window.addEventListener('pageshow',()=>refreshStepQuestion());
+ window.setInterval(()=>{if(!document.hidden)refreshStepQuestion();},60000);
 }
 if(L.english){
  document.getElementById('empieza-aqui-titulo').textContent='Start here:';
