@@ -337,7 +337,7 @@ dialog::backdrop{background:#141019dd}
    <summary data-teacher-en="Classroom-ready packs">Listo para llevar al aula</summary>
    <div class="extras-content">
     <p id="aula-destacado"><strong>Esta semana:</strong> <a href="#una-clase-con-teacher-nessa">¿Qué llevas en la mochila?</a>. <span>Escucha la canción y elige cinco cosas que llevarías de viaje.</span></p>
-    <details id="aula-pack-modales">
+    <details id="aula-pack-modales" style="scroll-margin-top:94px">
      <summary data-teacher-en="Always available: modal verbs pack">Pack fijo: verbos modales</summary>
      <h3 lang="en">Modal verbs · he, she, it</h3>
      <p data-teacher-en="Got 15 minutes? Watch the video (4 min), compare the forms on the posters (3 min), try the first five exercises (5 min), then go through the answers together (3 min).">¿Tienes 15 minutos? Pon el vídeo (4 min), comparad las formas en los pósteres (3 min), haced los cinco primeros ejercicios (5 min) y comentad las soluciones (3 min).</p>
@@ -620,7 +620,14 @@ if(L.english){
  const showLinkedPanel=()=>{
   const panel=newPanels.find(item=>'#'+item.id===location.hash);
   if(panel)panel.open=true;
-  if(location.hash==='#aula-pack-modales'){newPanels[0].open=true;modalPack.open=true;}
+  if(location.hash==='#aula-pack-modales'){
+   newPanels[0].open=true;
+   modalPack.open=true;
+   // The browser may handle the fragment before the parent panel is visible.
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(location.hash==='#aula-pack-modales')modalPack.scrollIntoView({block:'start',behavior:'instant'});
+   }));
+  }
  };
  showLinkedPanel();
  window.addEventListener('hashchange',showLinkedPanel);
