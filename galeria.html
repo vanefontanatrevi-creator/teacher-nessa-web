@@ -237,6 +237,24 @@ dialog::backdrop{background:#141019dd}
  <a id="empieza-cancion" href="#dale-al-play">Canción del día ♫</a>
  <a id="empieza-minitest" href="juego.html?lang=es">Minitest ✦</a>
  <a id="empieza-atencion" href="#atencion" lang="es">Atención Educativa ♡</a>
+ <details id="elige-tu-ruta" class="extras-details" aria-labelledby="elige-tu-ruta-titulo" style="flex:0 1 36rem;min-width:0;scroll-margin-top:94px">
+  <summary id="elige-tu-ruta-titulo" data-route-en="Choose your route" style="padding:12px 16px">Elige tu ruta</summary>
+  <div class="extras-content">
+   <h3 data-route-en="I want to revise my English">Quiero repasar inglés</h3>
+   <p data-route-en="Watch the modal verbs video, try the first five exercises and check the answers.">Mira el vídeo de verbos modales, prueba los cinco primeros ejercicios y comprueba las respuestas.</p>
+   <a href="#aula-pack-modales" data-route-en="Open the modal verbs pack">Abrir el pack de modales</a>
+   <h3 data-route-en="I want to practise on my own">Quiero practicar por mi cuenta</h3>
+   <p data-route-en="Start with greetings: read the example, try introducing yourself and check your answers on the last page of the worksheet.">Empieza por los saludos: lee el ejemplo, prueba a presentarte y comprueba tus respuestas en la última página de la ficha.</p>
+   <a href="#english-step-by-step" lang="en">English Step by Step</a>
+   <a href="assets/step-by-step/say-hello.pdf" data-route-en="Say hello! worksheet (PDF)">Ficha «Say hello!» (PDF)</a>
+   <div lang="es">
+    <h3>Busco una actividad de Atención Educativa</h3>
+    <p>En el taller de mediación, practica cómo escuchar y resolver un desacuerdo. Puedes hacerlo en grupo o por tu cuenta.</p>
+    <a href="#taller-de-mediacion">Taller de mediación</a>
+    <a href="#mediacion-en-casa">Versión individual</a>
+   </div>
+  </div>
+ </details>
 </nav>
 <section id="english-step-by-step" class="container" aria-labelledby="step-english-title" style="margin-block:16px;scroll-margin-top:94px">
  <details id="step-english-panel" class="extras-details">
@@ -581,6 +599,13 @@ if(L.english){const quizLink=document.getElementById('tn-quiz');quizLink.href='j
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStepQuestion();});
  window.addEventListener('pageshow',()=>refreshStepQuestion());
  window.setInterval(()=>{if(!document.hidden)refreshStepQuestion();},60000);
+}
+{
+ const routes=document.getElementById('elige-tu-ruta');
+ const openRoutes=()=>{if(location.hash==='#elige-tu-ruta')routes.open=true;};
+ openRoutes();
+ window.addEventListener('hashchange',openRoutes);
+ if(L.english)routes.querySelectorAll('[data-route-en]').forEach(label=>{label.textContent=label.dataset.routeEn;});
 }
 if(L.english){
  document.getElementById('empieza-aqui-titulo').textContent='Start here:';
