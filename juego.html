@@ -26,6 +26,42 @@ button[aria-disabled=true]{opacity:1;cursor:default}button.correct{background:va
 'use strict';
 const dailyQuizzes=[
  [
+  ["Zoe can ___ three instruments.",["plays","play","to play"],1,"Después de can va el infinitivo sin to.","Use the base form without to after can."],
+  ["My brother ___ to feed the cat before school.",["has","have","having"],0,"Con my brother (he), usamos has to.","My brother is third-person singular, so use has to."],
+  ["Which word means the same as lift in American English?",["escalator","lorry","elevator"],2,"Lift (británico) y elevator (americano) significan ascensor.","A lift in British English is an elevator in American English."],
+  ["You ___ touch the exhibits. The sign says ‘Do not touch’.",["don’t have to","should","mustn’t"],2,"Mustn’t indica que está prohibido tocar las piezas.","Mustn’t means touching them is not allowed."],
+  ["We ___ our tickets last Friday.",["bought","buy","have bought"],0,"Last Friday indica un momento terminado, así que usamos el pasado simple.","Last Friday is a finished time, so use the past simple."],
+  ["Which British English word means the same as sneakers?",["slippers","trainers","gloves"],1,"Trainers y sneakers son zapatillas deportivas.","Trainers is the usual British English word for sneakers."],
+  ["Does the dog need to ___ outside?",["go","goes","going"],0,"Después de need to usamos la forma base: go.","After need to, use the base form: go."],
+  ["The lights ___ out while we were decorating the tree.",["go","have gone","went"],2,"Went es el pasado simple de go y aquí marca lo que ocurrió mientras decorábamos.","Went is the past form of go. It marks what happened while we were decorating."],
+  ["Which word is used on a sign to show the way out?",["entrance","exit","queue"],1,"Exit significa salida; entrance, entrada.","Exit means the way out; entrance means the way in."],
+  ["The worksheet is optional. We ___ finish it today.",["don’t have to","mustn’t","aren’t allowed to"],0,"Don’t have to significa que no es obligatorio.","Don’t have to means there is no obligation."]
+ ],
+ [
+  ["We’ve been waiting ___ twenty minutes.",["since","ago","for"],2,"For acompaña una duración, como twenty minutes.","Use for with a period of time, such as twenty minutes."],
+  ["What is the past simple of leave?",["leaved","left","leaving"],1,"Leave es irregular: su pasado es left.","Leave is irregular: its past simple form is left."],
+  ["I ___ my scarf while I was walking home.",["lost","lose","have lost"],0,"Lost es el pasado de lose y señala lo que ocurrió durante el paseo.","Lost is the past form of lose. It tells us what happened during the walk."],
+  ["Which word means a long line of people waiting?",["crowd","team","queue"],2,"Queue significa cola o fila de espera.","A queue is a line of people waiting."],
+  ["We have lived in this town ___ September.",["for","since","ago"],1,"Since marca el punto de inicio; for expresa la duración.","Since gives the starting point; for gives the length of time."],
+  ["Of the three coats, this one is the ___.",["warmest","warmer","more warm"],0,"Con of the three usamos un superlativo; warm pasa a warmest.","Of the three calls for a superlative. Warm becomes warmest."],
+  ["In American English, what is the usual word for a lorry?",["vanity","truck","trolley"],1,"Lorry en inglés británico equivale a truck en americano.","A British English lorry is a truck in American English."],
+  ["Yesterday I ___ my homework before dinner.",["do","have done","did"],2,"Did es el pasado de do; yesterday sitúa la acción en el pasado.","Did is the past form of do. Yesterday places the action in the past."],
+  ["Which word means the sound an audience makes when they clap?",["applause","silence","whisper"],0,"Applause significa aplauso.","Applause is the sound people make when they clap to show approval."],
+  ["Have you ever ___ a snowman?",["build","building","built"],2,"Con have usamos el participio built.","After have, use the past participle built."]
+ ],
+ [
+  ["Which headline tells you what happened?",["Students open a new school library","Yesterday afternoon","Really interesting"],0,"Un titular resume el hecho: unos alumnos abren una biblioteca escolar.","A headline sums up the event: students open a new school library."],
+  ["We ___ put the lights up tomorrow. We’ve already made a plan.",["were going to","used to","are going to"],2,"Are going to expresa aquí un plan ya hecho.","Are going to expresses a plan already made."],
+  ["What is a headline?",["the name of a newspaper seller","the title of a news report","the last sentence of a report"],1,"Headline es el titular de la noticia.","A headline is the title of a news report."],
+  ["Watch out! The glass ___ fall.",["is going to","has already","used to"],0,"Is going to expresa una predicción basada en algo que estás viendo.","Use is going to for a prediction based on what you can see."],
+  ["Which sentence reports a fact without giving an opinion?",["It was the best match ever.","The match started at six.","The match was incredibly boring."],1,"La hora de inicio se puede comprobar; las otras dos frases expresan opiniones.","The start time can be checked; the other two sentences give opinions."],
+  ["Can you ___ me your pen for a moment?",["borrow","return to","lend"],2,"Lend es prestar algo a otra persona; borrow es pedirlo prestado.","Lend means to give something temporarily; borrow means to receive it temporarily."],
+  ["Our train arrives ___ 9.15 a.m.",["on","by the","at"],2,"Usamos at para indicar una hora concreta.","Use at for a specific time."],
+  ["The reporter ___ the captain after the match yesterday.",["interviewed","interviews","has interviewed"],0,"Yesterday pide el pasado simple: interviewed.","Yesterday calls for the past simple: interviewed."],
+  ["‘Do not enter’ means you ___ go in.",["don’t have to","mustn’t","should"],1,"Mustn’t indica que no se permite entrar.","Mustn’t tells us that going in is not allowed."],
+  ["A reporter wants to know the place. Which question should they ask?",["Where did it happen?","When did it happen?","Why did it happen?"],0,"Where pregunta por el lugar; when, por el momento; why, por el motivo.","Where asks about place, when about time, and why about the reason."]
+ ],
+ [
   ["My sister ___ her homework after dinner.",["do","does","doing"],1,"Con he, she e it, usamos does en presente simple.","Use does with he, she and it in the present simple."],
   ["We ___ a film last night.",["watch","have watched","watched"],2,"Last night indica un momento terminado: usamos el pasado simple.","Last night is a finished time, so use the past simple."],
   ["You ___ bring a dictionary. I've got one for everyone.",["don't have to","mustn't","can't"],0,"Don't have to significa que no es necesario, no que esté prohibido.","Don't have to means it isn't necessary, not that it is forbidden."],
@@ -111,7 +147,7 @@ const dailyQuizzes=[
  ]
 ];
 const quizCalendar=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'});
-const firstQuizDay=Date.UTC(2026,11,6);
+const firstQuizDay=Date.UTC(2026,11,14);
 function quizForDate(now=new Date()){
  const parts=Object.fromEntries(quizCalendar.formatToParts(now).map(p=>[p.type,p.value]));
  const day=(Date.UTC(+parts.year,+parts.month-1,+parts.day)-firstQuizDay)/86400000;
