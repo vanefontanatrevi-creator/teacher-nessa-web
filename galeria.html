@@ -236,6 +236,7 @@ dialog::backdrop{background:#141019dd}
  <a href="#english-step-by-step" lang="en">English Step by Step</a>
  <a id="empieza-cancion" href="#dale-al-play">Canción del día ♫</a>
  <a id="empieza-minitest" href="juego.html?lang=es">Minitest ✦</a>
+ <a id="empieza-escape" href="assets/escape-room.html?lang=es">Escape room 🔑</a>
  <a id="empieza-atencion" href="#atencion" lang="es">Atención Educativa ♡</a>
  <details id="elige-tu-ruta" class="extras-details" aria-labelledby="elige-tu-ruta-titulo" style="flex:0 1 36rem;min-width:0;scroll-margin-top:94px">
   <summary id="elige-tu-ruta-titulo" data-route-en="Choose your route" style="padding:12px 16px">Elige tu ruta</summary>
@@ -372,6 +373,7 @@ dialog::backdrop{background:#141019dd}
    <summary data-teacher-en="What's new with Teacher Nessa">Lo último de Teacher Nessa</summary>
    <div class="extras-content">
     <ul>
+     <li><a id="escape-novedades" href="assets/escape-room.html?lang=es" data-teacher-en="New English escape room: The Time Capsule Mystery · 1st and 2nd years of ESO">Nuevo escape room en inglés: The Time Capsule Mystery · 1.º y 2.º ESO</a></li>
      <li><a href="recursos/posters/british-vs-american-english.jpg" data-teacher-en="British vs American English: 30 word pairs · 1st and 2nd years of ESO">Inglés británico y americano: 30 pares de palabras · 1.º y 2.º ESO</a></li>
      <li><a href="recursos/posters/irregular-verbs-by-pattern.jpg" data-teacher-en="Irregular verbs by pattern · 1st year of ESO">Verbos irregulares por patrones · 1.º ESO</a></li>
      <li><a href="#lecturas-recomendadas" data-teacher-en="Four new Burlington graded readers · 1st and 2nd years of ESO">Cuatro nuevas lecturas graduadas de Burlington · 1.º y 2.º ESO</a></li>
@@ -613,6 +615,8 @@ if(L.english){
  const startQuiz=document.getElementById('empieza-minitest');
  startQuiz.href='juego.html?lang=en';
  startQuiz.textContent='Mini quiz ✦';
+ document.getElementById('empieza-escape').href='assets/escape-room.html?lang=en';
+ document.getElementById('escape-novedades').href='assets/escape-room.html?lang=en';
 }
 if(L.english){
  document.getElementById('mini-clase-titulo').textContent='A class with Teacher Nessa';
