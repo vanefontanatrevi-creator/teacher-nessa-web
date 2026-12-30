@@ -237,6 +237,8 @@ dialog::backdrop{background:#141019dd}
  <a id="empieza-cancion" href="#dale-al-play">Canción del día ♫</a>
  <a id="empieza-minitest" href="juego.html?lang=es">Minitest ✦</a>
  <a id="empieza-escape" href="assets/escape-room.html?lang=es">Escape room 🔑</a>
+ <a id="empieza-novedades" href="#lo-ultimo">Novedades ✦</a>
+ <a id="empieza-ingles-diario" href="#ingles-para-cada-dia">Inglés para cada día</a>
  <a id="empieza-atencion" href="#atencion" lang="es">Atención Educativa ♡</a>
  <details id="elige-tu-ruta" class="extras-details" aria-labelledby="elige-tu-ruta-titulo" style="flex:0 1 36rem;min-width:0;scroll-margin-top:94px">
   <summary id="elige-tu-ruta-titulo" data-route-en="Choose your route" style="padding:12px 16px">Elige tu ruta</summary>
@@ -370,14 +372,28 @@ dialog::backdrop{background:#141019dd}
    </div>
   </details>
   <details id="lo-ultimo" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
-   <summary data-teacher-en="What's new with Teacher Nessa">Lo último de Teacher Nessa</summary>
+   <summary data-teacher-en="What's new with Teacher Nessa">Novedades de Teacher Nessa</summary>
    <div class="extras-content">
     <ul>
+     <li><a href="#ingles-para-cada-dia" data-teacher-en="Everyday English · a new expression every day">Inglés para cada día · una expresión nueva a diario</a></li>
      <li><a id="escape-novedades" href="assets/escape-room.html?lang=es" data-teacher-en="New English escape room: The Time Capsule Mystery · 1st and 2nd years of ESO">Nuevo escape room en inglés: The Time Capsule Mystery · 1.º y 2.º ESO</a></li>
+     <li><a href="recursos/videos/christmas-magic-in-the-snow.mp4" data-teacher-en="Christmas Magic in the Snow · Musical vocabulary poster">Christmas Magic in the Snow · Póster musical de vocabulario</a></li>
      <li><a href="recursos/posters/british-vs-american-english.jpg" data-teacher-en="British vs American English: 30 word pairs · 1st and 2nd years of ESO">Inglés británico y americano: 30 pares de palabras · 1.º y 2.º ESO</a></li>
      <li><a href="recursos/posters/irregular-verbs-by-pattern.jpg" data-teacher-en="Irregular verbs by pattern · 1st year of ESO">Verbos irregulares por patrones · 1.º ESO</a></li>
      <li><a href="#lecturas-recomendadas" data-teacher-en="Four new Burlington graded readers · 1st and 2nd years of ESO">Cuatro nuevas lecturas graduadas de Burlington · 1.º y 2.º ESO</a></li>
     </ul>
+   </div>
+  </details>
+  <details id="ingles-para-cada-dia" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
+   <summary data-teacher-en="Everyday English">Inglés para cada día</summary>
+   <div class="extras-content">
+    <p data-teacher-en="A useful expression every day, with a real-life example and a one-minute speaking challenge.">Una expresión útil cada día, un ejemplo de la vida real y un reto de un minuto para hablar en inglés.</p>
+    <p><strong data-teacher-en="Today's expression">Expresión del día</strong> · <span id="daily-date"></span></p>
+    <h3 id="daily-expression" lang="en"></h3>
+    <p id="daily-meaning"></p>
+    <p><strong data-teacher-en="In context:">En contexto:</strong> <span id="daily-example" lang="en"></span><br><span id="daily-translation" lang="es"></span></p>
+    <p><strong data-teacher-en="Your turn:">Te toca:</strong> <span id="daily-challenge"></span></p>
+    <details id="daily-reveal"><summary data-teacher-en="See one possible answer">Ver una posible respuesta</summary><p id="daily-answer" lang="en"></p></details>
    </div>
   </details>
   <details id="lecturas-recomendadas" class="extras-details" style="margin-bottom:16px;scroll-margin-top:94px">
@@ -616,8 +632,71 @@ if(L.english){
  startQuiz.href='juego.html?lang=en';
  startQuiz.textContent='Mini quiz ✦';
  document.getElementById('empieza-escape').href='assets/escape-room.html?lang=en';
+ document.getElementById('empieza-novedades').textContent='What’s new ✦';
+ document.getElementById('empieza-ingles-diario').textContent='Everyday English';
  document.getElementById('escape-novedades').href='assets/escape-room.html?lang=en';
 }
+{
+ const dailyEnglish=[
+  ['I didn’t catch that.','No te he oído o entendido bien.','Use it when you did not hear or understand something.','Sorry, I didn’t catch that. Could you say it again?','Perdona, no te he entendido bien. ¿Puedes repetirlo?','Un compañero habla muy rápido. Pídele que repita.','A classmate speaks too quickly. Ask them to repeat.','Sorry, I didn’t catch that. Could you say it again, please?'],
+  ['Sounds good!','¡Me parece bien!','Use it to agree to a suggestion.','“Shall we meet at five?” “Sounds good!”','«¿Quedamos a las cinco?» «¡Me parece bien!»','Acepta una propuesta para quedar mañana.','Accept a suggestion to meet tomorrow.','Sounds good! See you tomorrow.'],
+  ['I’m on my way.','Estoy de camino.','Use it to say you are already travelling to a place.','I’m on my way to the station.','Estoy de camino a la estación.','Avisa de que vas de camino a casa.','Tell someone you are on your way home.','I’m on my way home.'],
+  ['Could you give me a hand?','¿Podrías echarme una mano?','A polite way to ask for help.','Could you give me a hand with this box?','¿Podrías echarme una mano con esta caja?','Pide ayuda con una tarea.','Ask for help with a task.','Could you give me a hand with this exercise?'],
+  ['It’s up to you.','Tú decides.','Use it to let someone else choose.','We can watch a film or play a game. It’s up to you.','Podemos ver una película o jugar. Tú decides.','Deja que tu amigo elija entre dos planes.','Let your friend choose between two plans.','We can walk or take the bus. It’s up to you.'],
+  ['No worries.','No pasa nada.','A friendly response to an apology or thanks.','“Sorry I’m late.” “No worries.”','«Perdona por llegar tarde.» «No pasa nada.»','Responde a alguien que se disculpa.','Respond to someone who apologises.','No worries. It’s fine.'],
+  ['Let me think.','Déjame pensar.','Use it when you need a moment before answering.','Let me think. I might have an idea.','Déjame pensar. Puede que tenga una idea.','Pide un momento para pensar una respuesta.','Ask for a moment to think of an answer.','Let me think for a second.'],
+  ['I’m not sure.','No estoy seguro/a.','Use it when you do not know something for certain.','I’m not sure which bus we need.','No estoy seguro/a de qué autobús necesitamos.','Di que no sabes con seguridad la hora.','Say you are not certain about the time.','I’m not sure what time it starts.'],
+  ['Never mind.','No importa / déjalo.','Use it gently when something is no longer necessary.','Never mind. I’ve found my pen.','No importa. Ya he encontrado mi bolígrafo.','Di que ya no necesitas ayuda porque has encontrado el móvil.','Say you no longer need help because you found your phone.','Never mind. I’ve found my phone.'],
+  ['That makes sense.','Eso tiene sentido.','Use it when you understand an explanation.','Oh, that makes sense now!','¡Ah, ahora tiene sentido!','Reacciona al entender una explicación difícil.','React to understanding a difficult explanation.','That makes sense now. Thanks!'],
+  ['What do you mean?','¿Qué quieres decir?','Ask someone to explain their meaning.','What do you mean by “later”?','¿Qué quieres decir con «más tarde»?','Pide que aclaren una instrucción.','Ask someone to clarify an instruction.','What do you mean by “finish it”?'],
+  ['I’d rather…','Preferiría…','Use it to express a preference; follow it with a base verb.','I’d rather stay at home tonight.','Preferiría quedarme en casa esta noche.','Di qué preferirías hacer este fin de semana.','Say what you would rather do this weekend.','I’d rather visit my grandparents.'],
+  ['Hang on a minute.','Espera un momento.','An informal way to ask someone to wait briefly.','Hang on a minute. I need my bag.','Espera un momento. Necesito mi mochila.','Pide a alguien que espere mientras buscas las llaves.','Ask someone to wait while you find the keys.','Hang on a minute. I need my keys.'],
+  ['How about…?','¿Qué tal si…?','Use it with a noun or an -ing form to suggest an idea.','How about going for a walk?','¿Qué tal si damos un paseo?','Sugiere jugar un rato a algo.','Suggest playing something for a while.','How about playing a board game?'],
+  ['I can’t wait!','¡Qué ganas!','Use it to show excitement about something in the future.','I can’t wait for the trip!','¡Qué ganas de que llegue la excursión!','Expresa ilusión por un partido o un concierto.','Show excitement about a match or a concert.','I can’t wait for the concert!'],
+  ['Keep me posted.','Mantenme al tanto.','Ask someone to tell you about new developments.','Keep me posted about the plans.','Mantenme al tanto de los planes.','Pide que te avisen si cambia la hora.','Ask someone to update you if the time changes.','Keep me posted if the time changes.'],
+  ['I’ll give it a go.','Lo voy a intentar.','Use it when you are willing to try something.','I’ve never done a puzzle like this, but I’ll give it a go.','Nunca he hecho un puzle así, pero lo voy a intentar.','Acepta probar una actividad nueva.','Agree to try a new activity.','I’ll give it a go!'],
+  ['Good point.','Buena observación.','Use it to recognise a useful idea in a discussion.','“It might rain.” “Good point. Let’s take an umbrella.”','«Puede que llueva.» «Buena observación. Llevemos un paraguas.»','Reconoce una buena idea de un compañero.','Recognise a classmate’s useful idea.','Good point. Let’s try that.'],
+  ['I’m running late.','Voy con retraso.','Use it when you are going to arrive later than planned.','Sorry, I’m running late. I’ll be there soon.','Perdona, voy con retraso. Llegaré pronto.','Avisa de que vas a llegar tarde.','Warn someone that you will arrive late.','Sorry, I’m running late.'],
+  ['It depends.','Depende.','Use it when the answer changes according to the situation.','“Are we going out?” “It depends on the weather.”','«¿Vamos a salir?» «Depende del tiempo.»','Explica de qué depende un plan.','Explain what a plan depends on.','It depends on the time.'],
+  ['Don’t give up.','No te rindas.','Encourage someone to keep trying.','Don’t give up. You’re making progress.','No te rindas. Estás mejorando.','Anima a alguien que está aprendiendo inglés.','Encourage someone who is learning English.','Don’t give up. You’re doing well.'],
+  ['I’ll get back to you.','Te responderé más tarde.','Use it when you need time to check before replying.','I’ll check the date and get back to you.','Comprobaré la fecha y te responderé.','Di que responderás cuando hayas consultado algo.','Say you will reply after checking something.','I’ll check my timetable and get back to you.'],
+  ['It’s a deal!','¡Trato hecho!','Use it when you agree to an arrangement.','“I’ll bring the snacks if you bring the drinks.” “It’s a deal!”','«Llevo algo de picar si tú llevas las bebidas.» «¡Trato hecho!»','Responde al llegar a un acuerdo.','Respond when you reach an agreement.','It’s a deal!'],
+  ['Take your time.','Tómate tu tiempo.','Tell someone there is no need to hurry.','Take your time. We’re not in a hurry.','Tómate tu tiempo. No tenemos prisa.','Tranquiliza a quien necesita más tiempo.','Reassure someone who needs more time.','Take your time. There’s no rush.'],
+  ['I’ve heard of it.','He oído hablar de ello.','Use it when you know about something but may not know it well.','I’ve heard of that book, but I haven’t read it.','He oído hablar de ese libro, pero no lo he leído.','Di que conoces de oídas una película.','Say you have heard about a film.','I’ve heard of that film, but I haven’t seen it.'],
+  ['Count me in!','¡Cuenta conmigo!','Use it to say you want to join an activity.','“We’re planning a quiz night.” “Count me in!”','«Estamos organizando una noche de preguntas.» «¡Cuenta conmigo!»','Acepta participar en una actividad de grupo.','Accept an invitation to join a group activity.','Count me in! I’d love to join.'],
+  ['I see what you mean.','Entiendo lo que quieres decir.','Show that you understand someone’s point of view.','I see what you mean, but I have a different idea.','Entiendo lo que quieres decir, pero tengo otra idea.','Muestra que entiendes una opinión aunque pienses distinto.','Show that you understand an opinion even if you disagree.','I see what you mean, but I think we could try another way.'],
+  ['Let’s call it a day.','Dejémoslo por hoy.','Suggest stopping work for the day.','We’ve finished the first draft. Let’s call it a day.','Hemos terminado el primer borrador. Dejémoslo por hoy.','Propón terminar una sesión de trabajo.','Suggest ending a work session.','We’ve done enough. Let’s call it a day.'],
+  ['So far, so good.','De momento, todo va bien.','Say that something is going well up to now.','“How’s the project going?” “So far, so good.”','«¿Cómo va el proyecto?» «De momento, todo va bien.»','Responde a una pregunta sobre cómo va tu tarea.','Answer a question about how your task is going.','So far, so good. I’ve finished the first part.'],
+  ['That’s a shame.','¡Qué pena!','Express disappointment or sympathy about bad news.','“The trip has been cancelled.” “That’s a shame.”','«Han cancelado la excursión.» «¡Qué pena!»','Reacciona cuando se cancela un plan.','React when a plan is cancelled.','That’s a shame. Maybe next time!'],
+  ['Fancy a…?','¿Te apetece…?','An informal British English invitation, usually followed by a noun.','Fancy a cup of tea?','¿Te apetece una taza de té?','Invita a alguien a tomar algo.','Invite someone to have a drink.','Fancy a hot chocolate?']
+ ];
+ const expr=document.getElementById('daily-expression');
+ const meaning=document.getElementById('daily-meaning');
+ const example=document.getElementById('daily-example');
+ const translation=document.getElementById('daily-translation');
+ const challenge=document.getElementById('daily-challenge');
+ const answer=document.getElementById('daily-answer');
+ const reveal=document.getElementById('daily-reveal');
+ const dayLabel=document.getElementById('daily-date');
+ const madridDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'});
+ const start=Date.UTC(2026,11,30);
+ let last=null;
+ function refreshEverydayEnglish(){
+  const parts=Object.fromEntries(madridDay.formatToParts(new Date()).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+  const day=Math.round((Date.UTC(+parts.year,+parts.month-1,+parts.day)-start)/86400000);
+  if(day===last)return;last=day;
+  const [phrase,esMeaning,enMeaning,phraseExample,esExample,esPrompt,enPrompt,model]=dailyEnglish[((day%dailyEnglish.length)+dailyEnglish.length)%dailyEnglish.length];
+  expr.textContent=phrase;meaning.textContent=L.english?enMeaning:esMeaning;
+  example.textContent=phraseExample;translation.textContent=esExample;translation.hidden=L.english;
+  challenge.textContent=L.english?enPrompt:esPrompt;answer.textContent=model;reveal.open=false;
+  dayLabel.textContent=new Intl.DateTimeFormat(L.english?'en-GB':'es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'long'}).format(new Date());
+ }
+ refreshEverydayEnglish();
+ window.addEventListener('pageshow',refreshEverydayEnglish);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshEverydayEnglish()});
+ window.setInterval(()=>{if(!document.hidden)refreshEverydayEnglish()},60000);
+}
+
 if(L.english){
  document.getElementById('mini-clase-titulo').textContent='A class with Teacher Nessa';
  document.getElementById('mini-clase-intro').textContent='In ten minutes, you’ll practise travel vocabulary and explain what you’d pack for a weekend away.';
@@ -644,7 +723,7 @@ if(L.english){
  document.getElementById('entre-bastidores-video').textContent='Watch the lesson on modal verbs ↗';
 }
 {
- const newPanels=['listo-para-el-aula','lo-ultimo'].map(id=>document.getElementById(id));
+ const newPanels=['listo-para-el-aula','lo-ultimo','ingles-para-cada-dia'].map(id=>document.getElementById(id));
  const modalPack=document.getElementById('aula-pack-modales');
  const showLinkedPanel=()=>{
   const panel=newPanels.find(item=>'#'+item.id===location.hash);
